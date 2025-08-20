@@ -59,7 +59,13 @@ bun --version
 - if any one is in not a folder within app folder then it is in '/' (slash) route.
 - `layout.tsx` within app folder is the entrypoint of next js application
 
+**20 August, 2025**
+
+- [Group Router](https://nextjs.org/docs/app/api-reference/file-conventions/route-groups)
 
 
+## 40-9 Setup basic landing page (Optional)
+
+- 
 
 <!-- https://github.com/Apollo-Level2-Web-Dev/FoundX-client/tree/part-1 -->
