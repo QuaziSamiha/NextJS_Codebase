@@ -1,0 +1,59 @@
+{
+  "HomePage": {
+    "title": "Hello!",
+    "content": "Welcome to our website"
+  },
+  "SignUpPage": {
+    "title": "Sign Up"
+  },
+  "Auth": {
+    "signInTitle": "Sign In",
+    "signInSubtitle": "Enter your email and password to access your account",
+    "forgotPassword": "Forgot Password?",
+    "noAccount": "Don't have an account?",
+    "signUpLink": "Sign Up",
+    "signInGoogle": "Sign in with Google",
+    "signInButton": "Sign In",
+    "signUpTitle": "Sign Up",
+    "signUpSubtitle": "Join to enjoy faster checkout, order tracking & recommendations",
+    "name": "Name",
+    "namePlaceholder": "Enter your name",
+    "email": "Email",
+    "emailPlaceholder": "Enter your email",
+    "phone": "Phone Number",
+    "phonePlaceholder": "Enter your phone number",
+    "password": "Password",
+    "passwordPlaceholder": "Enter password",
+    "confirmPassword": "Confirm Password",
+    "confirmPasswordPlaceholder": "Enter confirm password",
+    "nextButton": "Next",
+    "orContinueWith": "or continue with",
+    "signUpGoogle": "Google",
+    "syncing": "Syncing...",
+    "alreadyHaveAccount": "Already have an account?",
+    "signInLink": "Sign In"
+  },
+  "UnderDevelopment": {
+    "title": "Under Development",
+    "subtitle": "We're working hard to bring you an amazing new health feature. This section is currently under construction.",
+    "progressTitle": "Development Progress",
+    "overall": "Overall Completion",
+    "comingSoon": "Coming in 2 weeks",
+    "expectedTitle": "Expected Completion",
+    "expectedDesc": "We're working diligently to complete this feature soon.",
+    "waitTitle": "Why the Wait?",
+    "waitDesc": "We're ensuring everything is perfect before launch. Quality takes time!",
+    "returnHome": "Return to Home",
+    "contactSupport": "Contact Support",
+    "exploreMore": "In the meantime, you can explore other sections of our platform."
+  },
+  "UnderDevModals": {
+    "underDevTitle": "Feature Under Development",
+    "underDevSubtitle": "We're currently perfecting this section to ensure you have the best experience possible.",
+    "progressLabel": "Current Progress",
+    "estimatedTime": "Estimated Launch",
+    "comingSoon": "Coming Soon",
+    "close": "Got it, thanks!",
+    "notifyMe": "Notify Me"
+  }
+}
