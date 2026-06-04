@@ -16,6 +16,7 @@ import { toast } from "react-toastify";
 import { ICategory } from "../types/category.type";
 import { usePatch } from "@/hooks/api/usePatch";
 import useAdminCategory from "../hooks/useAdminCategory";
+import { API } from "@/constants/api.constants";
 
 export default function EditCategory({
   data,
@@ -37,19 +38,15 @@ export default function EditCategory({
       categoryName: rowData?.name,
       parentId: rowData?.parentId?.toString(),
       status: rowData?.status,
-      // image: rowData?.bannerUrl,
+      image: rowData?.bannerUrl,
     },
   });
 
   const { mutate: addCategory, isPending } = usePatch(
-    `category/update-category/${rowData.id}`,
-    (data) => {
-      console.log("Account created successfully:", data);
+    API.CATEGORY.UPDATE(rowData.id),
+    () => {
       setOpen?.(false);
       refetch?.();
-    },
-    (error) => {
-      console.error("Signup failed:", error);
     },
   );
 
@@ -59,7 +56,6 @@ export default function EditCategory({
       setOpen?.(false);
       return;
     }
-    console.log(data);
     const formData = new FormData();
 
     if (dirtyFields.categoryName && data.categoryName !== undefined) {
@@ -81,8 +77,9 @@ export default function EditCategory({
   };
   return (
     <section className="p-6 flex flex-col gap-4 w-full">
-      <p className="text-2xl font-semibold text-slate-800">Edit Category</p>
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
+      <p className="text-xl font-semibold text-white tracking-tight">Edit Category</p>
+      <div className="divider-glow mb-1" />
+      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
         <InputField
           labelName="Category Name"
           name="categoryName"
@@ -129,12 +126,13 @@ export default function EditCategory({
         <div className="flex items-end justify-end gap-2">
           <button
             type="button"
-            className="border border-neutral-300 font-semibold text-base text-neutral-600 rounded cursor-pointer px-5 py-2.5"
+            onClick={() => setOpen?.(false)}
+            className="btn-glass-outline rounded-xl px-5 py-2.5 text-sm"
           >
             Cancel
           </button>
           <SubmitButton
-            submitTitle="Add Category"
+            submitTitle="Update Category"
             isPending={isPending}
             buttonWidth="w-fit"
           />

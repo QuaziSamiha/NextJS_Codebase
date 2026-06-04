@@ -4,177 +4,337 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* * Tailwind Directives & Layers : At the top of the file, you define the Tailwind layers. This ensures your custom styles don't get overwritten by Tailwind's utility classes and vice-versa. */
-
 @layer base {
-  /* Global HTML element overrides */
   body {
-    @apply antialiased bg-background text-foreground;
+    @apply antialiased text-foreground;
     font-family: var(--font-poppins), sans-serif;
+    background:
+      radial-gradient(ellipse 90% 70% at 10% -5%,  oklch(0.30 0.14 5 / 0.55) 0%, transparent 55%),
+      radial-gradient(ellipse 70% 60% at 90% 105%, oklch(0.22 0.10 5 / 0.45) 0%, transparent 55%),
+      radial-gradient(ellipse 55% 45% at 50%  50%,  oklch(0.12 0.05 5 / 0.25) 0%, transparent 70%),
+      oklch(0.06 0.018 330);
+    min-height: 100vh;
   }
+
   * {
     @apply border-border outline-ring/50;
   }
+
   html {
     @apply font-sans;
   }
 }
-/* 
-@layer components {
-  Reusable complex styles that don't belong in a single component file */
-/* .btn-primary {
-    @apply px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors;
-  } 
-}*/
 
-/* * CSS Variables) - Instead of hardcoding colors, define them as CSS variables inside the :root selector. This makes it incredibly easy to implement Dark Mode and maintain brand consistency. */
+/* =====================================================
+   DARK MAROON GLASS THEME — CSS VARIABLES
+   ===================================================== */
 
 :root {
-  /* --background: #171717;
-  --foreground: #ffffff; */
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --background:  oklch(0.06 0.018 330);
+  --foreground:  oklch(0.96 0.006 340);
+
+  --card:            oklch(0.10 0.022 340);
+  --card-foreground: oklch(0.96 0.006 340);
+
+  --popover:            oklch(0.09 0.020 340);
+  --popover-foreground: oklch(0.96 0.006 340);
+
+  /* Primary = rich deep maroon */
+  --primary:            oklch(0.44 0.17 5);
+  --primary-foreground: oklch(0.98 0.003 340);
+
+  /* Secondary = dark glass surface */
+  --secondary:            oklch(0.13 0.025 340);
+  --secondary-foreground: oklch(0.85 0.008 340);
+
+  --muted:            oklch(0.14 0.020 340);
+  --muted-foreground: oklch(0.56 0.008 340);
+
+  /* Accent = brighter crimson for emphasis */
+  --accent:            oklch(0.53 0.21 6);
+  --accent-foreground: oklch(0.98 0.003 340);
+
+  --destructive: oklch(0.63 0.23 20);
+
+  /* Glass-style borders & inputs */
+  --border: oklch(1 0 0 / 0.10);
+  --input:  oklch(1 0 0 / 0.07);
+  --ring:   oklch(0.53 0.21 6);
+
+  /* Charts */
+  --chart-1: oklch(0.53 0.21 6);
+  --chart-2: oklch(0.44 0.17 5);
+  --chart-3: oklch(0.35 0.13 5);
+  --chart-4: oklch(0.66 0.015 340);
+  --chart-5: oklch(0.82 0.010 340);
+
+  --radius: 0.75rem;
+
+  /* Dashboard sidebar */
+  --sidebar:                     oklch(0.08 0.020 340);
+  --sidebar-foreground:          oklch(0.96 0.006 340);
+  --sidebar-primary:             oklch(0.44 0.17 5);
+  --sidebar-primary-foreground:  oklch(0.98 0.003 340);
+  --sidebar-accent:              oklch(0.14 0.025 340);
+  --sidebar-accent-foreground:   oklch(0.85 0.008 340);
+  --sidebar-border:              oklch(1 0 0 / 0.08);
+  --sidebar-ring:                oklch(0.44 0.17 5);
+
+  /* Glass design tokens */
+  --glass-bg:           oklch(1 0 0 / 0.055);
+  --glass-bg-hover:     oklch(1 0 0 / 0.090);
+  --glass-border:       oklch(1 0 0 / 0.120);
+  --glass-shadow:       0 8px 32px oklch(0 0 0 / 0.55), inset 0 1px 0 oklch(1 0 0 / 0.10);
+  --glass-shadow-sm:    0 4px 16px oklch(0 0 0 / 0.40), inset 0 1px 0 oklch(1 0 0 / 0.08);
+  --maroon-glow:        0 0 28px oklch(0.44 0.17 5 / 0.40), 0 0 56px oklch(0.44 0.17 5 / 0.18);
+  --maroon-glow-sm:     0 0 14px oklch(0.44 0.17 5 / 0.30), 0 0 28px oklch(0.44 0.17 5 / 0.12);
 }
 
+/* =====================================================
+   TAILWIND @THEME INLINE — BRAND TOKENS
+   ===================================================== */
+
 @theme inline {
-  /* --color-background: var(--background);
-  --color-foreground: var(--foreground); */
   --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
-  --color-textPrimary: #111827;
-  --color-navyBlue: #211d70;
-  --color-text-error: #ef4444;
-  --color-primary-500: #a6ce39;
-  --color-primary-700: #769228;
-  --color-secondary-50: #e6f6ee;
-  --color-tertiary-50: #e6f7fd;
-  --color-tertiary-600: #009ed9;
-  --color-tertiary-700: #007caa;
-  --color-tertiary-800: #006083;
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
+
+  /* ---- Maroon brand palette ---- */
+  --color-textPrimary:  #f5f0f2;
+  --color-navyBlue:     #9B2545;
+  --color-text-error:   #ff6b6b;
+
+  /* Primary shades (replaces lime-green) */
+  --color-primary-400:  #C0305A;
+  --color-primary-500:  #9B2545;
+  --color-primary-600:  #7B1D35;
+  --color-primary-700:  #5C1025;
+
+  /* Secondary / surface */
+  --color-secondary-50: #1a0a12;
+
+  /* Tertiary (accent crimson) */
+  --color-tertiary-50:  #1a0a12;
+  --color-tertiary-600: #C0305A;
+  --color-tertiary-700: #9B2545;
+  --color-tertiary-800: #7B1D35;
+
+  /* Shadcn wires */
+  --color-sidebar-ring:                  var(--sidebar-ring);
+  --color-sidebar-border:                var(--sidebar-border);
+  --color-sidebar-accent-foreground:     var(--sidebar-accent-foreground);
+  --color-sidebar-accent:                var(--sidebar-accent);
+  --color-sidebar-primary-foreground:    var(--sidebar-primary-foreground);
+  --color-sidebar-primary:               var(--sidebar-primary);
+  --color-sidebar-foreground:            var(--sidebar-foreground);
+  --color-sidebar:                       var(--sidebar);
+  --color-chart-5:             var(--chart-5);
+  --color-chart-4:             var(--chart-4);
+  --color-chart-3:             var(--chart-3);
+  --color-chart-2:             var(--chart-2);
+  --color-chart-1:             var(--chart-1);
+  --color-ring:                var(--ring);
+  --color-input:               var(--input);
+  --color-border:              var(--border);
+  --color-destructive:         var(--destructive);
+  --color-accent-foreground:   var(--accent-foreground);
+  --color-accent:              var(--accent);
+  --color-muted-foreground:    var(--muted-foreground);
+  --color-muted:               var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
-  --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
+  --color-secondary:           var(--secondary);
+  --color-primary-foreground:  var(--primary-foreground);
+  --color-primary:             var(--primary);
+  --color-popover-foreground:  var(--popover-foreground);
+  --color-popover:             var(--popover);
+  --color-card-foreground:     var(--card-foreground);
+  --color-card:                var(--card);
+  --color-foreground:          var(--foreground);
+  --color-background:          var(--background);
+
+  /* Radius tokens */
+  --radius-sm:  calc(var(--radius) * 0.6);
+  --radius-md:  calc(var(--radius) * 0.8);
+  --radius-lg:  var(--radius);
+  --radius-xl:  calc(var(--radius) * 1.4);
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #ededed;
-    --foreground: #0a0a0a;
+/* =====================================================
+   GLASS UTILITY CLASSES
+   ===================================================== */
+
+@layer components {
+  /* Core glass panel */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
   }
-} */
 
-/*
-In Tailwind v4, no longer need a heavy tailwind.config.js file unless you are doing complex customizations. 
-The engine detects classes automatically.
-*/
+  /* Heavier glass card */
+  .glass-card {
+    background: oklch(1 0 0 / 0.05);
+    backdrop-filter: blur(28px) saturate(200%);
+    -webkit-backdrop-filter: blur(28px) saturate(200%);
+    border: 1px solid oklch(1 0 0 / 0.10);
+    box-shadow:
+      0 8px 32px oklch(0 0 0 / 0.50),
+      inset 0 1px 0 oklch(1 0 0 / 0.12),
+      inset 0 -1px 0 oklch(0 0 0 / 0.20);
+    border-radius: var(--radius-2xl);
+  }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  /* Sticky glass navigation bar */
+  .glass-nav {
+    background: oklch(0 0 0 / 0.45);
+    backdrop-filter: blur(28px) saturate(200%);
+    -webkit-backdrop-filter: blur(28px) saturate(200%);
+    border-bottom: 1px solid oklch(1 0 0 / 0.08);
+    box-shadow: 0 4px 24px oklch(0 0 0 / 0.35);
+  }
+
+  /* Dashboard sidebar */
+  .glass-sidebar {
+    background: oklch(0 0 0 / 0.55);
+    backdrop-filter: blur(32px) saturate(200%);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
+    border-right: 1px solid oklch(1 0 0 / 0.08);
+    box-shadow: 4px 0 24px oklch(0 0 0 / 0.30);
+  }
+
+  /* Input / form fields */
+  .glass-input {
+    background: oklch(1 0 0 / 0.07);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid oklch(1 0 0 / 0.12);
+    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .glass-input:focus-within {
+    background: oklch(1 0 0 / 0.10);
+    border-color: oklch(0.53 0.21 6 / 0.55);
+    box-shadow: 0 0 0 3px oklch(0.53 0.21 6 / 0.14), 0 0 20px oklch(0.53 0.21 6 / 0.10);
+  }
+
+  /* Maroon glossy button */
+  .btn-maroon {
+    background: linear-gradient(135deg, #9B2545 0%, #5C1025 100%);
+    box-shadow: 0 4px 18px oklch(0.44 0.17 5 / 0.40), inset 0 1px 0 oklch(1 0 0 / 0.18);
+    transition: all 0.22s ease;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-maroon:hover:not(:disabled) {
+    background: linear-gradient(135deg, #B5304F 0%, #6F1530 100%);
+    box-shadow: 0 6px 24px oklch(0.44 0.17 5 / 0.55), inset 0 1px 0 oklch(1 0 0 / 0.22);
+    transform: translateY(-1px);
+  }
+
+  .btn-maroon:active:not(:disabled) {
+    transform: translateY(0px);
+    box-shadow: 0 2px 10px oklch(0.44 0.17 5 / 0.35);
+  }
+
+  .btn-maroon:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* Ghost / outline variant */
+  .btn-glass-outline {
+    background: oklch(1 0 0 / 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid oklch(1 0 0 / 0.18);
+    color: oklch(0.92 0.006 340);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.22s ease;
+  }
+
+  .btn-glass-outline:hover {
+    background: oklch(1 0 0 / 0.09);
+    border-color: oklch(1 0 0 / 0.25);
+    box-shadow: 0 4px 16px oklch(0 0 0 / 0.25);
+  }
+
+  /* Shimmering border for premium feel */
+  .shimmer-border {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(var(--card), var(--card)) padding-box,
+      linear-gradient(
+        135deg,
+        oklch(1 0 0 / 0.14) 0%,
+        oklch(0.53 0.21 6 / 0.28) 50%,
+        oklch(1 0 0 / 0.06) 100%
+      ) border-box;
+  }
+
+  /* Maroon text glow */
+  .maroon-glow-text {
+    text-shadow: 0 0 22px oklch(0.53 0.21 6 / 0.55);
+    color: oklch(0.74 0.19 6);
+  }
+
+  /* Section divider with glow */
+  .divider-glow {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      oklch(0.44 0.17 5 / 0.40) 40%,
+      oklch(0.44 0.17 5 / 0.40) 60%,
+      transparent 100%
+    );
+  }
+
+  /* Status badge */
+  .badge-active {
+    background: oklch(0.44 0.17 5 / 0.20);
+    color: oklch(0.74 0.19 6);
+    border: 1px solid oklch(0.44 0.17 5 / 0.35);
+  }
 }
 
-/* Styling for the dangerouslySetInnerHTML container */
+/* =====================================================
+   SCROLLBAR STYLING
+   ===================================================== */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(0.09 0.02 340);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.30 0.10 5);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.44 0.17 5);
+}
+
+/* =====================================================
+   RICH TEXT (POLICY PAGES)
+   ===================================================== */
+
 .rich-text-container .policy-section h3 {
-  @apply text-slate-800 font-bold text-xl mt-8 mb-4;
+  @apply font-bold text-xl mt-8 mb-4;
+  color: oklch(0.92 0.006 340);
 }
 
 .rich-text-container .policy-section p {
   @apply mb-4 leading-relaxed;
+  color: oklch(0.72 0.008 340);
 }
 
 .rich-text-container .policy-section ol {
@@ -182,10 +342,14 @@ The engine detects classes automatically.
 }
 
 .rich-text-container .policy-section strong {
-  @apply text-slate-800 font-semibold;
+  @apply font-semibold;
+  color: oklch(0.92 0.006 340);
 }
 
-/* The Orange Warning Box from the images */
 .rich-text-container .warning-box {
-  @apply mt-10 p-6 bg-orange-50 border-l-4 border-orange-400 text-orange-700 text-sm font-medium leading-relaxed;
+  @apply mt-10 p-6 text-sm font-medium leading-relaxed;
+  background: oklch(0.50 0.15 45 / 0.15);
+  border-left: 4px solid oklch(0.62 0.18 45);
+  color: oklch(0.80 0.12 45);
+  border-radius: 0 var(--radius) var(--radius) 0;
 }

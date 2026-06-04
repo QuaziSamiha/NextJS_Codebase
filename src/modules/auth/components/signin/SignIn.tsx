@@ -38,7 +38,6 @@ export default function SignIn() {
   });
 
   const onSubmit: SubmitHandler<SignInFormValues> = (data) => {
-    console.log(data);
     login(data);
   };
 

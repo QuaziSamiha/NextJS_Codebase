@@ -6,11 +6,11 @@ export interface IMeta {
   currentPage?: number;
 }
 
-export interface IResponseSuccess {
+export interface IResponseSuccess<T = unknown> {
   statusCode: number;
   success: boolean;
-  message: string;
-  data: unknown;
+  message: string | string[];
+  data: T;
   meta?: IMeta;
 }
 

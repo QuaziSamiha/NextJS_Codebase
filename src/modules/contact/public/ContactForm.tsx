@@ -24,8 +24,8 @@ export default function ContactForm() {
       },
     });
 
-  const onSubmit: SubmitHandler<ContactSendMessageFormValues> = (data) => {
-    console.log(data);
+  const onSubmit: SubmitHandler<ContactSendMessageFormValues> = (_data) => {
+    // TODO: connect to API endpoint
   };
   return (
     <div>

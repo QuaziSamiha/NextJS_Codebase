@@ -2,20 +2,19 @@ import { ISubmitButton } from "@/types/form.type";
 
 const SubmitButton: React.FC<ISubmitButton> = ({
   submitTitle = "Submit",
-  bgColor = "bg-primary-500",
-  hoverBgColor = "hover:bg-primary-700",
   submittedForm,
   buttonWidth = "w-full",
   isPending = false,
 }) => {
   return (
-    <div className={`${buttonWidth}`}>
+    <div className={buttonWidth}>
       <input
         type="submit"
         form={submittedForm}
-        value={submitTitle}
-        className={`mt-2 ${buttonWidth} ${bgColor} ${hoverBgColor} rounded text-white font-semibold text-base py-2.5 px-6 cursor-pointer disabled:cursor-not-allowed`}
+        value={isPending ? "Please wait…" : submitTitle}
+        className={`mt-2 ${buttonWidth} btn-maroon rounded-xl py-3 px-6 text-sm font-semibold tracking-wide transition-all`}
         disabled={isPending}
+        style={{ cursor: isPending ? "not-allowed" : "pointer" }}
       />
     </div>
   );

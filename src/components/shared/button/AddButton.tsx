@@ -6,9 +6,9 @@ export default function AddButton({ label, setOpen }: IAddButton) {
     <button
       type="button"
       onClick={() => setOpen(true)}
-      className="flex items-center justify-center gap-2 bg-primary-700 hover:bg-primary-500 text-white font-semibold text-base rounded w-fit px-14 py-3 cursor-pointer"
+      className="btn-maroon flex items-center justify-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold tracking-wide"
     >
-      <MdAdd className="text-white w-6 h-6" />
+      <MdAdd className="w-4 h-4 text-white" aria-hidden="true" />
       {label}
     </button>
   );

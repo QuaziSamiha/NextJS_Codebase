@@ -1,14 +1,15 @@
 import { useGet } from "@/hooks/api/useGet";
 import { IGenericResponse } from "@/types/response.type";
 import { IRootCategory } from "../types/category.type";
+import { API } from "@/constants/api.constants";
 
 export default function useAdminCategory() {
   const { data: rootCategoryData, isLoading: rootCategoryLoading } =
     useGet<IGenericResponse<IRootCategory[]>>(
-      `category/active-root-categories`,
+      API.CATEGORY.ACTIVE_ROOT,
       ["getAllActiveRootCategory"],
     );
-  console.log(rootCategoryData);
+
   const rootCategories = rootCategoryData?.data ?? [];
 
   return {

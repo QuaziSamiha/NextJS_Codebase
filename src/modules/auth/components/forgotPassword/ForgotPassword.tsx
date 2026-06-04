@@ -20,8 +20,8 @@ export default function ForgotPassword() {
     },
   });
 
-  const onSubmit: SubmitHandler<ForgotPasswordFormValues> = (data) => {
-    console.log(data);
+  const onSubmit: SubmitHandler<ForgotPasswordFormValues> = (_data) => {
+    // TODO: connect to API endpoint
   };
 
   return (

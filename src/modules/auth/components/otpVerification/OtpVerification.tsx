@@ -15,7 +15,7 @@ export default function OTPVerification() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Submitted OTP:", otp);
+    // TODO: connect to API endpoint
   };
   return (
     <section className="bg-backgroundPrimary ">

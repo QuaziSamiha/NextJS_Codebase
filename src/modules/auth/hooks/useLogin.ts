@@ -32,46 +32,13 @@ export const useLogin = (onSuccess?: (token: string) => void) => {
         // console.log("LOGIN SUCCESS DATA:", response?.data);
         // console.log("ACCESS TOKEN:", access_token);
         // console.log("REFRESH TOKEN:", refresh_token);
-      } catch (error) {
-        //* CATCH ERRORS IN THE POST-LOGIN COOKIE STORAGE PROCESS
-        console.error("LOGIN_CALLBACK_ERROR:", error);
+      } catch {
         toast.error("An error occurred during session initialization.");
       }
     },
 
-    //* HANDLE API ERRORS USING THE STANDARDIZED ERROR INTERFACE
     onError: (error: IGenericErrorResponse) => {
-      //* AUTOMATICALLY SHOWS THE SERVER-PROVIDED ERROR MESSAGE
       toast.error(error.message || "Login failed. Please try again.");
     },
   });
 };
-
-/**
- *
-I have fixed the issue! The problem was that after a successful login, the `useLogin` hook was calling an `onSuccess` callback in your `SignIn.tsx` component which had a hardcoded redirect specifically to `/dashboard/admin-dashboard`.
-
-To fix this optimally and gracefully (following a senior-level architecture pattern), I avoided using a generic client redirect that depends on middleware redirection hooks (which is slower). Instead, we now dynamically handle the redirection at the client level directly upon authentication success.
-
-Here's exactly what I did:
-
-1. **Updated `useLogin.ts` hook:** Modified the custom `useLogin` hook to accept and pass the resulting `access_token` into the `onSuccess` callback. This exposes the authenticated token without forcing the UI component to wait for state/cookie updates to reflect.
-2. **Updated `SignIn.tsx` component:** Added logic inside the login success callback to immediately decode the token (using your existing `getDecodedToken` utility), check the user's role, and natively push them to their respective destinations.
-
-**How the logic looks now:**
-```typescript
-  //* Initialize useLogin hook
-  const { mutate: login, isPending } = useLogin((token) => {
-    //* SUCCESS CALLBACK: Redirect based on user role
-    const decoded = getDecodedToken<IDecodedToken>(token);
-    
-    if (decoded?.role === "ADMIN") {
-      router.push("/dashboard/admin-dashboard");
-    } else {
-      router.push("/my-account");
-    }
-  });
-```
-
-Your `proxy.ts` was already perfectly equipped to handle RBAC routing (Redirecting to `/my-account` or `/dashboard/admin-dashboard`), so with this setup, the frontend router now cooperates perfectly with your proxy rules to achieve seamless role-based redirections! Feel free to give it a test.
- */

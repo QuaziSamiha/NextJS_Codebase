@@ -3,6 +3,34 @@ import { CategoryStatus, ICategory } from "../types/category.type";
 import CustomTooltipPrimary from "@/components/shared/tooltip/CustomTooltipPrimary";
 import { truncateText } from "@/lib/utils/truncateText";
 
+const statusStyles: Record<string, { color: string; bg: string; border: string }> = {
+  [CategoryStatus.ACTIVE]: {
+    color: "oklch(0.72 0.15 145)",
+    bg: "oklch(0.60 0.15 145 / 0.15)",
+    border: "oklch(0.60 0.15 145 / 0.30)",
+  },
+  [CategoryStatus.INACTIVE]: {
+    color: "oklch(0.72 0.19 15)",
+    bg: "oklch(0.53 0.21 15 / 0.15)",
+    border: "oklch(0.53 0.21 15 / 0.30)",
+  },
+  [CategoryStatus.DRAFT]: {
+    color: "oklch(0.72 0.16 250)",
+    bg: "oklch(0.55 0.16 250 / 0.15)",
+    border: "oklch(0.55 0.16 250 / 0.30)",
+  },
+  [CategoryStatus.ARCHIVED]: {
+    color: "oklch(0.78 0.15 80)",
+    bg: "oklch(0.65 0.15 80 / 0.15)",
+    border: "oklch(0.65 0.15 80 / 0.30)",
+  },
+  [CategoryStatus.HIDDEN]: {
+    color: "oklch(0.65 0.008 340)",
+    bg: "oklch(0.50 0.008 340 / 0.12)",
+    border: "oklch(0.50 0.008 340 / 0.25)",
+  },
+};
+
 export const getCategoryColumns = (
   handleView: (data: ICategory) => void,
   handleEdit: (data: ICategory) => void,
@@ -11,31 +39,29 @@ export const getCategoryColumns = (
     accessorKey: "name",
     header: "Category Name",
     cell: ({ row }) => (
-      <div className={`text-sm capitalize text-slate-800`}>
+      <span className="text-sm text-white/80 capitalize">
         {truncateText(row.original.name, 50)}
-      </div>
+      </span>
     ),
   },
   {
     accessorKey: "status",
     header: "Status",
-    cell: ({ row }) => (
-      <div
-        className={`capitalize font-semibold text-sm w-fit rounded px-3 py-1.5 ${
-          row.original.status === CategoryStatus.ACTIVE
-            ? "text-green-600 bg-green-100"
-            : row.original.status === CategoryStatus.INACTIVE
-              ? "text-red-600 bg-red-100"
-              : row.original.status === CategoryStatus.DRAFT
-                ? "text-blue-600 bg-blue-100"
-                : row.original.status === CategoryStatus.ARCHIVED
-                  ? "text-yellow-600 bg-yellow-100"
-                  : "text-gray-600 bg-gray-100"
-        }`}
-      >
-        {row.original.status.toLowerCase()}
-      </div>
-    ),
+    cell: ({ row }) => {
+      const s = statusStyles[row.original.status] ?? statusStyles[CategoryStatus.HIDDEN];
+      return (
+        <span
+          className="inline-block capitalize text-xs font-semibold px-3 py-1 rounded-full"
+          style={{
+            color: s.color,
+            background: s.bg,
+            border: `1px solid ${s.border}`,
+          }}
+        >
+          {row.original.status.toLowerCase()}
+        </span>
+      );
+    },
   },
   {
     accessorKey: "actions",

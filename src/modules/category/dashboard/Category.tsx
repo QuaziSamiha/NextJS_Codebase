@@ -1,6 +1,7 @@
 "use client";
 
 import { useGetAll } from "@/hooks/api/useGetAll";
+import { API } from "@/constants/api.constants";
 import { useState } from "react";
 import { ICategory } from "../types/category.type";
 import { IMeta } from "@/types/response.type";
@@ -34,7 +35,7 @@ export default function Category() {
     isLoading: isCategoryLoading,
     refetch: refetchCategory,
   } = useGetAll<{ data: ICategory[]; meta: IMeta }>(
-    `category/all-categories`,
+    API.CATEGORY.ALL,
     [
       "getCategoryMeta",
       String(currentPage),
@@ -50,7 +51,7 @@ export default function Category() {
   return (
     <section className="flex flex-col gap-6">
       <section className="flex items-center justify-between">
-        <p className="text-2xl font-semibold text-slate-800">Category</p>
+        <p className="text-2xl font-semibold text-white tracking-tight">Category</p>
         <AddButton label="Add Category" setOpen={setOpenModal} />
 
         <CustomModalPrimary

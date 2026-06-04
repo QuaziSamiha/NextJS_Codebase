@@ -2,22 +2,25 @@ import { apiService } from "@/services/api.service";
 import { IGenericErrorResponse, IResponseSuccess } from "@/types/response.type";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "react-toastify";
+import { useApiError } from "./useApiError";
 
 export const usePatch = <T>(
   endpoint: string,
   onSuccess?: (data: T) => void,
   onError?: (error: IGenericErrorResponse) => void,
 ) => {
-  return useMutation({
-    // We pass "PATCH" instead of "POST" here
-    mutationFn: (data: Record<string, unknown> | FormData) =>
-      apiService.mutation("PATCH", endpoint, data) as Promise<IResponseSuccess>,
+  const handleError = useApiError();
 
-    onSuccess: (response: IResponseSuccess) => {
+  return useMutation({
+    mutationFn: (data: Record<string, unknown> | FormData) =>
+      apiService.mutation("PATCH", endpoint, data) as Promise<IResponseSuccess<T>>,
+
+    onSuccess: (response: IResponseSuccess<T>) => {
       const { statusCode, message, data } = response;
-      
+
       if (statusCode >= 200 && statusCode < 300) {
-        toast.success(message || "Updated successfully");
+        const msg = Array.isArray(message) ? message[0] : message;
+        toast.success(msg || "Updated successfully");
       } else if (statusCode >= 400 && statusCode < 500) {
         if (Array.isArray(message)) {
           message.forEach((msg: string) => toast.error(msg));
@@ -28,14 +31,14 @@ export const usePatch = <T>(
         toast.error("Something went wrong. Please try again later.");
       }
 
-      if (onSuccess) {
-        onSuccess(data as T);
-      }
+      onSuccess?.(data);
     },
 
     onError: (error: IGenericErrorResponse) => {
-      toast.error(error.message || "An error occurred");
-      if (onError) onError(error);
+      handleError(error);
+      onError?.(error);
     },
+
+    retry: false,
   });
 };

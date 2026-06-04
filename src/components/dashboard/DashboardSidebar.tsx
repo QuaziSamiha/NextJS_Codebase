@@ -9,7 +9,7 @@ export default function DashboardSidebar() {
   const { currentLocale, pathName } = useNavigationMetadata();
 
   return (
-    <aside className="fixed bg-white flex flex-col gap-2 p-4 w-60 border-r border-slate-300 h-screen overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300">
+    <aside className="fixed glass-sidebar flex flex-col gap-1 p-4 w-60 h-screen overflow-y-auto">
       {DASHBOARD_LINKS.map((link) => (
         <NavItem
           key={link.href}
@@ -32,14 +32,26 @@ function NavItem({
   currentLocale: string;
 }) {
   const { label, href, icon: Icon, path } = item;
+  const isActive = pathName === `/${currentLocale}${path}`;
 
   return (
     <Link
       href={href}
-      className={`${pathName === `/${currentLocale}${path}` ? "bg-primary-700 text-white" : "text-slate-800"} hover:bg-primary-500 hover:text-white flex items-center gap-3 p-3 font-semibold rounded-lg transition-colors duration-200`}
+      className={`flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-sm transition-all duration-200 group ${
+        isActive
+          ? "btn-maroon shadow-lg"
+          : "text-white/60 hover:text-white hover:bg-white/8"
+      }`}
     >
-      <Icon className="w-5 h-5" />
-      <span className="text-sm">{label}</span>
+      <Icon
+        className={`w-4 h-4 shrink-0 transition-transform duration-200 group-hover:scale-110 ${
+          isActive ? "text-white" : "text-white/50 group-hover:text-white"
+        }`}
+      />
+      <span>{label}</span>
+      {isActive && (
+        <span className="ml-auto w-1.5 h-1.5 rounded-full bg-white/60" />
+      )}
     </Link>
   );
 }

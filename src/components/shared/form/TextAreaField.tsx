@@ -1,4 +1,3 @@
-import { Textarea } from "@/components/ui/textarea";
 import { ITextArea } from "@/types/form.type";
 import { FieldValues, Path, PathValue, useController } from "react-hook-form";
 
@@ -22,49 +21,66 @@ const TextAreaField = <T extends FieldValues>({
     defaultValue: defaultValue as PathValue<T, Path<T>>,
   });
 
+  const fieldId = `field-${String(name)}`;
+  const errorId = `${fieldId}-error`;
+
   const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     field.onChange(e.target.value);
-    if (trigger) {
-      trigger(field.name);
-    }
+    trigger?.(field.name);
   };
 
-  // 🦴 Skeleton Loader
   if (isLoading) {
     return (
       <div className="flex flex-col gap-2 w-full animate-pulse">
-        <div className="h-4 w-1/3 bg-neutral-200 rounded"></div>
-        <div
-          className={`w-full h-[${rowNo * 12}px] bg-neutral-200 rounded`}
-        ></div>
+        <div className="h-3 w-1/3 rounded-md" style={{ background: "oklch(1 0 0 / 0.08)" }} />
+        <div className="w-full h-40 rounded-xl" style={{ background: "oklch(1 0 0 / 0.06)" }} />
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col gap-2 w-full relative">
-      <label className="text-slate-800 font-semibold text-sm pl-2">
+    <div className="flex flex-col gap-1.5 w-full relative">
+      <label htmlFor={fieldId} className="text-white/70 text-xs font-semibold uppercase tracking-wider pl-1">
         {labelName}
         {isRequired && !disabled && (
-          <span className="text-red-500 text-base px-0.5">*</span>
+          <span className="text-primary-500 text-sm px-0.5" aria-hidden="true">*</span>
         )}
       </label>
 
-      <Textarea
-        id={String(name)}
+      <textarea
+        id={fieldId}
         placeholder={placeholderText}
         disabled={disabled}
         name={field.name}
         value={field.value ?? ""}
         onChange={handleChange}
         rows={rowNo}
-        className="w-full border rounded p-2 resize-none"
+        aria-required={isRequired}
+        aria-invalid={!!fieldState.error}
+        aria-describedby={fieldState.error ? errorId : undefined}
+        className="w-full resize-none rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/25 outline-none disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+        style={{
+          background: "oklch(1 0 0 / 0.07)",
+          backdropFilter: "blur(12px)",
+          WebkitBackdropFilter: "blur(12px)",
+          border: fieldState.error
+            ? "1px solid oklch(0.63 0.23 20 / 0.50)"
+            : "1px solid oklch(1 0 0 / 0.12)",
+        }}
+        onFocus={(e) => {
+          e.currentTarget.style.border = "1px solid oklch(0.53 0.21 6 / 0.55)";
+          e.currentTarget.style.boxShadow =
+            "0 0 0 3px oklch(0.53 0.21 6 / 0.14), 0 0 20px oklch(0.53 0.21 6 / 0.10)";
+        }}
+        onBlur={(e) => {
+          e.currentTarget.style.border = "1px solid oklch(1 0 0 / 0.12)";
+          e.currentTarget.style.boxShadow = "none";
+        }}
       />
 
-      {/* Error Message */}
       {fieldState?.error && !disabled && (
-        <p className="text-red-500 text-xs font-medium pl-2 absolute bottom-[-24px] left-0">
-          {fieldState?.error?.message}
+        <p id={errorId} role="alert" className="text-red-400 text-xs font-medium pl-1">
+          {fieldState.error.message}
         </p>
       )}
     </div>
