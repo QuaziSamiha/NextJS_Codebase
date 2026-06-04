@@ -73,5 +73,5 @@ Here's exactly what I did:
   });
 ```
 
-Your `middleware.ts` was already perfectly equipped to handle RBAC routing (Redirecting to `/my-account` or `/dashboard/admin-dashboard`), so with this setup, the frontend router now cooperates perfectly with your middleware rules to achieve seamless role-based redirections! Feel free to give it a test.
+Your `proxy.ts` was already perfectly equipped to handle RBAC routing (Redirecting to `/my-account` or `/dashboard/admin-dashboard`), so with this setup, the frontend router now cooperates perfectly with your proxy rules to achieve seamless role-based redirections! Feel free to give it a test.
  */

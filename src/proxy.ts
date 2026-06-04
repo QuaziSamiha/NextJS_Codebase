@@ -12,7 +12,7 @@ import { getDecodedToken } from "./modules/auth/utils/jwt.utils";
 //* INITIALIZE next-intl MIDDLEWARE - TO HANDLE MULTI LANGUAGE ROUTING (CUSTOM CONFIGURATION)
 const intlMiddleware = createMiddleware(routing);
 
-export default function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const intlResponse = intlMiddleware(req);
 
   const { pathname } = req.nextUrl;
@@ -98,7 +98,7 @@ export default function middleware(req: NextRequest) {
   // * Rule 5: Block non-admin users from admin routes
   if (isAdminPath && userRole !== "ADMIN") {
     return NextResponse.redirect(new URL("/", req.url));
-  } 
+  }
 
   // ✅ Rule 6 (Optional): Protect customer routes
   /*
@@ -120,29 +120,3 @@ export const config = {
     "/(th|en)/:path*",
   ],
 };
-
-// ? =========== INITIAL VERSION WITHOUT RBAC LOGIC ===========
-
-// import createMiddleware from "next-intl/middleware";
-// import { routing } from "./i18n/routing";
-
-// export default createMiddleware(routing);
-
-// export const config = {
-//   // Use a negative lookahead to skip internal Next.js paths
-//   // This allows /api/auth/... to bypass the internationalization middleware
-//   matcher: [
-//     // Match all pathnames except for
-//     // - API routes (/api)
-//     // - Next.js internals (_next)
-//     // - Static files (e.g. /favicon.ico, /images)
-//     "/((?!api|_next|.*\\..*).*)",
-//     "/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)",
-
-//     // Always run for the root and localized paths
-//     "/",
-//     "/(th|en)/:path*",
-//   ],
-//   //! Match only internationalized pathnames -- Minhaz vai code
-//   // matcher: ["/", "/(th|en)/:path*"],
-// };

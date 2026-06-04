@@ -1,4 +1,4 @@
-This code is a **Next.js Middleware** file (`middleware.ts`). In Next.js, middleware intercepts incoming HTTP requests before they are completed. This specific middleware is doing three main things:
+This code is a **Next.js Proxy** file (`proxy.ts`). In Next.js, proxy files are the modern replacement for legacy middleware files. This specific proxy is doing three main things:
 
 1. **Internationalization (i18n):** Handling multi-language routing (e.g., `/en/home` vs `/th/home`).
 2. **Authentication:** Checking if a user is logged in by looking at their JWT cookies.
@@ -15,10 +15,10 @@ const intlMiddleware = createMiddleware(routing);
 
 This initializes the `next-intl` middleware using your custom `routing` configuration. This handles redirecting users to their preferred language (like Thai or English) and setting up language cookies/headers.
 
-### 2. The Core Middleware Function
+### 2. The Core Proxy Function
 
 ```typescript
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   // ✅ Run intl middleware FIRST
   const intlResponse = intlMiddleware(req);
 ```
