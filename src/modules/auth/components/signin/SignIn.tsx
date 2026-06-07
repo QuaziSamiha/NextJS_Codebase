@@ -38,6 +38,7 @@ export default function SignIn() {
   });
 
   const onSubmit: SubmitHandler<SignInFormValues> = (data) => {
+    console.log(data);
     login(data);
   };
 
@@ -78,7 +79,7 @@ export default function SignIn() {
           <Link
             href="/forgot-password"
             // onClick={handleForgotPassword}
-            className="text-primary-700 hover:text-greenPrimary-600 font-medium text-sm cursor-pointer"
+            className="text-mauve-800 hover:text-greenPrimary-600 font-medium text-sm cursor-pointer"
           >
             {t("forgotPassword")}
             {/* Forgot Password? */}
@@ -117,7 +118,7 @@ export default function SignIn() {
           {/* Don&apos;t have an account? */}
           {t("noAccount")}
         </span>
-        <Link href="/signup" className="ml-1 font-semibold text-primary-700">
+        <Link href="/signup" className="ml-1 font-semibold text-mauve-800">
           {t("signUpLink")}
         </Link>
       </footer>

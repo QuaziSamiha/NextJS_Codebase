@@ -20,9 +20,9 @@ export default function CustomerSidebar() {
           <div
             className={`${
               pathName === `/${currentLocale}/my-account`
-                ? "bg-primary-500 text-white"
-                : "text-primary-700"
-            } hover:bg-neutral-100 hover:text-primary-700 flex items-center gap-3 p-4 font-semibold rounded-lg cursor-pointer`}
+                ? "bg-mauve-700 text-white"
+                : "text-mauve-800"
+            } hover:bg-neutral-100 hover:text-mauve-800 flex items-center gap-3 p-4 font-semibold rounded-lg cursor-pointer`}
           >
             <HiOutlineUser className="font-semibold w-5 h-5" />
             <p>Account Information</p>
@@ -32,9 +32,9 @@ export default function CustomerSidebar() {
           <div
             className={`${
               pathName === `/${currentLocale}/my-order`
-                ? "bg-primary-500 text-white"
-                : "text-primary-700"
-            } hover:bg-neutral-100 hover:text-primary-700 flex items-center gap-3 p-4 font-semibold rounded-lg cursor-pointer`}
+                ? "bg-mauve-700 text-white"
+                : "text-mauve-800"
+            } hover:bg-neutral-100 hover:text-mauve-800 flex items-center gap-3 p-4 font-semibold rounded-lg cursor-pointer`}
           >
             <BsBox className="font-semibold w-5 h-5" />
             <p>Order</p>
@@ -44,9 +44,9 @@ export default function CustomerSidebar() {
           <div
             className={`${
               pathName === `/${currentLocale}/wishlist`
-                ? "bg-primary-500 text-white"
-                : "text-primary-700"
-            } hover:bg-neutral-100 hover:text-primary-700 flex items-center gap-3 p-4 font-semibold rounded-lg cursor-pointer`}
+                ? "bg-mauve-700 text-white"
+                : "text-mauve-800"
+            } hover:bg-neutral-100 hover:text-mauve-800 flex items-center gap-3 p-4 font-semibold rounded-lg cursor-pointer`}
           >
             <IoMdHeartEmpty className="font-semibold w-5 h-5" />
             <p>Wishlist</p>
@@ -57,9 +57,9 @@ export default function CustomerSidebar() {
             onClick={handleLogout}
             className={`${
               pathName === `/${currentLocale}/my-account/`
-                ? "bg-primary-500 text-white"
-                : "text-primary-700"
-            } hover:bg-neutral-100 hover:text-primary-700 flex items-center gap-3 p-4 font-semibold w-full rounded-lg cursor-pointer`}
+                ? "bg-mauve-700 text-white"
+                : "text-mauve-800"
+            } hover:bg-neutral-100 hover:text-mauve-800 flex items-center gap-3 p-4 font-semibold w-full rounded-lg cursor-pointer`}
           >
             <LuLogOut className="font-semibold w-5 h-5" />
             <p>Logout</p>

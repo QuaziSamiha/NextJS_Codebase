@@ -20,8 +20,8 @@ export default function ForgotPassword() {
     },
   });
 
-  const onSubmit: SubmitHandler<ForgotPasswordFormValues> = (_data) => {
-    // TODO: connect to API endpoint
+  const onSubmit: SubmitHandler<ForgotPasswordFormValues> = (data) => {
+    console.log(data);
   };
 
   return (
@@ -59,7 +59,7 @@ export default function ForgotPassword() {
       {/* Footer Link */}
       <footer className="text-center text-sm">
         <span className="text-muted-foreground">Back to</span>
-        <Link href="/signin" className="ml-1 font-semibold text-primary-700">
+        <Link href="/signin" className="ml-1 font-semibold text-mauve-800">
           {/* {t("signUpLink")} */}
           Sign In
         </Link>

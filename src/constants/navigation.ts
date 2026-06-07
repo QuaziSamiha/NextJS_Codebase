@@ -1,6 +1,6 @@
 //* THIS FILE CONTAINS : DASHBOARD_LINKS, PUBLIC_NAV_LINKS
 
-import { BsBox } from "react-icons/bs";
+import { BsBox, BsBoxSeam, BsBoxes } from "react-icons/bs";
 import {
   MdOutlineContactMail,
   MdOutlineContactSupport,
@@ -43,6 +43,18 @@ export const DASHBOARD_LINKS: IDashboardNavLink[] = [
     href: "/dashboard/product",
     icon: BsBox,
     path: `/dashboard/product`,
+  },
+  {
+    label: "Combo Product",
+    href: "/dashboard/combo",
+    icon: BsBoxes,
+    path: `/dashboard/combo`,
+  },
+  {
+    label: "Inventory",
+    href: "/dashboard/inventory",
+    icon: BsBoxSeam,
+    path: `/dashboard/inventory`,
   },
   {
     label: "Order",

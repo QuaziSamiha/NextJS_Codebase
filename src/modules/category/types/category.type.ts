@@ -1,3 +1,5 @@
+import { IAdminUser } from "@/modules/user/types/user.types";
+
 /**
  * Category Status Enum matching Prisma CategoryProductStatus
  */
@@ -52,14 +54,17 @@ export interface ICategory {
   createdBy: number | null;
   updatedBy: number | null;
 
+  // Derived counts
+  childrenCount: number;
+
   // Relations (Optional based on include logic)
   parent?: ICategory | null;
   children?: ICategory[];
-  // createdByUser?: IUser; // Add User interface when ready
-  // updatedByUser?: IUser;
+  createdByUser?: IAdminUser | null;
+  updatedByUser?: IAdminUser | null;
 }
 
-export interface IRootCategory {
+export interface IOptionCategory {
   id: number;
   name: string;
 }

@@ -1,5 +1,5 @@
-import UnderDevelopment from "../../shared/common/UnderDevelopment";
+import WishlistView from "@/modules/wishlist/public/Wishlist";
 
 export default function Wishlist() {
-  return <UnderDevelopment />;
+  return <WishlistView />;
 }

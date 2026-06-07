@@ -12,6 +12,7 @@ import { ICustomModalPrimary } from "@/types/share-component.type";
 export default function CustomModalPrimary({
   open,
   onOpenChange,
+  // footerButton,
   footerRequired,
   dialogHeight = "max-h-[80vh]",
   dialogWidth = "w-[60vw]",
@@ -21,37 +22,28 @@ export default function CustomModalPrimary({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <VisuallyHidden>
         <DialogTrigger asChild>
-          <button>Open</button>
+          <button>Hidden Button</button>
         </DialogTrigger>
       </VisuallyHidden>
-
       <DialogContent
-        className={`${dialogWidth} ${dialogHeight} overflow-y-auto overflow-x-hidden mt-8`}
-        style={{
-          background: "oklch(0.10 0.022 340)",
-          backdropFilter: "blur(32px) saturate(200%)",
-          WebkitBackdropFilter: "blur(32px) saturate(200%)",
-          border: "1px solid oklch(1 0 0 / 0.10)",
-          boxShadow: "0 24px 64px oklch(0 0 0 / 0.65), inset 0 1px 0 oklch(1 0 0 / 0.10)",
-          borderRadius: "1.25rem",
-        }}
+        className={`${dialogWidth} ${dialogHeight} overflow-y-auto scroll-auto mt-8 overflow-x-hidden`}
       >
         <VisuallyHidden>
-          <DialogTitle>Dialog</DialogTitle>
+          <DialogTitle>Hidden title</DialogTitle>
         </VisuallyHidden>
         {children}
       </DialogContent>
-
       {footerRequired && (
-        <DialogFooter className="flex items-end justify-end gap-3 px-6 pb-5">
+        <DialogFooter className="flex items-end justify-end gap-4">
           <DialogClose asChild>
             <button
               type="button"
-              className="btn-glass-outline rounded-xl px-5 py-2.5 text-sm"
+              className="border border-neutral-300 font-semibold text-base text-neutral-600 rounded cursor-pointer px-5 py-2.5"
             >
               Close
             </button>
           </DialogClose>
+          {/* {footerButton} */}
         </DialogFooter>
       )}
     </Dialog>

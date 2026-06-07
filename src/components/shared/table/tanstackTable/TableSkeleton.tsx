@@ -7,17 +7,10 @@ export default function TableSkeleton({ columns, rows }: ITableSkeletonProps) {
   return (
     <>
       {Array.from({ length: rows }).map((_, rowIdx) => (
-        <tr
-          key={rowIdx}
-          className="animate-pulse"
-          style={{ borderBottom: "1px solid oklch(1 0 0 / 0.05)" }}
-        >
+        <tr key={rowIdx} className="border border-gray-100 animate-pulse">
           {Array.from({ length: columns }).map((_, colIdx) => (
             <td key={colIdx} className="px-6 py-4">
-              <div
-                className="h-4 w-full rounded-md"
-                style={{ background: "oklch(1 0 0 / 0.06)" }}
-              />
+              <div className="h-4 w-full bg-gray-100 rounded" />
             </td>
           ))}
         </tr>

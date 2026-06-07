@@ -10,7 +10,6 @@ import SubmitButton from "@/components/shared/form/SubmitButton";
 import { Link, useRouter } from "@/i18n/navigation";
 import { usePost } from "@/hooks/api/usePost";
 import { SignUpFormValues, signUpSchema } from "../../schemas/signup.schema";
-import { API } from "@/constants/api.constants";
 import { useSocialAuth } from "../../hooks/useSocialAuth";
 // import { signIn } from "next-auth/react";
 
@@ -35,9 +34,13 @@ export default function SignUp() {
 
   //* --- API LOGIC ---
   const { mutate: createNewUser, isPending } = usePost(
-    API.USER.CREATE,
-    () => {
+    "/user/create-user",
+    (data) => {
+      console.log("Account created successfully:", data);
       router.push(`/signin`);
+    },
+    (error) => {
+      console.error("Signup failed:", error);
     },
   );
 
@@ -153,7 +156,7 @@ export default function SignUp() {
         <span className="text-muted-foreground">
           {t("alreadyHaveAccount")}{" "}
         </span>
-        <Link href="/signin" className="ml-1 font-semibold text-primary-700">
+        <Link href="/signin" className="ml-1 font-semibold text-mauve-800">
           {t("signInLink")}
         </Link>
       </footer>

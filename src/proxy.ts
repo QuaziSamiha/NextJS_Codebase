@@ -32,9 +32,6 @@ export function proxy(req: NextRequest) {
     if (decoded) {
       userRole = decoded.role as TUserRole;
       isExpired = decoded.exp * 1000 < Date.now();
-
-      // console.log("ROLE:", userRole);
-      // console.log("PATH:", path);
     } else {
       userRole = null;
       isLoggedIn = false;
@@ -99,13 +96,6 @@ export function proxy(req: NextRequest) {
   if (isAdminPath && userRole !== "ADMIN") {
     return NextResponse.redirect(new URL("/", req.url));
   }
-
-  // ✅ Rule 6 (Optional): Protect customer routes
-  /*
-  if (isCustomerPath && !isLoggedIn) {
-    return NextResponse.redirect(new URL("/login", req.url));
-  }
-  */
 
   return intlResponse;
 }

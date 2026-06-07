@@ -1,36 +1,45 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
-import { Menu, Search, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { LiaShoppingBagSolid } from "react-icons/lia";
+import { IoMdHeartEmpty } from "react-icons/io";
 import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
 
 import UserAccountDropdown from "../dropdown/UserAccountDropdown";
 import LanguageSwitcher from "./LanguageSwitcher";
+import SearchProductsDialog from "./SearchProductsDialog";
 import { useNavigationMetadata } from "@/hooks/useNavigationMetadata";
 import { NAV_LINKS } from "@/constants/navigation";
 import { useUser } from "@/modules/user/hooks/useUser";
+import { useWishlist } from "@/modules/wishlist/hooks/useWishlist";
+import { useCart } from "@/modules/cart/hooks/useCart";
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
+  const [mounted, setMounted] = useState(false);
   const { currentLocale, pathName } = useNavigationMetadata();
   const isHome = pathName.endsWith(`/${currentLocale}`);
   const { isAuthenticated } = useUser();
+  const { count: wishlistCount, isHydrated: wishlistHydrated } = useWishlist();
+  const { totalQuantity: cartCount, isHydrated: cartHydrated } = useCart();
+  const t = useTranslations("Navbar");
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   return (
     <nav
-      className="fixed top-0 left-0 right-0 z-1000 w-full transition-all duration-300 glass-nav"
+      className={`fixed top-0 left-0 right-0 z-1000 border-b backdrop-blur-sm w-full transition-all ${
+        isHome
+          ? "bg-transparent border-white"
+          : "bg-primary-700/5 border-neutral-200"
+      }`}
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20 py-4">
@@ -39,9 +48,9 @@ export default function Navbar() {
             <Image
               src="/images/common/logo.png"
               alt="Logo"
-              height={58}
-              width={58}
-              className="w-14 h-14 drop-shadow-lg"
+              height={56}
+              width={56}
+              className="w-14 h-14"
             />
           </Link>
 
@@ -50,7 +59,8 @@ export default function Navbar() {
             {NAV_LINKS.map((link) => (
               <NavLink
                 key={link.href}
-                {...link}
+                href={link.href}
+                label={t(link.label as "Home" | "Product" | "Blog" | "Contact")}
                 currentLocale={currentLocale}
                 pathName={pathName}
                 isHome={isHome}
@@ -60,20 +70,53 @@ export default function Navbar() {
 
           <div className="flex items-center space-x-4">
             {/* SEARCH MODAL */}
-            <SearchModal />
+            <SearchProductsDialog isHome={isHome} />
+
+            {/* WISHLIST */}
+            <Link
+              href="/wishlist"
+              locale={currentLocale}
+              aria-label="Wishlist"
+              className="relative inline-flex items-center"
+            >
+              <IoMdHeartEmpty
+                className={`w-6 h-6 ${isHome ? "text-white" : "text-mauve-800"}`}
+              />
+              {wishlistHydrated && wishlistCount > 0 && (
+                <span className="absolute -top-1.5 -right-2 min-w-4.5 h-4.5 px-1 rounded-full bg-mauve-700 text-white text-[10px] font-bold flex items-center justify-center">
+                  {wishlistCount > 99 ? "99+" : wishlistCount}
+                </span>
+              )}
+            </Link>
 
             {/* SHOPPING BAG */}
-            <Link href="/my-cart" locale={currentLocale}>
-              <LiaShoppingBagSolid className="w-5 h-5 text-white/80 hover:text-white transition-colors" />
+            <Link
+              href="/my-cart"
+              locale={currentLocale}
+              aria-label="My Cart"
+              className="relative inline-flex items-center"
+            >
+              <LiaShoppingBagSolid
+                className={`w-6 h-6 ${isHome ? "text-white" : "text-mauve-800"}`}
+              />
+              {cartHydrated && cartCount > 0 && (
+                <span className="absolute -top-1.5 -right-2 min-w-4.5 h-4.5 px-1 rounded-full bg-mauve-700 text-white text-[10px] font-bold flex items-center justify-center">
+                  {cartCount > 99 ? "99+" : cartCount}
+                </span>
+              )}
             </Link>
 
             {/* USER SECTION */}
-            {isAuthenticated ? (
+            {mounted && isAuthenticated ? (
               <UserAccountDropdown />
             ) : (
               <Link href="/signin" locale={currentLocale}>
-                <button className="hidden sm:block text-sm font-medium text-white/80 hover:text-white transition-colors cursor-pointer px-4 py-1.5 rounded-full border border-white/15 hover:border-white/30 hover:bg-white/8 backdrop-blur-sm">
-                  Sign In
+                <button
+                  className={`text-base cursor-pointer max-sm:hidden hover:text-white transition-colors ${
+                    isHome ? "text-white text-shadow-lg/70" : "text-mauve-800"
+                  }`}
+                >
+                  {t("login")}
                 </button>
               </Link>
             )}
@@ -84,7 +127,7 @@ export default function Navbar() {
             <Button
               variant="ghost"
               size="icon"
-              className="lg:hidden text-white/80 hover:text-white hover:bg-white/10"
+              className="lg:hidden text-white"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
             >
               {isMenuOpen ? (
@@ -96,14 +139,15 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* MOBILE MENU */}
+        {/* MOBILE VIEW */}
         {isMenuOpen && (
-          <div className="lg:hidden py-5 border-t border-white/8">
-            <div className="flex flex-col space-y-1">
+          <div className="lg:hidden py-4 bg-transparent backdrop-blur-sm">
+            <div className="flex flex-col space-y-4">
               {NAV_LINKS.map((link) => (
                 <NavLink
                   key={link.href}
-                  {...link}
+                  href={link.href}
+                  label={t(link.label as "Home" | "Product" | "Blog" | "Contact")}
                   mobile
                   onClick={() => setIsMenuOpen(false)}
                   currentLocale={currentLocale}
@@ -111,13 +155,13 @@ export default function Navbar() {
                   isHome={isHome}
                 />
               ))}
-              {!isAuthenticated && (
+              {(!mounted || !isAuthenticated) && (
                 <Link
                   onClick={() => setIsMenuOpen(false)}
                   href="/signin"
-                  className="text-white/80 text-base font-medium py-2 px-3 rounded-lg hover:bg-white/8 transition-colors"
+                  className="text-white text-lg font-medium text-shadow-lg/70"
                 >
-                  Sign In
+                  {t("login")}
                 </Link>
               )}
             </div>
@@ -143,6 +187,7 @@ const NavLink = ({
   label,
   currentLocale,
   pathName,
+  isHome,
   onClick,
   mobile,
 }: NavLinkProps) => {
@@ -151,50 +196,19 @@ const NavLink = ({
   const isActive = pathName === fullHref;
 
   const baseStyles = mobile
-    ? `block text-base font-medium py-2 px-3 rounded-lg transition-colors ${
-        isActive
-          ? "text-white bg-primary-700/40"
-          : "text-white/75 hover:text-white hover:bg-white/8"
-      }`
-    : `text-sm font-medium transition-all duration-200 cursor-pointer relative group ${
-        isActive
-          ? "text-white"
-          : "text-white/70 hover:text-white"
-      }`;
+    ? `text-lg font-medium ${isHome ? "text-white" : "text-mauve-800"}`
+    : `text-base hover:underline hover:underline-offset-4 cursor-pointer transition-colors ${
+        isActive ? "underline underline-offset-4" : ""
+      } ${!isHome ? "text-mauve-800" : "text-white text-shadow-lg/70"}`;
 
   return (
-    <Link href={href} locale={currentLocale} onClick={onClick} className={baseStyles}>
+    <Link
+      href={href}
+      locale={currentLocale}
+      onClick={onClick}
+      className={baseStyles}
+    >
       {label}
-      {!mobile && (
-        <span
-          className={`absolute -bottom-1 left-0 h-px bg-linear-to-r from-primary-500 to-primary-400 transition-all duration-300 ${
-            isActive ? "w-full" : "w-0 group-hover:w-full"
-          }`}
-        />
-      )}
     </Link>
   );
 };
-
-const SearchModal = () => (
-  <Dialog>
-    <DialogTrigger asChild>
-      <button className="text-white/70 hover:text-white cursor-pointer transition-colors">
-        <Search className="w-5 h-5" />
-      </button>
-    </DialogTrigger>
-    <DialogContent className="sm:max-w-md glass-card border-white/10">
-      <DialogHeader>
-        <DialogTitle className="text-white">Search Products</DialogTitle>
-      </DialogHeader>
-      <div className="relative py-4">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
-        <Input
-          placeholder="Search..."
-          className="pl-10 glass-input text-white placeholder:text-white/30 border-white/12"
-          autoFocus
-        />
-      </div>
-    </DialogContent>
-  </Dialog>
-);

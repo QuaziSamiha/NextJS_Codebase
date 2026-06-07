@@ -23,12 +23,13 @@ export function useUser() {
   // Determine if the user is authenticated at all
   const isAuthenticated = !!currentUser;
 
-  return { 
-    currentUser, 
-    userId, 
-    isAdmin, 
-    isCustomer, 
+  return {
+    currentUser,
+    userId,
+    isAdmin,
+    isCustomer,
     isAuthenticated,
-    role: currentUser?.role || null 
+    role: currentUser?.role || null,
+    name: currentUser?.name || null,
   };
 }

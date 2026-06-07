@@ -1,77 +1,100 @@
+"use client";
+
 import Image from "next/image";
+import dayjs from "dayjs";
+import { useParams } from "next/navigation";
+import { useGetAll } from "@/hooks/api/useGetAll";
+import { IBlog } from "../../types/blog.type";
 import RelatedBlogs from "./RelatedBlog";
 
 export default function BlogDetails() {
+  const { slug } = useParams<{ slug: string }>();
+
+  const { data, isLoading } = useGetAll<{ data: IBlog }>(
+    `blog/${slug}`,
+    ["blogBySlug", slug],
+    undefined,
+    undefined,
+    Boolean(slug),
+  );
+
+  const blog = data?.data;
+
+  if (isLoading) {
+    return (
+      <section className="container mx-auto px-4 xl:px-0 py-8 mt-32 mb-20">
+        <div className="max-w-5xl mx-auto animate-pulse flex flex-col gap-6">
+          <div className="h-12 w-3/4 bg-neutral-200 rounded" />
+          <div className="h-4 w-48 bg-neutral-200 rounded" />
+          <div className="aspect-21/10 w-full bg-neutral-200 rounded-sm" />
+          <div className="h-4 w-full bg-neutral-200 rounded" />
+          <div className="h-4 w-full bg-neutral-200 rounded" />
+          <div className="h-4 w-5/6 bg-neutral-200 rounded" />
+        </div>
+      </section>
+    );
+  }
+
+  if (!blog) {
+    return (
+      <section className="container mx-auto px-4 xl:px-0 py-8 mt-32 mb-20">
+        <div className="max-w-5xl mx-auto text-center text-slate-500 py-16">
+          Blog not found.
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="container mx-auto px-4 xl:px-0 py-8 mt-32 mb-20">
       <article className="max-w-5xl mx-auto">
         {/* Header Section */}
         <header className="mb-10 max-w-4xl">
+          {blog.blogCategory && (
+            <p className="text-xs font-bold text-primary-600 uppercase tracking-widest mb-3">
+              {blog.blogCategory}
+            </p>
+          )}
           <h1 className="text-slate-900 font-bold text-3xl md:text-5xl leading-tight mb-6">
-            Understanding proper dosage and safety guidelines when using medical cannabis
+            {blog.title}
           </h1>
           <div className="flex items-center gap-2 text-slate-400 text-sm font-medium uppercase tracking-wide">
-            <span>John Doe</span>
+            <span>
+              {dayjs(blog.publishedAt ?? blog.createdAt).format(
+                "MMM DD, YYYY",
+              )}
+            </span>
             <span>•</span>
-            <span>Nov 27, 2025</span>
+            <span>
+              {blog.totalComments > 0
+                ? `${blog.totalComments} Comments`
+                : "No Comments"}
+            </span>
           </div>
         </header>
 
         {/* Hero Image */}
-        <div className="relative w-full aspect-[16/10] md:aspect-[21/10] mb-12 overflow-hidden rounded-sm bg-neutral-100">
-          <Image
-            src="/images/blog/blog1.jpg"
-            alt="Medical Cannabis Capsules"
-            fill
-            priority
-            className="object-cover"
-          />
-        </div>
+        {blog.imageUrl && (
+          <div className="relative w-full aspect-16/10 md:aspect-21/10 mb-12 overflow-hidden rounded-sm bg-neutral-100">
+            <Image
+              src={blog.imageUrl}
+              alt={blog.title}
+              fill
+              priority
+              className="object-cover"
+            />
+          </div>
+        )}
 
         {/* Content Body */}
-        <div className="max-w-4xl space-y-10">
-          <section className="text-slate-500 text-base md:text-lg leading-relaxed">
-            <p>
-              Our mission is to make healthcare more accessible and convenient for everyone. We provide a wide selection of trusted
-              medicines, wellness products, and medical essentials to support your everyday health needs. With a simple and secure
-              ordering process, our platform ensures that quality healthcare products are delivered safely and quickly right to your
-              doorstep, giving you peace of mind and reliable care whenever you need it.
-            </p>
-          </section>
+        <div
+          className="prose prose-slate prose-lg w-full max-w-4xl wrap-break-word whitespace-normal prose-p:whitespace-normal prose-p:wrap-break-word prose-headings:font-bold prose-a:text-primary-600 hover:prose-a:text-mauve-800 prose-img:rounded-xl text-slate-500 leading-relaxed"
+          dangerouslySetInnerHTML={{ __html: blog.content }}
+        />
 
-          <section className="space-y-4">
-            <h2 className="text-slate-800 font-bold text-2xl md:text-3xl">
-              Simple solutions for better healthcare
-            </h2>
-            <div className="text-slate-500 text-base md:text-lg leading-relaxed space-y-6">
-              <p>
-                Providing accessible healthcare solutions is our priority. We offer a wide range of trusted medicines, wellness products,
-                and medical essentials to support your daily health needs. Our platform is designed to make ordering medications
-                simple, safe, and convenient, ensuring that you receive reliable healthcare products right at your doorstep.
-              </p>
-              <p>
-                Providing accessible healthcare solutions is our priority. We offer a wide range of trusted medicines, wellness products,
-                and medical essentials to support your daily health needs. Our platform is designed to make ordering medications
-                simple, safe, and convenient, ensuring that you receive reliable healthcare products right at your doorstep.
-              </p>
-            </div>
-          </section>
-
-          <section className="space-y-4">
-            <h3 className="text-slate-800 font-bold text-2xl md:text-3xl">
-              Convenient solutions for everyday needs
-            </h3>
-            <p className="text-slate-500 text-base md:text-lg leading-relaxed">
-              Providing accessible healthcare solutions is our priority. We offer a wide range of trusted medicines, wellness products,
-              and medical essentials to support your daily health needs. Our platform is designed to make ordering medications
-              simple, safe, and convenient, ensuring that you receive reliable healthcare products right at your doorstep.
-            </p>
-          </section>
-        </div>
-
-        {/* Separator before Related Content */}
+        {/* Related */}
         <div className="mt-20">
-          <RelatedBlogs />
+          <RelatedBlogs currentSlug={blog.slug} />
         </div>
       </article>
     </section>

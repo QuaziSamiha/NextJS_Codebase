@@ -15,7 +15,7 @@ export default function OTPVerification() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // TODO: connect to API endpoint
+    console.log("Submitted OTP:", otp);
   };
   return (
     <section className="bg-backgroundPrimary ">
@@ -57,7 +57,7 @@ export default function OTPVerification() {
               <button
                 type="button"
                 onClick={() => setIsModalOpen(true)}
-                className="mt-2 w-full bg-primary-500 rounded-md text-textPrimary font-semibold text-base py-2.5 px-6 cursor-pointer disabled:cursor-not-allowed"
+                className="mt-2 w-full bg-mauve-700 rounded-md text-textPrimary font-semibold text-base py-2.5 px-6 cursor-pointer disabled:cursor-not-allowed"
               >
                 Verify
               </button>
@@ -75,7 +75,7 @@ export default function OTPVerification() {
               <Link
                 href=""
                 onClick={() => setIsModalOpen(true)}
-                className="font-semibold  text-primary-700"
+                className="font-semibold  text-mauve-800"
               >
                 Resend
               </Link>

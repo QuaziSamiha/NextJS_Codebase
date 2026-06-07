@@ -57,7 +57,7 @@ export default function CustomPagination({
           <button
             onClick={() => onPageChange(currentPage - 1)}
             disabled={currentPage === 1}
-            className="w-8 h-8 px-2 py-1 border rounded bg-primary-500 text-white disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+            className="w-8 h-8 px-2 py-1 border rounded bg-mauve-700 text-white disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
           >
             <GrFormPrevious />
           </button>
@@ -71,7 +71,7 @@ export default function CustomPagination({
                 className={`w-8 h-8 px-2 py-1 border rounded text-white cursor-pointer ${
                   currentPage === page
                     ? "bg-primary-700"
-                    : "bg-primary-500 hover:bg-primary-600"
+                    : "bg-mauve-700 hover:bg-primary-600"
                 }`}
               >
                 {page}
@@ -87,7 +87,7 @@ export default function CustomPagination({
           <button
             onClick={() => onPageChange(currentPage + 1)}
             disabled={currentPage === totalPages}
-            className="w-8 h-8 px-2 py-1 border rounded bg-primary-500 text-white disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+            className="w-8 h-8 px-2 py-1 border rounded bg-mauve-700 text-white disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
           >
             <GrFormNext />
           </button>

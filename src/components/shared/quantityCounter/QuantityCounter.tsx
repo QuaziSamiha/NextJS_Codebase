@@ -78,7 +78,7 @@ export default function QuantityCounter({
 //       <button
 //         type="button"
 //         onClick={handleDecrement}
-//         className="px-4 py-2 cursor-pointer text-xl hover:bg-primary-500 hover:text-white border-r border-primary-500"
+//         className="px-4 py-2 cursor-pointer text-xl hover:bg-mauve-700 hover:text-white border-r border-primary-500"
 //       >
 //         -
 //       </button>
@@ -88,7 +88,7 @@ export default function QuantityCounter({
 //       <button
 //         type="button"
 //         onClick={handleIncrement}
-//         className="px-4 py-2 cursor-pointer text-xl hover:bg-primary-500 hover:text-white border-l border-primary-500"
+//         className="px-4 py-2 cursor-pointer text-xl hover:bg-mauve-700 hover:text-white border-l border-primary-500"
 //       >
 //         +
 //       </button>

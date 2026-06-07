@@ -9,22 +9,15 @@ export const apiService = {
     endpoint: string,
     data: Record<string, unknown> | FormData,
   ) => {
-    const config =
-      data instanceof FormData
-        ? { headers: { "Content-Type": "multipart/form-data" } }
-        : {};
-
     try {
-      // Dynamically call axiosInstance[method] (e.g., axiosInstance.post)
       const response = await axiosInstance({
         method,
         url: endpoint,
         data,
-        ...config,
       });
-      return response.data; // Return the data directly
+      return response.data;
     } catch (error) {
-      throw error; // THROW so TanStack Query picks it up!
+      throw error;
     }
   },
 };

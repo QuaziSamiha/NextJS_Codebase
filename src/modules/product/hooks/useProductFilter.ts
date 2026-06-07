@@ -2,11 +2,10 @@ import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { useCallback } from "react";
 
 export const useProductFilter = () => {
-  const router = useRouter(); //* The Action Hook. It is used to programmatically change the route or perform navigation actions.
-  const pathname = usePathname(); //* The Location Hook. It is used to read the current URL path (the part before the ?)
-  const searchParams = useSearchParams(); //* The Reader Hook. It is used to read the Query Parameters (the part after the ? in a URL).
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
 
-  // Helper to update the URL
   const updateUrl = useCallback(
     (params: URLSearchParams) => {
       router.push(`${pathname}?${params.toString()}`, { scroll: false });
@@ -26,7 +25,6 @@ export const useProductFilter = () => {
       );
     }
 
-    //* Reset page to 1 when filters change
     params.set("page", "1");
     updateUrl(params);
   };
@@ -35,19 +33,28 @@ export const useProductFilter = () => {
     router.push(pathname, { scroll: false });
   };
 
-  // Get active values from URL
   const selectedCategories =
     searchParams.get("parentCategoryIds")?.split(",").map(Number) || [];
-  const selectedProductTypes =
+  const selectedCategoryIds =
     searchParams.get("categoryIds")?.split(",").map(Number) || [];
+  const selectedProductType = searchParams.get("productType") || "";
+  const selectedProductTypes = selectedProductType
+    ? selectedProductType.split(",")
+    : [];
   const selectedPriceRange = searchParams.get("priceRange") || "";
+  const isAnyFilterActive =
+    selectedCategoryIds.length > 0 ||
+    !!selectedProductType ||
+    !!selectedPriceRange;
 
   return {
     updateFilter,
     clearFilters,
     selectedCategories,
+    selectedCategoryIds,
     selectedProductTypes,
+    selectedProductType,
     selectedPriceRange,
-    isAnyFilterActive: searchParams.entries().next().value !== undefined,
+    isAnyFilterActive,
   };
 };

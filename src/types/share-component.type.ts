@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { ColumnDef, Table } from "@tanstack/react-table";
-import { Control, FieldValues, Path, PathValue } from "react-hook-form";
+import { Control, FieldValues, Path, PathValue, UseFormTrigger } from "react-hook-form";
 // ================== Custom Tab ==================
 export interface ITabList {
   label: string;
@@ -114,22 +114,4 @@ export interface IModal {
 export interface IAddButton {
   label: string;
   setOpen: (open: boolean) => void;
-}
-
-// =============== SELECT SINGLE ITEM INPUT FIELD, THERE WILL BE SEARCH OPTION ===================
-export interface ISingleSelectOption {
-  id: string | number;
-  name: string;
-}
-
-export interface ISingleSelectSearch<T extends FieldValues> {
-  labelName: string;
-  name: Path<T>;
-  options: ISingleSelectOption[];
-  control: Control<T>;
-  isRequired?: boolean;
-  isLoading?: boolean;
-  defaultValue?: PathValue<T, Path<T>>;
-  isDisabled?: boolean;
-  onSelectionChange?: (id: string, name: string) => void;
 }

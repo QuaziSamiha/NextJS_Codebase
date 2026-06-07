@@ -6,43 +6,44 @@ import {
   ContactSendMessageFormValues,
   ContactSendMessageSchema,
 } from "../schemas/contact.send-message.schema";
-import UnderDevelopmentModal from "@/components/shared/common/UnderDevelopmentModal";
-import { useState } from "react";
 import InputField from "@/components/shared/form/InputField";
 import TextAreaField from "@/components/shared/form/TextAreaField";
+import { useTranslations } from "next-intl";
+import { usePost } from "@/hooks/api/usePost";
 
 export default function ContactForm() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const { trigger, control, handleSubmit } =
+  const t = useTranslations("ContactPage");
+
+  const { trigger, control, handleSubmit, reset } =
     useForm<ContactSendMessageFormValues>({
       resolver: zodResolver(ContactSendMessageSchema),
-      defaultValues: {
-        name: "",
-        email: "",
-        phone: "",
-        message: "",
-      },
+      defaultValues: { name: "", email: "", phone: "", message: "" },
     });
 
-  const onSubmit: SubmitHandler<ContactSendMessageFormValues> = (_data) => {
-    // TODO: connect to API endpoint
+  const { mutate, isPending } = usePost("/contact/message", () => {
+    reset();
+  });
+
+  const onSubmit: SubmitHandler<ContactSendMessageFormValues> = (data) => {
+    mutate(data as unknown as Record<string, unknown>);
   };
+
   return (
     <div>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 w-full">
         <InputField
           name="name"
           inputType="text"
-          labelName="Name"
-          placeholderText="Enter Your Name"
+          labelName={t("nameLabel")}
+          placeholderText={t("namePlaceholder")}
           control={control}
           trigger={trigger}
           isRequired
         />
 
         <InputField
-          labelName="Phone"
-          placeholderText="Enter Your Phone Number"
+          labelName={t("phoneLabel")}
+          placeholderText={t("phonePlaceholder")}
           name="phone"
           inputType="text"
           control={control}
@@ -50,9 +51,9 @@ export default function ContactForm() {
         />
 
         <InputField
-          labelName="Email"
+          labelName={t("emailLabel")}
           name="email"
-          placeholderText="Enter Your Email"
+          placeholderText={t("emailPlaceholder")}
           inputType="email"
           control={control}
           trigger={trigger}
@@ -60,8 +61,8 @@ export default function ContactForm() {
         />
 
         <TextAreaField
-          labelName="Message"
-          placeholderText="Enter Your Message"
+          labelName={t("messageLabel")}
+          placeholderText={t("messagePlaceholder")}
           name="message"
           control={control}
           trigger={trigger}
@@ -69,24 +70,13 @@ export default function ContactForm() {
           isRequired
         />
 
-        {/* <SubmitButton
-          // isPending={isPending}
-          submitTitle="Send Message"
-          //   submitTitle={t("nextButton")}
-        /> */}
-        <div className="w-full">
-          <button
-            type="button"
-            onClick={() => setIsModalOpen(true)}
-            className="mt-2 w-full bg-primary-500 rounded-md text-textPrimary font-semibold text-base py-2.5 px-6 cursor-pointer disabled:cursor-not-allowed"
-          >
-            Send Message
-          </button>
-          <UnderDevelopmentModal
-            isOpen={isModalOpen}
-            onClose={setIsModalOpen}
-          />
-        </div>
+        <button
+          type="submit"
+          disabled={isPending}
+          className="mt-2 w-full bg-mauve-700 rounded-md text-textPrimary font-semibold text-base py-2.5 px-6 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+        >
+          {isPending ? "Sending..." : t("sendButton")}
+        </button>
       </form>
     </div>
   );

@@ -5,29 +5,33 @@ import SubmitButton from "@/components/shared/form/SubmitButton";
 import { IModal } from "@/types/share-component.type";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { SubmitHandler, useForm } from "react-hook-form";
+import useCategory from "../hooks/useCategory";
 import { COMMON_STATUS_OPTIONS } from "@/constants/common.constants";
 import SingleMediaInput from "@/components/shared/form/fileFields/SingleMediaInput";
 import { CategoryFormData, categorySchema } from "../schemas/category.schema";
 import { usePost } from "@/hooks/api/usePost";
-import useAdminCategory from "../hooks/useAdminCategory";
-import { API } from "@/constants/api.constants";
 
 export default function AddCategory({ setOpen, refetch }: IModal) {
-  const { rootCategories, rootCategoryLoading } = useAdminCategory();
+  const { rootCategories, rootCategoryLoading } = useCategory();
 
   const { control, trigger, handleSubmit } = useForm<CategoryFormData>({
     resolver: zodResolver(categorySchema),
   });
 
   const { mutate: addCategory, isPending } = usePost(
-    API.CATEGORY.CREATE,
-    () => {
+    "category/create-category",
+    (data) => {
+      console.log("Account created successfully:", data);
       setOpen?.(false);
       refetch?.();
+    },
+    (error) => {
+      console.error("Signup failed:", error);
     },
   );
 
   const onSubmit: SubmitHandler<CategoryFormData> = (data) => {
+    console.log(data);
     const formData = new FormData();
 
     // 1. Append text fields
@@ -45,9 +49,8 @@ export default function AddCategory({ setOpen, refetch }: IModal) {
   };
   return (
     <section className="p-6 flex flex-col gap-4 w-full">
-      <p className="text-xl font-semibold text-white tracking-tight">Add Category</p>
-      <div className="divider-glow mb-1" />
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
+      <p className="text-2xl font-semibold text-slate-800">Add Category</p>
+      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
         <InputField
           labelName="Category Name"
           name="categoryName"
@@ -82,7 +85,7 @@ export default function AddCategory({ setOpen, refetch }: IModal) {
           <button
             type="button"
             onClick={() => setOpen?.(false)}
-            className="btn-glass-outline rounded-xl px-5 py-2.5 text-sm"
+            className="border border-neutral-300 font-semibold text-base text-neutral-600 rounded cursor-pointer px-5 py-2.5"
           >
             Cancel
           </button>

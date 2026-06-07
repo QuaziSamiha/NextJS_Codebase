@@ -11,31 +11,32 @@ export default function DashboardNavbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-50 glass-nav">
-      <div className="px-6 lg:px-10">
+    <nav className="sticky top-0 z-50 border-b border-border">
+      <div className="px-6 lg:px-12">
         <div className="flex items-center justify-between h-20 py-4">
-          {/* LOGO */}
-          <Link href={"/"} className="flex items-center gap-3">
+          {/* ===== LOGO ======= */}
+          <Link href={"/"} className="flex gap-2">
             <Image
               src="/images/common/logo.png"
               alt="Thai Product Logo"
-              height={48}
-              width={48}
-              className="w-12 h-12 drop-shadow-lg"
+              height={58}
+              width={58}
+              className="w-16 h-16"
             />
-            <div className="leading-tight">
-              <p className="text-white font-bold text-sm tracking-wide">THAI HEALTH</p>
-              <p className="text-primary-500 font-semibold text-xs tracking-widest">PRODUCT</p>
+            <div className="mt-4 text-navyBlue font-semibold">
+              THAI HEALTH <br />
+              PRODUCT
             </div>
           </Link>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             <UserAccountDropdown />
 
+            {/* ========== Mobile Menu Button ========== */}
             <Button
               variant="ghost"
               size="icon"
-              className="lg:hidden text-white/70 hover:text-white hover:bg-white/10"
+              className="lg:hidden"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
             >
               {isMenuOpen ? (
@@ -46,6 +47,8 @@ export default function DashboardNavbar() {
             </Button>
           </div>
         </div>
+
+        {/* Mobile Menu */}
       </div>
       {isMenuOpen && <DashboardSidebar />}
     </nav>

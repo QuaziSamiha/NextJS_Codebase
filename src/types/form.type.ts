@@ -95,7 +95,6 @@ export interface IImageInput<T extends FieldValues> {
   onRemoveImage?: (attachId: number) => void;
 }
 
-
 export interface IMediaInput<T extends FieldValues> extends Omit<
   IImageInput<T>,
   "multiple" | "maxFileSize"
@@ -103,4 +102,36 @@ export interface IMediaInput<T extends FieldValues> extends Omit<
   maxFileSize?: number;
   acceptedFileTypes?: string[]; // e.g., ['image/*', 'video/*']
   onRemove?: (media: TImageInput) => void;
+}
+
+// =============== SELECT SINGLE ITEM INPUT FIELD, THERE WILL BE SEARCH OPTION ===================
+export interface ISingleSelectOption {
+  id: string | number;
+  name: string;
+}
+
+export interface ISingleSelectSearch<T extends FieldValues> {
+  labelName: string;
+  name: Path<T>;
+  options: ISingleSelectOption[];
+  control: Control<T>;
+  isRequired?: boolean;
+  isLoading?: boolean;
+  defaultValue?: PathValue<T, Path<T>>;
+  isDisabled?: boolean;
+  onSelectionChange?: (id: string, name: string) => void;
+}
+
+// =========== TEXT EDITOR ===========
+export interface ITextEditor<T extends FieldValues> {
+  labelName?: string;
+  placeholderText?: string;
+  name: Path<T>;
+  control: Control<T>;
+  trigger?: UseFormTrigger<T>;
+  disabled?: boolean;
+  isRequired?: boolean;
+  defaultValue?: string;
+  requiredMessage?: string;
+  isLoading?: boolean;
 }

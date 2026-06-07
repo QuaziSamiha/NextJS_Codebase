@@ -1,33 +1,36 @@
+"use client";
 
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { blogData } from "../data/home.data";
 
 export default function HomeBlogs() {
+  const t = useTranslations("Home.blogs");
   return (
     <section className="bg-neutral-100 py-14">
-      <main className="container mx-auto max-xl:p-4">
+      <main className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="w-full flex flex-col gap-2.5 justify-center items-center">
-          <p className="text-lg text-slate-500 font-medium">
-            INSIGHTS FOR BETTER HEALTH
+          <p className="text-lg text-slate-500 font-medium text-center">
+            {t("eyebrow")}
           </p>
           <div className="text-center text-slate-800 font-semibold max-md:text-3xl md:text-4xl xl:text-5xl">
-            <p>We deliver trusted</p>
-            <p>medical solutions daily </p>
+            <p>{t("titleTop")}</p>
+            <p>{t("titleBottom")}</p>
           </div>
-          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mt-8">
+          <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mt-8 w-full">
             {blogData.map((blog, index) => (
               <Link key={index} href="">
                 {" "}
-                <div className="w-fit flex flex-col gap-5">
-                  <div>
+                <div className="w-full flex flex-col gap-5">
+                  <div className="w-full">
                     {index % 2 === 0 ? (
                       <Image
                         src={blog.imageSrc}
                         alt=""
                         width={366}
                         height={268}
-                        className="w-[366px] h-[268px]"
+                        className="w-full h-[268px] object-cover"
                       />
                     ) : (
                       <Image
@@ -35,7 +38,7 @@ export default function HomeBlogs() {
                         alt=""
                         width={366}
                         height={380}
-                        className="w-[366px] h-[380px]"
+                        className="w-full h-[380px] object-cover"
                       />
                     )}
                   </div>
@@ -49,8 +52,8 @@ export default function HomeBlogs() {
                       <span>.</span>
                       <p className="">
                         {blog.totalComments > 0
-                          ? `${blog.totalComments} comments`
-                          : "No Comments"}
+                          ? t("comments", { count: blog.totalComments })
+                          : t("noComments")}
                       </p>
                     </div>
                   </div>

@@ -32,13 +32,11 @@ export default function InputField<
     defaultValue: defaultValue as PathValue<T, Path<T>>,
   });
 
-  const fieldId = `field-${String(name)}`;
-  const errorId = `${fieldId}-error`;
-
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (inputType === "number") {
       const raw = e.target.value;
       const next = raw === "" ? null : Number(raw);
+      // const next = raw === "" ? undefined : Number(raw);
       field.onChange(next);
     } else {
       field.onChange(e.target.value);
@@ -48,48 +46,37 @@ export default function InputField<
 
   return (
     <div className="w-full">
-      <div className="flex flex-col gap-1.5 w-full relative">
-        {/* Label */}
-        <label
-          htmlFor={fieldId}
-          className="text-white/70 text-xs font-semibold uppercase tracking-wider pl-1"
-        >
-          {labelName}
-          {isRequired && !disabled && (
-            <span className="text-primary-500 px-0.5 text-sm" aria-hidden="true">
-              *
-            </span>
-          )}
-        </label>
-
-        {/* Input wrapper */}
+      <div className="flex flex-col gap-1 w-full relative">
+        <div>
+          <label className="text-slate-800 text-sm font-semibold md:pl-2">
+            {labelName}
+            {isRequired && !disabled && (
+              <span className="text-red-500 px-0.5 text-base">*</span>
+            )}
+          </label>
+        </div>
         {isLoading ? (
-          <div className="flex items-center gap-2 glass-input rounded-xl px-4 py-3">
-            <Skeleton className="h-4 w-4 rounded-sm bg-white/10" />
-            <Skeleton className="h-4 w-full rounded-sm bg-white/10" />
+          <div className="flex items-center gap-2 border border-neutral-300 p-3 rounded w-full">
+          {/* <div className="flex items-center gap-2 border border-neutral-300 py-2.5 px-3 rounded-md w-full"> */}
+            {/* Icon placeholder */}
+            <Skeleton className="h-4 w-4 rounded-sm" />
+
+            {/* Input text placeholder */}
+            <Skeleton className="h-4 w-full rounded-sm" />
           </div>
         ) : (
-          <div
-            className={`glass-input flex items-center gap-2.5 rounded-xl px-4 py-3 ${
-              fieldState.error ? "border-red-500/50 bg-red-500/5" : ""
-            } ${disabled ? "opacity-50 cursor-not-allowed" : ""}`}
-          >
-            {IconComponent && (
-              <IconComponent className="h-4 w-4 text-white/35 shrink-0" aria-hidden="true" />
-            )}
+          <div className="flex items-center bg-neutral-100 gap-2 border border-neutral-300 disabled:border-neutral-100 p-3 rounded w-full disabled:cursor-not-allowed">
+          {/* <div className="flex items-center bg-neutral-100 gap-2 border border-neutral-300 disabled:border-neutral-100 py-2.5 px-3 rounded-md w-full disabled:cursor-not-allowed"> */}
+            {IconComponent && <IconComponent className="h-4 w-4" />}
             <input
-              id={fieldId}
               ref={inputRef}
-              className="w-full bg-transparent outline-none text-sm text-white placeholder:text-white/25 disabled:cursor-not-allowed [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+              className="outline-none font-normal text-neutral-700 placeholder:text-neutral-400 text-sm w-full disabled:cursor-not-allowed [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
               type={inputType}
               placeholder={placeholderText}
               value={field.value ?? ""}
               onChange={handleChange}
               name={field.name}
               disabled={disabled}
-              aria-required={isRequired}
-              aria-invalid={!!fieldState.error}
-              aria-describedby={fieldState.error ? errorId : undefined}
               onWheel={(e) => e.currentTarget.blur()}
               autoFocus={autoFocus}
               onKeyDown={onKeyDown}
@@ -97,17 +84,13 @@ export default function InputField<
             />
           </div>
         )}
-
-        {/* Error message */}
-        {fieldState.error && !disabled && (
-          <p
-            id={errorId}
-            role="alert"
-            className="text-red-400 text-xs font-medium pl-1 mt-0.5"
-          >
-            {fieldState.error.message}
-          </p>
-        )}
+        <div>
+          {fieldState.error && !disabled && (
+            <p className="text-red-500 text-xs font-medium pl-2 absolute `bottom-[-24px]` left-0">
+              {fieldState.error.message}
+            </p>
+          )}
+        </div>
       </div>
     </div>
   );

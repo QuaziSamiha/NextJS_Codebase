@@ -15,7 +15,7 @@ export default function PromoProductCard() {
           <p className="text-text-error font-bold text-3xl">฿10.00-฿55.00</p>
           <Link
             href="/checkout"
-            className="bg-primary-500 px-6 py-3 text-slate-800 w-fit font-medium"
+            className="bg-mauve-700 px-6 py-3 text-slate-800 w-fit font-medium"
           >
             Buy Now
           </Link>

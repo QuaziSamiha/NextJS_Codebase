@@ -1,6 +1,8 @@
 import { Metadata } from "next";
+import { Suspense } from "react";
 
-import UnderDevelopment from "@/components/shared/common/UnderDevelopment";
+import LoadingPage from "@/components/shared/loading/LoadingPage";
+import Cart from "@/modules/cart/public/Cart";
 
 export const metadata: Metadata = {
   title: "My Cart | Thai Health Product",
@@ -8,5 +10,9 @@ export const metadata: Metadata = {
 };
 
 export default function MyCartPage() {
-  return <UnderDevelopment />;
+  return (
+    <Suspense fallback={<LoadingPage />}>
+      <Cart />
+    </Suspense>
+  );
 }

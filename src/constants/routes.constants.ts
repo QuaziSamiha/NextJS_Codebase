@@ -20,6 +20,7 @@ export const ROUTE_CONFIG = {
     "/dashboard/home",
     "/dashboard/category",
     "/dashboard/product",
+    "/dashboard/inventory",
     "/dashboard/order",
     "/dashboard/blog",
     "/dashboard/contact",

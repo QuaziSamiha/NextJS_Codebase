@@ -1,7 +1,6 @@
 "use client";
 
 import { useGetAll } from "@/hooks/api/useGetAll";
-import { API } from "@/constants/api.constants";
 import { useState } from "react";
 import { ICategory } from "../types/category.type";
 import { IMeta } from "@/types/response.type";
@@ -12,6 +11,7 @@ import AddButton from "@/components/shared/button/AddButton";
 import AddCategory from "./AddCategory";
 import CustomModalPrimary from "@/components/shared/modal/CustomModalPrimary";
 import EditCategory from "./EditCategory";
+import ViewCategory from "./ViewCategory";
 
 export default function Category() {
   const [openModal, setOpenModal] = useState<boolean>(false);
@@ -35,7 +35,7 @@ export default function Category() {
     isLoading: isCategoryLoading,
     refetch: refetchCategory,
   } = useGetAll<{ data: ICategory[]; meta: IMeta }>(
-    API.CATEGORY.ALL,
+    `category/all-categories`,
     [
       "getCategoryMeta",
       String(currentPage),
@@ -51,7 +51,7 @@ export default function Category() {
   return (
     <section className="flex flex-col gap-6">
       <section className="flex items-center justify-between">
-        <p className="text-2xl font-semibold text-white tracking-tight">Category</p>
+        <p className="text-2xl font-semibold text-slate-800">Category</p>
         <AddButton label="Add Category" setOpen={setOpenModal} />
 
         <CustomModalPrimary
@@ -73,23 +73,18 @@ export default function Category() {
         onPageChange={setCurrentPage}
         onPageSizeChange={setPageSize}
         onSearchChange={setSearchTerm}
-        onSortChange={(field, order) => {
-          // console.log("Sort:", field, order);
+        onSortChange={(_field, order) => {
           setSortOrder(order);
         }}
       />
 
-      {/* <CustomModal2 open={modals.view} onOpenChange={setModal.view}>
+      <CustomModalPrimary
+        open={modals.view}
+        onOpenChange={setModal.view}
+        dialogWidth="w-[60vw]"
+      >
         <ViewCategory data={viewData} setOpen={setModal.view} />
-      </CustomModal2>
-      <CustomModal2 open={modals.edit} onOpenChange={setModal.edit}>
-        <EditCategory
-          data={editData}
-          setOpen={setModal.edit}
-          refetch={refetchCategory}
-          isLoading={isCategoryLoading}
-        />
-      </CustomModal2> */}
+      </CustomModalPrimary>
       <CustomModalPrimary
         open={modals.edit}
         onOpenChange={setModal.edit}
