@@ -44,7 +44,7 @@ export default async function Footer() {
                   className="w-20 h-20"
                 />
                 <p className="text-slate-800 text-2xl font-semibold">
-                  Thai Health Product
+                  Essence Lab
                 </p>
               </div>
               <p className="text-sm text-slate-800 xl:w-[75%]">

@@ -1,61 +1,35 @@
-import { getBaseUrl } from "@/config/envConfig";
-import {
-  ACCESS_TOKEN_KEY,
-  REFRESH_TOKEN_KEY,
-} from "@/constants/auth.constants";
+import { env } from "@/config/env.config";
+import { REFRESH_TOKEN_KEY } from "@/modules/auth/constants/auth.constants";
 import { cookieHelper } from "@/lib/utils/cookies.utils";
 import { axiosInstance } from "@/lib/axios/axiosInstance";
 import axios from "axios";
-import { IDecodedToken } from "../types/auth.types";
-import { getDecodedToken } from "../utils/jwt.utils";
+import type { IGenericResponse } from "@/types/response.type";
+import type {
+  ILoginCredentials,
+  ISocialLoginPayload,
+  IAuthTokens,
+  IRefreshTokenResponse,
+} from "../types/auth.types";
+import { accessTokenDelete, refreshDelete } from "@/modules/auth/actions/auth.actions";
 
 export const authService = {
-  //* --- API METHODS (USING AXIOS) ---
-  /**
-   * DECODES THE ACCESS TOKEN TO RETRIEVE USER INFORMATION (ROLE, EMAIL, ETC.)
-   * @returns {IDecodedToken | null}
-   */
-  getUserInfo: (): IDecodedToken | null => {
-    const token = cookieHelper.get(ACCESS_TOKEN_KEY);
+  //* API METHODS
 
-    if (token) {
-      return getDecodedToken<IDecodedToken>(token);
-    }
-
-    return null;
-  },
-
-  /**
-   * HANDLES STANDARD EMAIL/PASSWORD AUTHENTICATION
-   */
-  login: async (credentials: { email: string; password: string }) => {
+  login: async (credentials: ILoginCredentials): Promise<IGenericResponse<IAuthTokens>> => {
     const response = await axiosInstance.post("/auth/login", credentials);
     return response.data;
   },
 
-  /**
-   * HANDLES OAUTH/SOCIAL AUTHENTICATION FLOWS
-   */
-  socialLogin: async (data: {
-    email: string;
-    firstName: string;
-    lastName?: string;
-    providerId: string;
-    provider: string;
-    image?: string;
-  }) => {
+  socialLogin: async (data: ISocialLoginPayload): Promise<IGenericResponse<IAuthTokens>> => {
     const response = await axiosInstance.post("/auth/social-auth", data);
     return response.data;
   },
 
-  /**
-   * CALLS BACKEND REFRESH ENDPOINT TO OBTAIN A NEW ACCESS TOKEN
-   * USES RAW AXIOS TO BYPASS INTERCEPTORS AND PREVENT INFINITE LOOPS
-   */
+  //* RAW AXIOS BYPASSES THE INTERCEPTOR TO PREVENT AN INFINITE RETRY LOOP ON TOKEN EXPIRY
   getNewAccessToken: async () => {
     const refreshToken = cookieHelper.get(REFRESH_TOKEN_KEY);
-    return axios.post(
-      `${getBaseUrl()}/auth/refresh`,
+    return axios.post<IRefreshTokenResponse>(
+      `${env.NEXT_PUBLIC_API_BASE_URL}/auth/refresh`,
       { refreshToken },
       {
         headers: { "Content-Type": "application/json" },
@@ -64,23 +38,14 @@ export const authService = {
     );
   },
 
-  //* --- HELPER METHODS (CLIENT-SIDE ONLY) ---
-
-  /**
-   * SYNCHRONOUSLY CHECKS IF A VALID ACCESS TOKEN EXISTS IN COOKIES
-   */
-  isLoggedIn: (): boolean => {
-    const token = cookieHelper.get(ACCESS_TOKEN_KEY);
-    return !!token; //* CONVERTS TRUTHY/FALSY TOKEN TO BOOLEAN
-  },
-
-  /**
-   * CLEARS ALL AUTHENTICATION DATA AND REDIRECTS TO HOME
-   */
-  logout: () => {
-    cookieHelper.remove(ACCESS_TOKEN_KEY);
-    cookieHelper.remove(REFRESH_TOKEN_KEY);
-    //* PREVENTS ACCESS TO PROTECTED ROUTES AFTER LOGOUT
-    window.location.href = "/";
+  //* SERVER ACTIONS ARE REQUIRED BECAUSE THE REFRESH TOKEN IS httpOnly — BROWSER JS CANNOT DELETE IT DIRECTLY
+  logout: async (onLogout?: () => void): Promise<void> => {
+    await accessTokenDelete();
+    await refreshDelete();
+    if (onLogout) {
+      onLogout();
+    } else {
+      window.location.href = "/";
+    }
   },
 };

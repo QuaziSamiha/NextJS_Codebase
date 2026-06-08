@@ -13,8 +13,8 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Auth | Thai Health Product",
-  description: "Secure access to Thai Health Product e-commerce.",
+  title: "Auth | Essence Lab",
+  description: "Secure access to Essence Lab e-commerce.",
 };
 export default function AuthLayout({
   children,
@@ -28,9 +28,9 @@ export default function AuthLayout({
         <div className="relative w-1/2 max-lg:hidden">
           {/* //* =============== Main Background Image ================ */}
           <Image
-            src="/images/auth/meditated-man.png"
+            src="/images/common/login.png"
             fill // Use fill instead of fixed width/height for backgrounds
-            alt="Thai Health Product Authentication"
+            alt="Essence Lab Authentication"
             priority
             quality={90}
             sizes="50vw"
@@ -45,7 +45,7 @@ export default function AuthLayout({
                 src="/images/common/logo.png"
                 width={58}
                 height={58}
-                alt="Thai Health Product logo"
+                alt="Essence Lab logo"
                 className="w-16 h-16"
               />
             </Link>
@@ -53,7 +53,7 @@ export default function AuthLayout({
 
           {/* // * ========== Bottom Left Text Overlay ========= */}
           <div className="absolute bottom-12 left-12 text-white drop-shadow-lg">
-            <h1 className="text-3xl font-medium mb-2">Thai Health Product</h1>
+            <h1 className="text-3xl font-medium mb-2">Essence Lab</h1>
             <p className="text-base opacity-90 leading-relaxed">
               Science-backed healthcare products
               <br />

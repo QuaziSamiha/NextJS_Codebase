@@ -5,7 +5,7 @@ import { useSession, signOut } from "next-auth/react";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import { authService } from "../services/auth.service";
-import { accessTokenCreate, refreshCreate } from "@/actions/auth.actions";
+import { accessTokenCreate, refreshCreate } from "@/modules/auth/actions/auth.actions";
 
 export const useSocialAuth = (onSuccess?: () => void) => {
   const { data: session, status } = useSession();
@@ -125,7 +125,7 @@ export const useSocialSync = () => {
 // import { useMutation } from "@tanstack/react-query";
 // import { toast } from "react-toastify";
 // import { authService } from "../services/auth.service";
-// import { accessTokenCreate, refreshCreate } from "@/actions/auth.actions";
+// import { accessTokenCreate, refreshCreate } from "@/modules/auth/actions/auth.actions";
 
 // export const useSocialAuth = (onSuccess?: () => void) => {
 //   const { data: session, status } = useSession();

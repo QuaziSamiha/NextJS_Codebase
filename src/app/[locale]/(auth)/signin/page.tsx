@@ -2,8 +2,8 @@ import SignIn from "@/modules/auth/components/signin/SignIn";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Sign In | Thai Health Product",
-  description: "Sign In at Thai Health Product",
+  title: "Sign In | Essence Lab",
+  description: "Sign In at Essence Lab",
 };
 
 export default function SignInPage() {

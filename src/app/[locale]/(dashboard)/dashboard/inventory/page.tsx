@@ -3,8 +3,8 @@ import { Metadata } from "next";
 import dynamic from "next/dynamic";
 
 export const metadata: Metadata = {
-  title: "Inventory | Thai Health Product",
-  description: "Manage inventory and stock at Thai Health Product",
+  title: "Inventory | Essence Lab",
+  description: "Manage inventory and stock at Essence Lab",
 };
 
 const DynamicInventory = dynamic(

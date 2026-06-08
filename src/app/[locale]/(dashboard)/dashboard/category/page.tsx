@@ -4,8 +4,8 @@ import { Metadata } from "next";
 import dynamic from "next/dynamic";
 
 export const metadata: Metadata = {
-    title: "Category | Thai Health Product",
-    description: "Category at Thai Health Product",
+    title: "Category | Essence Lab",
+    description: "Category at Essence Lab",
 };
 
 const DynamicAdminCategory = dynamic(

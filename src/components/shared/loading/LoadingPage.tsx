@@ -10,7 +10,7 @@ interface LoadingPageProps {
 }
 
 const LoadingPage = ({
-  message = "Loading Thai Health Products...",
+  message = "Loading Essence Labs...",
   className,
   fullPage = true,
 }: LoadingPageProps) => {

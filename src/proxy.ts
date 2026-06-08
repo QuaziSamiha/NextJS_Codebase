@@ -5,7 +5,7 @@ import { ROUTE_CONFIG } from "./constants/routes.constants";
 import {
   ACCESS_TOKEN_KEY,
   REFRESH_TOKEN_KEY,
-} from "./constants/auth.constants";
+} from "./modules/auth/constants/auth.constants";
 import { IDecodedToken, TUserRole } from "./modules/auth/types/auth.types";
 import { getDecodedToken } from "./modules/auth/utils/jwt.utils";
 

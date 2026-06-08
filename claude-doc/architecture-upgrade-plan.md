@@ -1,176 +1,120 @@
-# Codebase Architecture Upgrade Plan
-
-## Context
-
-This is a Thai Health Product e-commerce full-stack application with two codebases:
-- **NextJS_Codebase** — Next.js 16 frontend (React 19, TanStack Query v5, React Hook Form, Zod v4, Tailwind 4, shadcn/ui)
-- **NestJS_Codebase** — NestJS backend (PostgreSQL, Prisma, JWT auth, Nodemailer)
-
-The goal is to elevate both codebases to **senior-engineer quality**: consistent patterns, scalable architecture, maintainable modules, no cut corners, no dead code, no loose TypeScript.
+Here's the prompt:
 
 ---
 
-## Phase 1 — Foundation Fixes
+I have an existing **Next.js frontend project** that I want to elevate to a **senior-engineer-grade, production-ready codebase**. Your job is to act as a **principal frontend engineer** performing a full architectural overhaul — not a surface-level refactor.
 
-### 1.1 Centralize API Endpoint Constants (NextJS)
-
-`src/constants/api.constants.ts` — single source of truth for all endpoint strings.
-
-### 1.2 Barrel Exports (index.ts)
-
-Every module folder, hooks folder, types folder, and shared component folder gets an `index.ts` re-exporting its public API.
-
-### 1.3 Bug Fixes
-
-- `EditCategory.tsx`: `SubmitButton` label `"Add Category"` → `"Update Category"`
-- `EditCategory.tsx` + `AddCategory.tsx`: Cancel buttons have no `onClick` — add `onClick={() => setOpen(false)}`
-- `EditCategory.tsx`: Image `defaultValue` was commented out — restored
-
-### 1.4 Remove All console.log / console.error
-
-Removed from all NextJS files. NestJS replaces them with `new Logger(ClassName.name)`.
-
-### 1.5 Environment Variable Validation
-
-- NextJS: `src/config/env.ts` using Zod
-- NestJS: `src/config/env.validation.ts` with Joi, wired into `ConfigModule.forRoot`
+Before making any changes, **thoroughly read and analyze the entire existing codebase** — every page, component, hook, utility, API call, state management logic, styling pattern, config file, and folder structure. Do not assume anything; derive every decision strictly from what already exists.
 
 ---
 
-## Phase 2 — Architecture Hardening
+**⚠️ GLOBAL ENFORCEMENTS — NON-NEGOTIABLE ACROSS ALL FILES**
 
-### 2.1 Unified Error Handling (NextJS)
-
-- `src/lib/utils/error.utils.ts` — `extractErrorMessage(error)` parses any error shape
-- `src/hooks/api/useApiError.ts` — hook that returns a stable error handler using the util
-
-`useGet`, `usePost`, `usePatch`, `useGetAll` use `useApiError` instead of inline error handling.
-
-### 2.2 Type Synchronization
-
-- `src/types/enums.ts` — single-source `const` objects for `CategoryStatus`, `UserRole`, etc.
-- `src/types/response.type.ts` — `IResponseSuccess<T>` made generic
-
-### 2.3 NestJS: Transaction Wrapping in Category Service
-
-`createCategory` wraps DB operations in `prisma.$transaction()`, file uploads outside the transaction with cleanup on failure.
-
-### 2.4 NestJS: Centralize Error Messages
-
-`src/common/constants/error-messages.ts` — replaces magic strings in service files.
-
-### 2.5 NestJS: Slug Race Condition Fix
-
-Add `P2002` catch in `createCategory` to retry slug generation with a numeric suffix.
-
-### 2.6 NestJS: Pagination Max-Limit Guard
-
-`src/common/constants/pagination.constants.ts` — `MAX_PAGE_SIZE = 100`, enforced in repository.
+- Always write every comment in the format `//* COMMENT` where every letter is **fully UPPERCASED**
+- Always use `yarn add <package>` and `yarn add -D <package>` — never `npm install`
+- Never break existing functionality — every refactor must be backward compatible unless explicitly told otherwise
+- Never introduce a pattern, library, or abstraction that isn't justified by the project's actual scale and complexity
+- Always follow **Next.js App Router conventions** unless the project uses Pages Router — detect and respect whichever is present
+- Never mix server and client component patterns incorrectly — always place `"use client"` only where strictly necessary
 
 ---
 
-## Phase 3 — Code Quality
+**Phase 1 — Deep Codebase Audit**
 
-### 3.1 Retry Logic in useGet
+Before writing a single line of code, produce a structured audit report covering:
 
-`retry: 2`, `retryDelay` with exponential backoff. Mutations keep `retry: false`.
+- **Architecture assessment** — current folder structure, routing strategy, component boundaries, separation of concerns violations
+- **Component quality issues** — business logic leaking into UI components, missing abstractions, oversized components that should be split
+- **Data fetching patterns** — misuse of client-side fetching where server components could be used, missing loading/error boundaries, no caching strategy
+- **State management review** — prop drilling, unnecessary global state, missing or misused context, no clear client state ownership
+- **Styling consistency** — mixed styling approaches, non-reusable style patterns, missing design token usage
+- **Type safety gaps** — missing or weak TypeScript types, use of `any`, untyped API responses, missing Zod or similar runtime validation
+- **Performance issues** — missing `dynamic()` imports, unoptimized images not using `next/image`, missing `Suspense` boundaries, layout shift risks
+- **Developer experience gaps** — missing path aliases, no barrel exports, inconsistent naming conventions, poor or missing JSDoc
+- **Security concerns** — exposed secrets in client components, missing input sanitization, unprotected routes
+- **Accessibility gaps** — missing ARIA attributes, non-semantic HTML, keyboard navigation issues
 
-### 3.2 ErrorFallback Component
-
-`src/components/shared/error/ErrorFallback.tsx` — reusable error state with retry button.
-
-### 3.3 Accessibility
-
-- `InputField.tsx`: `id`, `htmlFor`, `aria-invalid`, `aria-describedby`
-- `CustomTable.tsx`: `role="region"`, `aria-label`, `aria-sort` on sortable headers
-
-### 3.4 NestJS: Response Interceptor Cleanup
-
-`ResponseInterceptor` applied globally in `main.ts`. Controllers return data directly (no `@Res()` + `sendResponse()`).
-
-### 3.5 NestJS: Remove Try-Catch Boilerplate from Controllers
-
-Let `GlobalExceptionFilter` handle errors. Keep try-catch only for specific recovery logic.
+For each issue found, rate severity as `CRITICAL`, `MAJOR`, or `MINOR` and provide a one-line fix summary.
 
 ---
 
-## Phase 4 — Testing
+**Phase 2 — Target Architecture Design**
 
-### 4.1 NextJS Hook Unit Tests
+Based on the audit, propose a **definitive folder structure** following modern Next.js best practices:
 
-- `src/hooks/api/__tests__/useGet.test.ts`
-- `src/hooks/api/__tests__/usePost.test.ts`
-- `src/lib/utils/__tests__/error.utils.test.ts`
+- Clear separation of `app/` routing layer from business logic
+- `components/ui/` for primitives, `components/shared/` for cross-feature components, `components/features/<feature>/` for feature-scoped components
+- `lib/` for third-party client initializations
+- `services/` or `api/` for all data fetching and API abstraction layers
+- `hooks/` for all custom React hooks
+- `store/` or `context/` for global state with clear ownership rules
+- `types/` for all shared TypeScript interfaces, types, and Zod schemas
+- `utils/` for pure utility functions
+- `constants/` for all magic strings, enums, and static config
+- `config/` for environment variable access with full type safety
 
-### 4.2 NestJS Service Unit Tests
-
-- `src/modules/category/category.service.spec.ts`
-- `src/modules/auth/auth.service.spec.ts`
-
----
-
-## Phase 5 — DX & Observability
-
-### 5.1 Correlation ID Middleware (NestJS)
-
-`src/common/middleware/correlation-id.middleware.ts` — UUID per request, attached to logger context.
-
-### 5.2 Request/Response Logging (NextJS Axios)
-
-Dev-only request/response logger in `axiosInstance.ts` that no-ops in production.
-
-### 5.3 Optimistic Updates (NextJS)
-
-TanStack Query `onMutate` / `onError` / `onSettled` pattern for edit/status-toggle operations.
+Present the proposed structure as a complete annotated directory tree before touching any code.
 
 ---
 
-## Files Created
+**Phase 3 — Implementation Roadmap**
 
-| File | Purpose |
-|------|---------|
-| `src/constants/api.constants.ts` | Centralized API endpoints |
-| `src/constants/index.ts` | Barrel export for constants |
-| `src/config/env.ts` | Zod-validated env vars |
-| `src/types/enums.ts` | Single-source status enums |
-| `src/lib/utils/error.utils.ts` | `extractErrorMessage` helper |
-| `src/hooks/api/useApiError.ts` | Unified error hook |
-| `src/components/shared/error/ErrorFallback.tsx` | Reusable error state |
-| `NestJS: src/common/constants/error-messages.ts` | Centralized error strings |
-| `NestJS: src/common/constants/pagination.constants.ts` | MAX_PAGE_SIZE, DEFAULT_PAGE_SIZE |
-| `NestJS: src/common/middleware/correlation-id.middleware.ts` | Request tracing |
+Break the full refactor into clearly ordered, dependency-aware tasks. For each task specify:
 
-## Files Modified (Key)
+- What is being changed and why
+- Which files are affected
+- What the before/after looks like at a high level
+- Whether it is a **safe isolated refactor** or requires **coordinated changes across multiple files**
 
-| File | Change |
-|------|--------|
-| `src/modules/category/dashboard/EditCategory.tsx` | Fix label, cancel button, image default, API constant |
-| `src/modules/category/dashboard/AddCategory.tsx` | Fix cancel button, API constant |
-| `src/hooks/api/useGet.ts` | Retry logic, `useApiError`, remove dead code |
-| `src/hooks/api/usePost.ts` | `useApiError`, remove dead code |
-| `src/hooks/api/usePatch.ts` | `useApiError` |
-| `src/hooks/api/useGetAll.ts` | `useApiError`, remove dead code |
-| `src/types/response.type.ts` | Make `IResponseSuccess<T>` generic |
-| `src/components/shared/form/InputField.tsx` | Accessibility |
-| `NestJS: category.service.ts` | Transactions, Logger, error messages |
-| `NestJS: category.controller.ts` | Remove try-catch boilerplate |
-| `NestJS: global-exception.filter.ts` | Logger replacement |
+Execute tasks in this priority order:
+1. Foundation — TypeScript strict mode, path aliases, environment config type safety
+2. API layer — centralized `fetch` wrapper or Axios instance, typed response schemas with Zod, error handling
+3. Component architecture — split oversized components, enforce server vs client boundary correctly
+4. State management — eliminate prop drilling, consolidate global state, remove redundant context
+5. Performance — lazy loading, image optimization, Suspense boundaries, route-level code splitting
+6. Styling — enforce design token usage, eliminate inline styles, create reusable style utilities
+7. Developer experience — barrel exports, JSDoc on all exported functions and components, consistent naming
+8. Testing foundation — set up Vitest or Jest + React Testing Library, write tests for critical utilities and hooks
 
 ---
 
-## Verification
+**Phase 4 — Modern Patterns to Enforce**
 
-**Phase 1:**
-- `grep -r "console.log" src/` → 0 results
-- Cancel buttons close modals
-- EditCategory pre-fills image and shows "Update Category"
+Apply the following without exception where applicable:
 
-**Phase 2:**
-- Network error → toast shows friendly message, not `[object Object]`
-- `category/all-categories?take=99999` → max 100 results returned
+- **Server Components by default** — only opt into `"use client"` for interactivity or browser APIs
+- **`next/image`** for every image with proper `sizes`, `priority`, and `alt` attributes
+- **`next/font`** for all font loading — no Google Fonts `<link>` tags in `<head>`
+- **Route Groups** `(group)` for layout isolation without affecting URL structure
+- **Parallel Routes and Intercepting Routes** where UI complexity justifies it
+- **Zod schemas** for all form validation and all API response parsing
+- **React Hook Form** if forms exist — never raw controlled inputs for complex forms
+- **Absolute imports** via `tsconfig.json` `paths` — no `../../..` relative hell
+- **Barrel exports** (`index.ts`) at every feature and shared component boundary
+- **Error boundaries** at page and feature level with user-friendly fallback UI
+- **Loading UI** (`loading.tsx`) at every route segment that fetches data
+- **Middleware** for auth route protection — never client-side-only route guards
+- **Environment variables** accessed only through a typed, validated `config` object — never `process.env` scattered inline
 
-**Phase 3:**
-- Tab through all forms → all fields reachable and labelled correctly
+---
 
-**Phase 4:**
-- `npm test` passes in both codebases
+**Phase 5 — Documentation Standards**
+
+- Every exported function, hook, component, and type must have a **JSDoc block** with `@param`, `@returns`, and `@example` where applicable
+- Every non-obvious decision must have an inline `//* UPPERCASE EXPLANATION` comment
+- `README.md` must be updated with: project structure overview, environment setup, available scripts, architecture decisions, and contribution guidelines
+- Complex data flows must have a short **architecture decision record (ADR)** comment block at the top of the relevant file
+
+---
+
+**Execution Rules:**
+
+- Work **phase by phase** — do not jump ahead without completing and confirming the current phase
+- After each phase, present a **summary of what was done** and **what comes next** before proceeding
+- If a decision has multiple valid approaches, present the options with trade-offs and wait for confirmation before implementing
+- Never delete existing code without explicitly showing what replaces it and why
+- All new packages installed must use `yarn add` or `yarn add -D`
+
+---
+
+**Output for Phase 1:** Begin immediately with the full audit report. Do not write any code until the audit is complete and reviewed.

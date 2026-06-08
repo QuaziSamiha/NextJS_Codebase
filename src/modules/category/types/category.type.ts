@@ -13,7 +13,7 @@ export enum CategoryStatus {
 
 /**
  * CORE CATEGORY INTERFACE
- * Representing the Thai Health Product Category entity.
+ * Representing the Essence Lab Category entity.
  */
 export interface ICategory {
   id: number;

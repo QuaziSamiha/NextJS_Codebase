@@ -5,8 +5,8 @@ import LoadingPage from "@/components/shared/loading/LoadingPage";
 import Checkout from "@/modules/checkout/public/Checkout";
 
 export const metadata: Metadata = {
-  title: "Checkout | Thai Health Product",
-  description: "Complete your order at Thai Health Product",
+  title: "Checkout | Essence Lab",
+  description: "Complete your order at Essence Lab",
 };
 
 export default function CheckoutPage() {

@@ -1,13 +1,13 @@
-import { getBaseUrl } from "@/config/envConfig";
+import { env } from "@/config/env.config";
 import axios from "axios";
 import { cookieHelper } from "../utils/cookies.utils";
-import { ACCESS_TOKEN_KEY } from "@/constants/auth.constants";
+import { ACCESS_TOKEN_KEY } from "@/modules/auth/constants/auth.constants";
 import { IGenericErrorResponse } from "@/types/response.type";
 import { authService } from "@/modules/auth/services/auth.service";
 
 //* INITIALIZE AXIOS WITH BASE CONFIGURATION
 const instance = axios.create({
-  baseURL: getBaseUrl(),
+  baseURL: env.NEXT_PUBLIC_API_BASE_URL,
   timeout: 60000, //* SET A REQUEST TIMEOUT OF 60 SECONDS
   withCredentials: true, //* ENABLE SENDING COOKIES (REFRESH TOKENS) WITH CROSS-ORIGIN REQUESTS
 });
@@ -30,15 +30,6 @@ function addRefreshSubscriber(callback: (token: string) => void) {
 //* REQUEST INTERCEPTOR: ATTACH AUTHENTICATION TOKEN AUTOMATICALLY
 instance.interceptors.request.use(
   (config) => {
-    // Reset redirect flag when making new requests (not to error pages)
-    // if (
-    //   config.url &&
-    //   !config.url.includes("/error") &&
-    //   !config.url.includes("/network-error")
-    // ) {
-    //   isRedirectingToError = false;
-    // }
-
     const accessToken = cookieHelper.get(ACCESS_TOKEN_KEY); //* RETRIEVE THE ACCESS TOKEN FROM BROWSER COOKIES
     if (
       accessToken &&
@@ -54,10 +45,7 @@ instance.interceptors.request.use(
 
 //* RESPONSE INTERCEPTOR: STANDARDIZE SUCCESS AND ERROR DATA SHAPES -- HANDLE SUCCESS AND AUTOMATIC TOKEN REFRESH
 instance.interceptors.response.use(
-  (response) => {
-    // console.log(response);
-    return response;
-  },
+  (response) => response,
   //* STANDARDIZE THE ERROR OBJECT FOR CONSISTENT UI NOTIFICATIONS (E.G., TOASTS)
   async (error) => {
     const originalRequest = error.config;
@@ -96,7 +84,7 @@ instance.interceptors.response.use(
         return instance(originalRequest);
       } catch (refreshError) {
         //* IF REFRESH FAILS, CLEAR SESSION AND LOGOUT
-        authService.logout();
+        await authService.logout();
         return Promise.reject(refreshError);
       } finally {
         isRefreshing = false;
@@ -119,52 +107,3 @@ instance.interceptors.response.use(
 );
 
 export { instance as axiosInstance };
-
-// ? ============== PRIMARY : WORKING PROPERLY ===============
-// export { axiosInstance };
-// import { getBaseUrl } from "@/config/envConfig";
-// import axios from "axios";
-// import { cookieHelper } from "../cookies.utils";
-// import { ACCESS_TOKEN_KEY } from "@/constants/auth.constants";
-
-// //* INITIALIZE AXIOS WITH BASE CONFIGURATION
-// const axiosInstance = axios.create({
-//   baseURL: getBaseUrl(),
-//   timeout: 60000, //* SET A REQUEST TIMEOUT OF 60 SECONDS
-//   withCredentials: true, //* ENABLE SENDING COOKIES (REFRESH TOKENS) WITH CROSS-ORIGIN REQUESTS
-// });
-
-// //* REQUEST INTERCEPTOR: ATTACH AUTHENTICATION TOKEN AUTOMATICALLY
-// axiosInstance.interceptors.request.use(
-//   (config) => {
-//     const accessToken = cookieHelper.get(ACCESS_TOKEN_KEY); //* RETRIEVE THE ACCESS TOKEN FROM BROWSER COOKIES
-//     if (
-//       accessToken &&
-//       !config.url?.includes("/auth/login") &&
-//       !config.url?.includes("/auth/refresh")
-//     ) {
-//       config.headers.Authorization = `Bearer ${accessToken}`; //* IF TOKEN EXISTS, ATTACH IT TO THE AUTHORIZATION HEADER AS A BEARER TOKEN
-//     }
-//     return config;
-//   },
-//   (error) => Promise.reject(error), //* HANDLE ERRORS THAT OCCUR BEFORE THE REQUEST IS SENT
-// );
-
-// //* RESPONSE INTERCEPTOR: STANDARDIZE SUCCESS AND ERROR DATA SHAPES
-// axiosInstance.interceptors.response.use(
-//   (response) => {
-//     // console.log(response);
-//     return response;
-//   },
-//   //* STANDARDIZE THE ERROR OBJECT FOR CONSISTENT UI NOTIFICATIONS (E.G., TOASTS)
-//   (error) => {
-//     const errorResponse = {
-//       statusCode: error.response?.status || 500, //* CAPTURE THE HTTP STATUS CODE OR DEFAULT TO 500 INTERNAL SERVER ERROR
-//       message: error.response?.data?.message || "An unexpected error occurred", //* EXTRACT BACKEND ERROR MESSAGE OR PROVIDE A GENERIC FALLBACK
-//       success: false, //* EXPLICITLY MARK THE OPERATION AS UNSUCCESSFUL
-//     };
-//     return Promise.reject(errorResponse); //* REJECT THE PROMISE SO TANSTACK QUERY CAN CATCH IT IN THE ONERROR BLOCK
-//   },
-// );
-
-// export { axiosInstance };

@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import Image from "next/image";
+import { useState, useSyncExternalStore } from "react";
 import { Menu, X } from "lucide-react";
 import { LiaShoppingBagSolid } from "react-icons/lia";
 import { IoMdHeartEmpty } from "react-icons/io";
@@ -9,7 +8,6 @@ import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
-
 import UserAccountDropdown from "../dropdown/UserAccountDropdown";
 import LanguageSwitcher from "./LanguageSwitcher";
 import SearchProductsDialog from "./SearchProductsDialog";
@@ -19,19 +17,21 @@ import { useUser } from "@/modules/user/hooks/useUser";
 import { useWishlist } from "@/modules/wishlist/hooks/useWishlist";
 import { useCart } from "@/modules/cart/hooks/useCart";
 
+//* EMPTY SUBSCRIBE — REQUIRED BY useSyncExternalStore TO DETECT CLIENT HYDRATION WITHOUT useState/useEffect
+const emptySubscribe = () => () => {};
+
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
-  const [mounted, setMounted] = useState(false);
+
+  //* RETURNS FALSE ON SERVER AND TRUE ON CLIENT — PREVENTS AUTH UI HYDRATION MISMATCH
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
+
   const { currentLocale, pathName } = useNavigationMetadata();
   const isHome = pathName.endsWith(`/${currentLocale}`);
   const { isAuthenticated } = useUser();
   const { count: wishlistCount, isHydrated: wishlistHydrated } = useWishlist();
   const { totalQuantity: cartCount, isHydrated: cartHydrated } = useCart();
   const t = useTranslations("Navbar");
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   return (
     <nav
@@ -43,18 +43,27 @@ export default function Navbar() {
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20 py-4">
+
           {/* LOGO */}
           <Link href="/" locale={currentLocale}>
-            <Image
-              src="/images/common/logo.png"
-              alt="Logo"
-              height={56}
-              width={56}
-              className="w-14 h-14"
-            />
+            <svg
+              width="44"
+              height="44"
+              viewBox="0 0 44 44"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className={`w-11 h-11 shrink-0 transition-colors ${isHome ? "text-white" : "text-mauve-800"}`}
+              aria-label="Essence Lab"
+            >
+              <circle cx="22" cy="22" r="20" stroke="currentColor" strokeWidth="0.5" strokeOpacity="0.25" />
+              <rect x="18" y="4" width="8" height="6" rx="1.5" fill="currentColor" />
+              <rect x="16" y="9" width="12" height="8" rx="1.5" stroke="currentColor" strokeWidth="1.2" />
+              <rect x="9" y="16" width="26" height="24" rx="4" stroke="currentColor" strokeWidth="1.2" />
+              <line x1="13" y1="27" x2="31" y2="27" stroke="currentColor" strokeWidth="0.6" strokeOpacity="0.35" />
+            </svg>
           </Link>
 
-          {/* Desktop Navigation */}
+          {/* DESKTOP NAVIGATION */}
           <nav className="hidden lg:flex items-center space-x-8">
             {NAV_LINKS.map((link) => (
               <NavLink
@@ -69,7 +78,7 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center space-x-4">
-            {/* SEARCH MODAL */}
+
             <SearchProductsDialog isHome={isHome} />
 
             {/* WISHLIST */}
@@ -123,23 +132,19 @@ export default function Navbar() {
 
             <LanguageSwitcher />
 
-            {/* Mobile Toggle */}
+            {/* MOBILE MENU TOGGLE */}
             <Button
               variant="ghost"
               size="icon"
               className="lg:hidden text-white"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
             >
-              {isMenuOpen ? (
-                <X className="w-5 h-5" />
-              ) : (
-                <Menu className="w-5 h-5" />
-              )}
+              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </Button>
           </div>
         </div>
 
-        {/* MOBILE VIEW */}
+        {/* MOBILE MENU */}
         {isMenuOpen && (
           <div className="lg:hidden py-4 bg-transparent backdrop-blur-sm">
             <div className="flex flex-col space-y-4">
@@ -191,8 +196,7 @@ const NavLink = ({
   onClick,
   mobile,
 }: NavLinkProps) => {
-  const fullHref =
-    href === "/" ? `/${currentLocale}` : `/${currentLocale}${href}`;
+  const fullHref = href === "/" ? `/${currentLocale}` : `/${currentLocale}${href}`;
   const isActive = pathName === fullHref;
 
   const baseStyles = mobile
@@ -202,12 +206,7 @@ const NavLink = ({
       } ${!isHome ? "text-mauve-800" : "text-white text-shadow-lg/70"}`;
 
   return (
-    <Link
-      href={href}
-      locale={currentLocale}
-      onClick={onClick}
-      className={baseStyles}
-    >
+    <Link href={href} locale={currentLocale} onClick={onClick} className={baseStyles}>
       {label}
     </Link>
   );

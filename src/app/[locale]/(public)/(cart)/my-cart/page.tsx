@@ -5,8 +5,8 @@ import LoadingPage from "@/components/shared/loading/LoadingPage";
 import Cart from "@/modules/cart/public/Cart";
 
 export const metadata: Metadata = {
-  title: "My Cart | Thai Health Product",
-  description: "My Cart at Thai Health Product",
+  title: "My Cart | Essence Lab",
+  description: "My Cart at Essence Lab",
 };
 
 export default function MyCartPage() {

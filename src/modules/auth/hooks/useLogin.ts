@@ -2,7 +2,7 @@ import { IGenericErrorResponse } from "@/types/response.type";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import { authService } from "../services/auth.service";
-import { accessTokenCreate, refreshCreate } from "@/actions/auth.actions";
+import { accessTokenCreate, refreshCreate } from "@/modules/auth/actions/auth.actions";
 
 /**
  * CUSTOM HOOK TO HANDLE THE LOGIN MUTATION FLOW
