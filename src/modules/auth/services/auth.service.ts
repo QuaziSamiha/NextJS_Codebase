@@ -11,25 +11,26 @@ import type {
   IRefreshTokenResponse,
 } from "../types/auth.types";
 import { accessTokenDelete, refreshDelete } from "@/modules/auth/actions/auth.actions";
+import { AUTH_API } from "@/constants/api";
 
 export const authService = {
   //* API METHODS
 
   login: async (credentials: ILoginCredentials): Promise<IGenericResponse<IAuthTokens>> => {
-    const response = await axiosInstance.post("/auth/login", credentials);
+    const response = await axiosInstance.post(AUTH_API.paths.LOGIN, credentials);
     return response.data;
   },
 
   socialLogin: async (data: ISocialLoginPayload): Promise<IGenericResponse<IAuthTokens>> => {
-    const response = await axiosInstance.post("/auth/social-auth", data);
+    const response = await axiosInstance.post(AUTH_API.paths.SOCIAL, data);
     return response.data;
   },
 
   //* RAW AXIOS BYPASSES THE INTERCEPTOR TO PREVENT AN INFINITE RETRY LOOP ON TOKEN EXPIRY
-  getNewAccessToken: async () => {
+  getNewAccessToken: async (): Promise<{ data: IRefreshTokenResponse }> => {
     const refreshToken = cookieHelper.get(REFRESH_TOKEN_KEY);
     return axios.post<IRefreshTokenResponse>(
-      `${env.NEXT_PUBLIC_API_BASE_URL}/auth/refresh`,
+      `${env.NEXT_PUBLIC_API_BASE_URL}${AUTH_API.paths.REFRESH}`,
       { refreshToken },
       {
         headers: { "Content-Type": "application/json" },
@@ -38,14 +39,11 @@ export const authService = {
     );
   },
 
-  //* SERVER ACTIONS ARE REQUIRED BECAUSE THE REFRESH TOKEN IS httpOnly — BROWSER JS CANNOT DELETE IT DIRECTLY
-  logout: async (onLogout?: () => void): Promise<void> => {
+  //* SERVER ACTIONS ARE REQUIRED BECAUSE THE REFRESH TOKEN IS HTTP-ONLY — BROWSER JS CANNOT DELETE IT DIRECTLY
+  //* CALLER IS RESPONSIBLE FOR NAVIGATION — THIS SERVICE MUST NOT TOUCH WINDOW OR THE ROUTER
+  logout: async (onLogout: () => void): Promise<void> => {
     await accessTokenDelete();
     await refreshDelete();
-    if (onLogout) {
-      onLogout();
-    } else {
-      window.location.href = "/";
-    }
+    onLogout();
   },
 };
