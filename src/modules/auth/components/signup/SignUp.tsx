@@ -3,20 +3,21 @@
 import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
+import { signIn } from "next-auth/react";
+import { FcGoogle } from "react-icons/fc";
 import InputField from "@/components/shared/form/InputField";
 import PasswordField from "@/components/shared/form/PasswordField";
 import SubmitButton from "@/components/shared/form/SubmitButton";
 import { Link, useRouter } from "@/i18n/navigation";
 import { SignUpFormValues, signUpSchema } from "../../schemas/signup.schema";
 import { useSignUp } from "../../hooks/useSignUp";
+import { useSocialAuth } from "../../hooks/useSocialAuth";
+import { getDecodedToken } from "../../utils/jwt.utils";
+import type { IDecodedToken } from "../../types/auth.types";
 
 export default function SignUp() {
   const t = useTranslations("Auth");
   const router = useRouter();
-  // const { currentLocale } = useNavigationMetadata();
-
-  //   const [step, setStep] = useState<"register" | "otp">("register");
-  //   const [userEmail, setUserEmail] = useState("");
 
   const { trigger, control, handleSubmit } = useForm<SignUpFormValues>({
     resolver: zodResolver(signUpSchema),
@@ -29,32 +30,30 @@ export default function SignUp() {
     },
   });
 
-  //* --- API LOGIC ---
-  const { mutate: createNewUser, isPending } = useSignUp(() => {
-    router.push(`/signin`);
+  const { mutate: createNewUser, isPending } = useSignUp(
+    () => router.push("/signin"),
+  );
+
+  const { isPending: isSocialPending } = useSocialAuth((token) => {
+    const decoded = getDecodedToken<IDecodedToken>(token);
+    router.push(decoded?.role === "ADMIN" ? "/dashboard/admin-dashboard" : "/my-account");
   });
 
   const onSubmit: SubmitHandler<SignUpFormValues> = (data) => {
-    // console.log(data);
-    const userPayload = {
+    createNewUser({
       email: data.email,
       password: data.password,
       phone: data.phone,
-      profile: {
-        firstName: data.name,
-      },
-    };
-    // console.log("user payload : ", userPayload);
-    createNewUser(userPayload);
+      profile: { firstName: data.name },
+    });
   };
 
-  // const handleGoogleSignup = () => {
-  //   // Trigger NextAuth Google Flow
-  //   signIn("google", { callbackUrl: window.location.href, redirect: false });
-  // };
+  const handleGoogleSignUp = () => {
+    signIn("google", { callbackUrl: window.location.href });
+  };
 
   return (
-    <div className="w-full `max-w-[480px]` mx-auto space-y-8">
+    <div className="w-full max-w-120 mx-auto space-y-8">
       {/* Header Section */}
       <header className="text-start space-y-2">
         <h1 className="text-3xl md:text-4xl font-semibold tracking-tight text-textPrimary">
@@ -74,7 +73,6 @@ export default function SignUp() {
           trigger={trigger}
           isRequired
         />
-
         <InputField
           labelName={t("email")}
           name="email"
@@ -92,7 +90,6 @@ export default function SignUp() {
           control={control}
           trigger={trigger}
         />
-
         <PasswordField
           labelName={t("password")}
           name="password"
@@ -109,7 +106,6 @@ export default function SignUp() {
           trigger={trigger}
           isRequired
         />
-
         <SubmitButton isPending={isPending} submitTitle={t("nextButton")} />
       </form>
 
@@ -119,29 +115,25 @@ export default function SignUp() {
         <div className="relative flex justify-center text-xs uppercase">
           <span className="bg-backgroundPrimary px-2 text-muted-foreground">
             {t("orContinueWith")}
-            {/* or continue with */}
           </span>
         </div>
         <div className="grow border-t border-neutral-200"></div>
       </div>
 
       {/* Social Button */}
-      {/* <button
+      <button
         type="button"
-        disabled={isSocialSyncing}
-        onClick={handleGoogleSignup}
+        disabled={isSocialPending}
+        onClick={handleGoogleSignUp}
         className="w-full flex items-center justify-center gap-3 py-2.5 border rounded-lg hover:bg-accent transition-colors disabled:opacity-50 cursor-pointer"
       >
         <FcGoogle className="text-xl" />
-        <span>{t("signUpGoogle")}</span>
-        <span>{isSocialSyncing ? t("syncing") : t("signUpGoogle")}</span>
-      </button> */}
+        <span>{isSocialPending ? t("syncing") : t("signUpGoogle")}</span>
+      </button>
 
       {/* Footer Link */}
       <footer className="text-center text-sm">
-        <span className="text-muted-foreground">
-          {t("alreadyHaveAccount")}{" "}
-        </span>
+        <span className="text-muted-foreground">{t("alreadyHaveAccount")}{" "}</span>
         <Link href="/signin" className="ml-1 font-semibold text-mauve-800">
           {t("signInLink")}
         </Link>

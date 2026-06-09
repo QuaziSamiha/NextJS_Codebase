@@ -17,15 +17,14 @@ export default function AuthHeroPanel() {
       />
       <div className="absolute top-8 left-8">
         <Link href="/">
-          <LogoIcon className="w-16 h-16 text-white" />
+          <LogoIcon className="w-16 h-16 text-mauve-800" />
         </Link>
       </div>
-      <div className="absolute bottom-12 left-12 text-white drop-shadow-lg">
+      <div className="absolute bottom-12 left-12 text-mauve-800 drop-shadow-lg">
         <h1 className="text-3xl font-medium mb-2">{APP_NAME}</h1>
         <p className="text-base opacity-90 leading-relaxed">
-          Science-backed healthcare products
-          <br />
-          designed to support your daily health
+          A Whisper of Fragrance,
+          <br />A Lasting Impression.
         </p>
       </div>
     </div>
