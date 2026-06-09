@@ -10,6 +10,7 @@ import SingleSelectSearch from "@/components/shared/form/SingleSelectSearch";
 import SubmitButton from "@/components/shared/form/SubmitButton";
 import { IModal } from "@/types/share-component.type";
 import { usePost } from "@/hooks/api/usePost";
+import { INVENTORY_API } from "@/constants/api";
 import { useGetProductOptions } from "@/modules/product/hooks/useAdminProduct";
 import { useGetBatchesForProduct } from "../hooks/useInventory";
 import {
@@ -86,7 +87,7 @@ export default function RemoveProduct({ setOpen, refetch }: IModal) {
       }));
 
   const { mutate: removeStock, isPending } = usePost(
-    "inventory/remove-stock",
+    INVENTORY_API.paths.REMOVE_STOCK,
     () => {
       setOpen?.(false);
       refetch?.();

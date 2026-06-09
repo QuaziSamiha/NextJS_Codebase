@@ -9,6 +9,7 @@ import CustomModalPrimary from "@/components/shared/modal/CustomModalPrimary";
 import CustomTable from "@/components/shared/table/tanstackTable/CustomTable";
 import { axiosInstance } from "@/lib/axios/axiosInstance";
 import { useContactInfo, useContactMessages } from "../hooks/useContact";
+import { CONTACT_API } from "@/constants/api";
 import { useTableModals } from "@/hooks/table/useTableModals";
 import { IContactMessage } from "../types/contact.types";
 import { getContactMessageColumns } from "./contactMessageColumns";
@@ -116,11 +117,11 @@ function MessagesTab() {
 
   const { mutate: deleteMsg, isPending: isDeleting } = useMutation({
     mutationFn: (id: number) =>
-      axiosInstance.delete(`/contact/message/${id}`),
+      axiosInstance.delete(CONTACT_API.paths.DELETE_MESSAGE(id)),
     onSuccess: () => {
       toast.success("Message deleted");
       setModal.delete(false);
-      void queryClient.invalidateQueries({ queryKey: ["contact-messages"] });
+      void queryClient.invalidateQueries({ queryKey: CONTACT_API.keys.MESSAGES });
     },
     onError: () => toast.error("Failed to delete message"),
   });

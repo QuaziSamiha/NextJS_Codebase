@@ -1,8 +1,8 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
-import Image from "next/image";
 import { useState } from "react";
+import LogoIcon from "@/components/shared/logo/LogoIcon";
 import DashboardSidebar from "./DashboardSidebar";
 import UserAccountDropdown from "@/components/shared/dropdown/UserAccountDropdown";
 import { Link } from "@/i18n/navigation";
@@ -16,16 +16,10 @@ export default function DashboardNavbar() {
         <div className="flex items-center justify-between h-20 py-4">
           {/* ===== LOGO ======= */}
           <Link href={"/"} className="flex gap-2">
-            <Image
-              src="/images/common/logo.png"
-              alt="Thai Product Logo"
-              height={58}
-              width={58}
-              className="w-16 h-16"
-            />
-            <div className="mt-4 text-navyBlue font-semibold">
-              THAI HEALTH <br />
-              PRODUCT
+            <LogoIcon className="w-16 h-16 text-mauve-800" />
+            <div className="mt-4 text-mauve-800 font-semibold">
+              ESSENCE <br />
+              LAB
             </div>
           </Link>
 

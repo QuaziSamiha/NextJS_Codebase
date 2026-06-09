@@ -3,15 +3,12 @@
 import { useForm, SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
-import { FcGoogle } from "react-icons/fc";
 import InputField from "@/components/shared/form/InputField";
 import PasswordField from "@/components/shared/form/PasswordField";
 import SubmitButton from "@/components/shared/form/SubmitButton";
 import { Link, useRouter } from "@/i18n/navigation";
-import { usePost } from "@/hooks/api/usePost";
 import { SignUpFormValues, signUpSchema } from "../../schemas/signup.schema";
-import { useSocialAuth } from "../../hooks/useSocialAuth";
-// import { signIn } from "next-auth/react";
+import { useSignUp } from "../../hooks/useSignUp";
 
 export default function SignUp() {
   const t = useTranslations("Auth");
@@ -33,19 +30,8 @@ export default function SignUp() {
   });
 
   //* --- API LOGIC ---
-  const { mutate: createNewUser, isPending } = usePost(
-    "/user/create-user",
-    (data) => {
-      console.log("Account created successfully:", data);
-      router.push(`/signin`);
-    },
-    (error) => {
-      console.error("Signup failed:", error);
-    },
-  );
-
-  const { isPending: isSocialSyncing } = useSocialAuth(() => {
-    router.push("/dashboard");
+  const { mutate: createNewUser, isPending } = useSignUp(() => {
+    router.push(`/signin`);
   });
 
   const onSubmit: SubmitHandler<SignUpFormValues> = (data) => {

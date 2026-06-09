@@ -1,10 +1,11 @@
+import type { Metadata } from "next";
 import LoadingPage from "@/components/shared/loading/LoadingPage";
-import { Metadata } from "next";
 import dynamic from "next/dynamic";
+import { APP_NAME } from "@/constants/common.constants";
 
 export const metadata: Metadata = {
-  title: "Inventory | Essence Lab",
-  description: "Manage inventory and stock at Essence Lab",
+  title: `Inventory | ${APP_NAME}`,
+  description: "Manage inventory and stock levels in Essence Lab.",
 };
 
 const DynamicInventory = dynamic(

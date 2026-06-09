@@ -19,6 +19,7 @@ import SingleSelectSearch from "@/components/shared/form/SingleSelectSearch";
 import SubmitButton from "@/components/shared/form/SubmitButton";
 import { IModal } from "@/types/share-component.type";
 import { usePost } from "@/hooks/api/usePost";
+import { INVENTORY_API } from "@/constants/api";
 import {
   IProductOption,
   useGetProductOptions,
@@ -187,7 +188,7 @@ export default function AddStock({ setOpen, refetch }: IModal) {
   );
 
   const { mutate: addStock, isPending } = usePost(
-    "inventory/add-stock",
+    INVENTORY_API.paths.ADD_STOCK,
     () => {
       setOpen?.(false);
       refetch?.();

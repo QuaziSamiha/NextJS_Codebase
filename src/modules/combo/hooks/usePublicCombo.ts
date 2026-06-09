@@ -2,6 +2,7 @@ import { useGetAll } from "@/hooks/api/useGetAll";
 import { IQueryParams } from "@/types/common.types";
 import { IMeta } from "@/types/response.type";
 import { ICombo } from "../types/combo.type";
+import { COMBO_API } from "@/constants/api";
 
 export interface IComboQueryParams extends IQueryParams {
   sortBy?: "createdAt" | "comboPrice" | "title";
@@ -11,7 +12,7 @@ export interface IComboQueryParams extends IQueryParams {
 
 export function useGetPublishedCombos(params: IComboQueryParams) {
   return useGetAll<{ data: ICombo[]; meta: IMeta }>(
-    "combo/published-combos",
+    COMBO_API.paths.PUBLISHED,
     [
       "publishedCombos",
       String(params.page),
@@ -28,7 +29,7 @@ export function useGetPublishedCombos(params: IComboQueryParams) {
 
 export function useGetComboBySlug(slug: string) {
   return useGetAll<{ data: ICombo }>(
-    `combo/slug/${slug}`,
+    COMBO_API.paths.BY_SLUG(slug),
     ["comboBySlug", slug],
     undefined,
     undefined,

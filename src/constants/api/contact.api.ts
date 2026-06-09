@@ -2,10 +2,13 @@ import { v } from "./_version";
 
 export const CONTACT_API = {
   paths: {
-    ALL: v("/contact/all-contacts"),
-    SEND: v("/contact/send-message"),
+    INFO: v("/contact/info"),
+    MESSAGES: v("/contact/messages"),
+    SEND: v("/contact/message"),
+    DELETE_MESSAGE: (id: string | number) => v(`/contact/message/${id}`),
   },
   keys: {
-    ALL: ["contacts"] as const,
+    INFO: ["contact-info"] as const,
+    MESSAGES: ["contact-messages"] as const,
   },
 } as const;

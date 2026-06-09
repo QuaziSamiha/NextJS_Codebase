@@ -149,7 +149,7 @@ export default function SearchProductsDialog({ isHome }: IProps) {
             <button
               type="submit"
               disabled={!value.trim()}
-              className="m-1 h-9 px-4 bg-primary-700 hover:bg-primary-700 text-white text-sm font-medium rounded-md transition-colors cursor-pointer disabled:bg-neutral-200 disabled:text-slate-400 disabled:cursor-not-allowed disabled:hover:bg-neutral-200"
+              className="m-1 h-9 px-4 bg-mauve-700 hover:bg-mauve-700 text-white text-sm font-medium rounded-md transition-colors cursor-pointer disabled:bg-neutral-200 disabled:text-slate-400 disabled:cursor-not-allowed disabled:hover:bg-neutral-200"
             >
               {t("button")}
             </button>

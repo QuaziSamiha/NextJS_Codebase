@@ -26,11 +26,11 @@ const LoadingPage = ({
     >
       <div className="relative flex items-center justify-center">
         {/* Animated Outer Ring */}
-        <div className="absolute h-16 w-16 animate-pulse rounded-full border-4 border-primary-700/20" />
+        <div className="absolute h-16 w-16 animate-pulse rounded-full border-4 border-mauve-700/20" />
 
         {/* Spinning Icon */}
         <Loader2
-          className="h-10 w-10 animate-spin text-primary-500"
+          className="h-10 w-10 animate-spin text-mauve-700"
           strokeWidth={2}
         />
       </div>

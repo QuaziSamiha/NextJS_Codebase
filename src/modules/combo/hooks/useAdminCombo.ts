@@ -5,11 +5,12 @@ import { IGenericResponse, IMeta } from "@/types/response.type";
 import { ICombo } from "../types/combo.type";
 import { IProductOption } from "@/modules/product/hooks/useAdminProduct";
 import { IOptionCategory } from "@/modules/category/types/category.type";
+import { COMBO_API, PRODUCT_API, CATEGORY_API } from "@/constants/api";
 
 export default function useAdminCombo(params?: IQueryParams) {
   // Categories (for product picker)
   const { data: productCategoryData, isLoading: productCategoryLoading } =
-    useGet<IGenericResponse<IOptionCategory[]>>(`category/product-categories`, [
+    useGet<IGenericResponse<IOptionCategory[]>>(CATEGORY_API.paths.PRODUCT_CATEGORIES, [
       "getAllActiveProductCategory",
     ]);
   const productCategories = productCategoryData?.data ?? [];
@@ -17,7 +18,7 @@ export default function useAdminCombo(params?: IQueryParams) {
   // Product options (for product + variant pickers)
   const { data: productOptionsData, isLoading: productOptionsLoading } = useGet<
     IGenericResponse<IProductOption[]>
-  >("product/options", ["getProductOptions"]);
+  >(PRODUCT_API.paths.OPTIONS, ["getProductOptions"]);
   const productOptions = productOptionsData?.data ?? [];
 
   // Combo list
@@ -26,7 +27,7 @@ export default function useAdminCombo(params?: IQueryParams) {
     isLoading: isAllComboLoading,
     refetch: refetchAllCombo,
   } = useGetAll<{ data: ICombo[]; meta: IMeta }>(
-    "combo/all-combo",
+    COMBO_API.paths.ALL,
     [
       "getAllCombos",
       String(params?.page),

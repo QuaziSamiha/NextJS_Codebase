@@ -5,6 +5,7 @@ import dayjs from "dayjs";
 import { Link } from "@/i18n/navigation";
 import { useGetAll } from "@/hooks/api/useGetAll";
 import { IBlog } from "../../types/blog.type";
+import { BLOG_API } from "@/constants/api";
 
 interface RelatedBlogsProps {
   currentSlug?: string;
@@ -12,8 +13,8 @@ interface RelatedBlogsProps {
 
 export default function RelatedBlogs({ currentSlug }: RelatedBlogsProps) {
   const { data, isLoading } = useGetAll<{ data: IBlog[] }>(
-    "blog/published-blogs",
-    ["publishedBlogs"],
+    BLOG_API.paths.PUBLISHED,
+    BLOG_API.keys.PUBLISHED,
   );
 
   const related = (data?.data ?? [])

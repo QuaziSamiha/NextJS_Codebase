@@ -2,6 +2,7 @@ import { useGetAll } from "@/hooks/api/useGetAll";
 import { IQueryParams } from "@/types/common.types";
 import { IMeta } from "@/types/response.type";
 import { IProduct } from "../types/product.type";
+import { PRODUCT_API } from "@/constants/api";
 
 export interface IProductQueryParams extends IQueryParams {
   categoryIds?: string;
@@ -11,7 +12,7 @@ export interface IProductQueryParams extends IQueryParams {
 
 export function useGetPublishedProducts(params: IProductQueryParams) {
   return useGetAll<{ data: IProduct[]; meta: IMeta }>(
-    "product/published-products",
+    PRODUCT_API.paths.PUBLISHED,
     [
       "publishedProducts",
       String(params.page),
@@ -28,7 +29,7 @@ export function useGetPublishedProducts(params: IProductQueryParams) {
 
 export function useGetProductBySlug(slug: string) {
   return useGetAll<{ data: IProduct }>(
-    `product/slug/${slug}`,
+    PRODUCT_API.paths.BY_SLUG(slug),
     ["productBySlug", slug],
     undefined,
     undefined,

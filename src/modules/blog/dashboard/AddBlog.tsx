@@ -8,6 +8,7 @@ import { SubmitHandler, useForm } from "react-hook-form";
 import SingleMediaInput from "@/components/shared/form/fileFields/SingleMediaInput";
 import { BlogFormData, blogSchema } from "../schemas/blog.schema";
 import { usePost } from "@/hooks/api/usePost";
+import { BLOG_API } from "@/constants/api";
 import { TextEditor } from "@/components/shared/form/TextEditor";
 
 const BLOG_CATEGORY_OPTIONS = [
@@ -31,7 +32,7 @@ export default function AddBlog({ setOpen, refetch }: IModal) {
   });
 
   const { mutate: addBlog, isPending } = usePost(
-    "blog/create-blog",
+    BLOG_API.paths.CREATE,
     (data) => {
       console.log("Blog created successfully:", data);
       setOpen?.(false);

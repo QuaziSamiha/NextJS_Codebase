@@ -5,14 +5,15 @@ import Image from "next/image";
 import dayjs from "dayjs";
 import { useGetAll } from "@/hooks/api/useGetAll";
 import { IBlog } from "../../types/blog.type";
+import { BLOG_API } from "@/constants/api";
 
 const stripHtml = (html: string) =>
   html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 
 export default function Blog() {
   const { data, isLoading } = useGetAll<{ data: IBlog[] }>(
-    "blog/published-blogs",
-    ["publishedBlogs"],
+    BLOG_API.paths.PUBLISHED,
+    BLOG_API.keys.PUBLISHED,
   );
 
   const blogs = data?.data ?? [];

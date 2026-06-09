@@ -51,7 +51,7 @@ export default function Product() {
   return (
     <div className="min-h-screen bg-white">
       {/* Page Header Banner */}
-      {/* <div className="bg-linear-to-r from-primary-700 to-primary-500 mt-24">
+      {/* <div className="bg-linear-to-r from-mauve-700 to-primary-500 mt-24">
         <div className="container mx-auto px-4 py-12 lg:py-16">
           <p className="text-primary-100 text-sm mb-1 uppercase tracking-widest font-medium">
             Our Collection

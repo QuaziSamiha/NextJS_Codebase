@@ -4,6 +4,7 @@ import { useGetAll } from "@/hooks/api/useGetAll";
 import { useState } from "react";
 import { ICategory } from "../types/category.type";
 import { IMeta } from "@/types/response.type";
+import { CATEGORY_API } from "@/constants/api";
 import { useTableModals } from "@/hooks/table/useTableModals";
 import { getCategoryColumns } from "./categoryColumns";
 import CustomTable from "@/components/shared/table/tanstackTable/CustomTable";
@@ -35,7 +36,7 @@ export default function Category() {
     isLoading: isCategoryLoading,
     refetch: refetchCategory,
   } = useGetAll<{ data: ICategory[]; meta: IMeta }>(
-    `category/all-categories`,
+    CATEGORY_API.paths.ALL,
     [
       "getCategoryMeta",
       String(currentPage),

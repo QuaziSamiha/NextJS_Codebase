@@ -70,7 +70,7 @@ export default function CustomPagination({
                 onClick={() => onPageChange(page)}
                 className={`w-8 h-8 px-2 py-1 border rounded text-white cursor-pointer ${
                   currentPage === page
-                    ? "bg-primary-700"
+                    ? "bg-mauve-700"
                     : "bg-mauve-700 hover:bg-primary-600"
                 }`}
               >

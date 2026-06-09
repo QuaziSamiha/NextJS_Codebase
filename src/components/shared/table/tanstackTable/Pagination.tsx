@@ -66,7 +66,7 @@ export default function Pagination<T extends object>({
           <button
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
-            className="w-8 h-8 px-2 py-1 border rounded bg-mauve-700 text-white disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+            className="w-8 h-8 px-2 py-1 border rounded bg-mauve-800 text-white disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
           >
             <GrFormPrevious />
           </button>
@@ -79,8 +79,8 @@ export default function Pagination<T extends object>({
                 // className={`w-8 h-8 px-2 py-1 border rounded text-white cursor-pointer bg-greenPrimary-500`}
                 className={`w-8 h-8 px-2 py-1 border rounded text-white cursor-pointer ${
                   currentPage === page
-                    ? " bg-primary-700"
-                    : "bg-mauve-700"
+                    ? " bg-mauve-800"
+                    : "bg-mauve-600"
                 }`}
               >
                 {page}
@@ -95,7 +95,7 @@ export default function Pagination<T extends object>({
           <button
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
-            className="w-8 h-8 px-2 py-1 border rounded bg-mauve-700 text-white disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+            className="w-8 h-8 px-2 py-1 border rounded bg-mauve-800 text-white disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
           >
             <GrFormNext />
           </button>

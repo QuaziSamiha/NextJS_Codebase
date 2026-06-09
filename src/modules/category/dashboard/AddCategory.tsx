@@ -10,6 +10,7 @@ import { COMMON_STATUS_OPTIONS } from "@/constants/common.constants";
 import SingleMediaInput from "@/components/shared/form/fileFields/SingleMediaInput";
 import { CategoryFormData, categorySchema } from "../schemas/category.schema";
 import { usePost } from "@/hooks/api/usePost";
+import { CATEGORY_API } from "@/constants/api";
 
 export default function AddCategory({ setOpen, refetch }: IModal) {
   const { rootCategories, rootCategoryLoading } = useCategory();
@@ -19,7 +20,7 @@ export default function AddCategory({ setOpen, refetch }: IModal) {
   });
 
   const { mutate: addCategory, isPending } = usePost(
-    "category/create-category",
+    CATEGORY_API.paths.CREATE,
     (data) => {
       console.log("Account created successfully:", data);
       setOpen?.(false);

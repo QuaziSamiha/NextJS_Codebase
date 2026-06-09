@@ -54,7 +54,7 @@ export default function Inventory() {
           <button
             type="button"
             onClick={() => setOpenAdd(true)}
-            className="flex items-center gap-2 bg-primary-700 hover:bg-mauve-700 text-white font-semibold text-sm rounded px-5 py-2.5 cursor-pointer"
+            className="flex items-center gap-2 bg-mauve-700 hover:bg-mauve-700 text-white font-semibold text-sm rounded px-5 py-2.5 cursor-pointer"
           >
             <MdAdd className="w-5 h-5" />
             Add Stock

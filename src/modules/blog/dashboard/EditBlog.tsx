@@ -8,6 +8,7 @@ import { SubmitHandler, useForm } from "react-hook-form";
 import SingleMediaInput from "@/components/shared/form/fileFields/SingleMediaInput";
 import { BlogFormData, blogSchema } from "../schemas/blog.schema";
 import { usePatch } from "@/hooks/api/usePatch";
+import { BLOG_API } from "@/constants/api";
 import { TextEditor } from "@/components/shared/form/TextEditor";
 import { IBlog } from "../types/blog.type";
 
@@ -40,7 +41,7 @@ export default function EditBlog({
   });
 
   const { mutate: updateBlog, isPending } = usePatch(
-    `blog/update-blog/${data?.id}`,
+    BLOG_API.paths.UPDATE(data?.id ?? 0),
     (responseData) => {
       console.log("Blog updated successfully:", responseData);
       setOpen?.(false);

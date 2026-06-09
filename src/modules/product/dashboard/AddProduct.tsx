@@ -10,6 +10,7 @@ import { IModal } from "@/types/share-component.type";
 import { productSchema, ProductFormData } from "../schemas/product.schema";
 import { usePost } from "@/hooks/api/usePost";
 import { COMMON_STATUS_OPTIONS } from "@/constants/common.constants";
+import { PRODUCT_API } from "@/constants/api";
 import { PRODUCT_TYPE_OPTIONS } from "../constants/product.constants";
 import MultipleImageInput from "@/components/shared/form/fileFields/MultipleMediaInput";
 import ProductVariation from "./ProductVariant";
@@ -31,7 +32,7 @@ export default function AddProduct({ setOpen, refetch }: IModal) {
   const { control, trigger, handleSubmit } = methods;
 
   const { mutate: addProduct, isPending } = usePost(
-    "product/create-product",
+    PRODUCT_API.paths.CREATE,
     () => {
       setOpen?.(false);
       refetch?.();

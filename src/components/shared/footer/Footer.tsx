@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Separator } from "@/components/ui/separator";
-import Image from "next/image";
 import { Link } from "@/i18n/navigation";
+import LogoIcon from "@/components/shared/logo/LogoIcon";
 
 export default async function Footer() {
   const t = await getTranslations("Footer");
@@ -36,13 +36,7 @@ export default async function Footer() {
             <div className="lg:col-span-2 flex flex-col gap-6">
               {/* LOGO & NAME */}
               <div className="flex items-center lg:gap-2 xl:gap-6">
-                <Image
-                  src="/images/common/logo.png"
-                  alt="Logo"
-                  width={80}
-                  height={80}
-                  className="w-20 h-20"
-                />
+                <LogoIcon className="w-20 h-20 text-slate-800" />
                 <p className="text-slate-800 text-2xl font-semibold">
                   Essence Lab
                 </p>

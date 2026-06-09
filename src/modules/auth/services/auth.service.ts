@@ -41,9 +41,9 @@ export const authService = {
 
   //* SERVER ACTIONS ARE REQUIRED BECAUSE THE REFRESH TOKEN IS HTTP-ONLY — BROWSER JS CANNOT DELETE IT DIRECTLY
   //* CALLER IS RESPONSIBLE FOR NAVIGATION — THIS SERVICE MUST NOT TOUCH WINDOW OR THE ROUTER
-  logout: async (onLogout: () => void): Promise<void> => {
+  logout: async (onLogout?: () => void): Promise<void> => {
     await accessTokenDelete();
     await refreshDelete();
-    onLogout();
+    onLogout?.();
   },
 };

@@ -10,6 +10,7 @@ import AddButton from "@/components/shared/button/AddButton";
 import CustomModalPrimary from "@/components/shared/modal/CustomModalPrimary";
 import { IProduct } from "../types/product.type";
 import { getProductColumns } from "./productColumns";
+import { PRODUCT_API } from "@/constants/api";
 import AddProduct from "./AddProduct";
 import EditProduct from "./EditProduct";
 import ViewProduct from "./ViewProduct";
@@ -45,11 +46,11 @@ export default function Product() {
     });
 
   const { mutate: deleteProduct, isPending: isDeleting } = useMutation({
-    mutationFn: (id: number) => axiosInstance.delete(`/product/delete/${id}`),
+    mutationFn: (id: number) => axiosInstance.delete(PRODUCT_API.paths.DELETE(id)),
     onSuccess: () => {
       toast.success("Product deleted successfully");
       setModal.delete(false);
-      void queryClient.invalidateQueries({ queryKey: ["getAllProducts"] });
+      void queryClient.invalidateQueries({ queryKey: PRODUCT_API.keys.ALL });
     },
     onError: () => toast.error("Failed to delete product"),
   });

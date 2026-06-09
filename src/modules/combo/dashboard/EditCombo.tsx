@@ -18,6 +18,7 @@ import MultipleImageInput from "@/components/shared/form/fileFields/MultipleMedi
 import { IModal } from "@/types/share-component.type";
 import { usePatch } from "@/hooks/api/usePatch";
 import { COMMON_STATUS_OPTIONS } from "@/constants/common.constants";
+import { COMBO_API } from "@/constants/api";
 import {
   updateComboSchema,
   UpdateComboFormData,
@@ -86,7 +87,7 @@ export default function EditCombo({ data, setOpen, refetch }: IModal) {
   } = methods;
 
   const { mutate: updateCombo, isPending } = usePatch(
-    `combo/update/${combo?.id}`,
+    COMBO_API.paths.UPDATE(combo?.id ?? 0),
     () => {
       setOpen?.(false);
       refetch?.();

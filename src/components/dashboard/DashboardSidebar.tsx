@@ -36,7 +36,7 @@ function NavItem({
   return (
     <Link
       href={href}
-      className={`${pathName === `/${currentLocale}${path}` ? "bg-primary-700 text-white" : "text-slate-800"} hover:bg-mauve-700 hover:text-white flex items-center gap-3 p-3 font-semibold rounded-lg transition-colors duration-200`}
+      className={`${pathName === `/${currentLocale}${path}` ? "bg-mauve-800 text-white" : "text-slate-800"} hover:bg-mauve-600 hover:text-white flex items-center gap-3 p-3 font-semibold rounded-lg transition-colors duration-200`}
     >
       <Icon className="w-5 h-5" />
       <span className="text-sm">{label}</span>

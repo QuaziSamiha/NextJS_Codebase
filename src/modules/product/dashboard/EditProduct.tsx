@@ -16,6 +16,7 @@ import {
 } from "../schemas/product.schema";
 import { usePatch } from "@/hooks/api/usePatch";
 import useAdminProduct from "../hooks/useAdminProduct";
+import { PRODUCT_API } from "@/constants/api";
 import { COMMON_STATUS_OPTIONS } from "@/constants/common.constants";
 import { IProduct } from "../types/product.type";
 import MultipleImageInput from "@/components/shared/form/fileFields/MultipleMediaInput";
@@ -87,7 +88,7 @@ export default function EditProduct({ data, setOpen, refetch }: IModal) {
   };
 
   const { mutate: updateProduct, isPending } = usePatch(
-    `product/update/${product?.id}`,
+    PRODUCT_API.paths.UPDATE(product?.id ?? 0),
     () => {
       setOpen?.(false);
       refetch?.();

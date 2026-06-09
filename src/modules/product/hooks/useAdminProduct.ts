@@ -4,6 +4,7 @@ import { IOptionCategory } from "@/modules/category/types/category.type";
 import { IQueryParams } from "@/types/common.types";
 import { IGenericResponse, IMeta } from "@/types/response.type";
 import { IProduct } from "../types/product.type";
+import { PRODUCT_API, CATEGORY_API } from "@/constants/api";
 
 export interface IProductOption {
   id: number;
@@ -13,14 +14,14 @@ export interface IProductOption {
 
 export function useGetProductOptions() {
   return useGet<IGenericResponse<IProductOption[]>>(
-    "product/options",
+    PRODUCT_API.paths.OPTIONS,
     ["getProductOptions"],
   );
 }
 
 export default function useAdminProduct(params?: IQueryParams) {
   const { data: productCategoryData, isLoading: productCategoryLoading } =
-    useGet<IGenericResponse<IOptionCategory[]>>(`category/product-categories`, [
+    useGet<IGenericResponse<IOptionCategory[]>>(CATEGORY_API.paths.PRODUCT_CATEGORIES, [
       "getAllActiveProductCategory",
     ]);
   const productCategories = productCategoryData?.data ?? [];
@@ -30,7 +31,7 @@ export default function useAdminProduct(params?: IQueryParams) {
     isLoading: isAllProductLoading,
     refetch: refetchAllProduct,
   } = useGetAll<{ data: IProduct[]; meta: IMeta }>(
-    "product/all-product",
+    PRODUCT_API.paths.ALL,
     [
       "getAllProducts",
       String(params?.page),

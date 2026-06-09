@@ -1,10 +1,11 @@
+import type { Metadata } from "next";
 import LoadingPage from "@/components/shared/loading/LoadingPage";
-import { Metadata } from "next";
 import dynamic from "next/dynamic";
+import { APP_NAME } from "@/constants/common.constants";
 
 export const metadata: Metadata = {
-  title: "Combo Products | Essence Lab",
-  description: "Manage combo products at Essence Lab",
+  title: `Combo Products | ${APP_NAME}`,
+  description: "Manage combo product bundles in Essence Lab.",
 };
 
 const DynamicManageCombo = dynamic(

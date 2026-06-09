@@ -10,6 +10,7 @@ import InputField from "@/components/shared/form/InputField";
 import TextAreaField from "@/components/shared/form/TextAreaField";
 import { useTranslations } from "next-intl";
 import { usePost } from "@/hooks/api/usePost";
+import { CONTACT_API } from "@/constants/api";
 
 export default function ContactForm() {
   const t = useTranslations("ContactPage");
@@ -20,7 +21,7 @@ export default function ContactForm() {
       defaultValues: { name: "", email: "", phone: "", message: "" },
     });
 
-  const { mutate, isPending } = usePost("/contact/message", () => {
+  const { mutate, isPending } = usePost(CONTACT_API.paths.SEND, () => {
     reset();
   });
 

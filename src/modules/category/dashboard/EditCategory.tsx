@@ -16,6 +16,7 @@ import {
 import { toast } from "react-toastify";
 import { ICategory } from "../types/category.type";
 import { usePatch } from "@/hooks/api/usePatch";
+import { CATEGORY_API } from "@/constants/api";
 
 export default function EditCategory({
   data,
@@ -42,7 +43,7 @@ export default function EditCategory({
   });
 
   const { mutate: updateCategory, isPending } = usePatch(
-    `category/update-category/${rowData.id}`,
+    CATEGORY_API.paths.UPDATE(rowData.id),
     () => {
       setOpen?.(false);
       refetch?.();

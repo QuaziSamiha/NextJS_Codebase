@@ -1,10 +1,10 @@
-import { Metadata } from "next";
-
+import type { Metadata } from "next";
 import Contact from "@/modules/contact/public/Contact";
+import { APP_NAME } from "@/constants/common.constants";
 
 export const metadata: Metadata = {
-  title: "Contact | Essence Lab",
-  description: "Contact at Essence Lab",
+  title: `Contact | ${APP_NAME}`,
+  description: "Get in touch with the Essence Lab team.",
 };
 
 export default function ContactUsPage() {

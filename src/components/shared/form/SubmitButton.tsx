@@ -2,8 +2,8 @@ import { ISubmitButton } from "@/types/form.type";
 
 const SubmitButton: React.FC<ISubmitButton> = ({
   submitTitle = "Submit",
-  bgColor = "bg-mauve-700",
-  hoverBgColor = "hover:bg-primary-700",
+  bgColor = "bg-mauve-800",
+  hoverBgColor = "hover:bg-mauve-600",
   submittedForm,
   buttonWidth = "w-full",
   isPending = false,

@@ -229,7 +229,7 @@ export default function SingleMediaInput<T extends FieldValues>({
                 <button
                   type="button"
                   onClick={openFileDialog}
-                  className="cursor-pointer mt-2 px-4 py-2 bg-primary-700 text-white rounded-md transition-colors duration-200 flex items-center gap-2 hover:bg-mauve-700"
+                  className="cursor-pointer mt-2 px-4 py-2 bg-mauve-700 text-white rounded-md transition-colors duration-200 flex items-center gap-2 hover:bg-mauve-700"
                 >
                   <Upload size={16} />
                   Upload {label}

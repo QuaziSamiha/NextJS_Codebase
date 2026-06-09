@@ -1,10 +1,11 @@
+import type { Metadata } from "next";
 import LoadingPage from "@/components/shared/loading/LoadingPage";
-import { Metadata } from "next";
 import dynamic from "next/dynamic";
+import { APP_NAME } from "@/constants/common.constants";
 
 export const metadata: Metadata = {
-  title: "Dashboard | Essence Lab",
-  description: "Dashboard at Essence Lab",
+  title: `Admin Dashboard | ${APP_NAME}`,
+  description: "Overview of Essence Lab store analytics and activity.",
 };
 
 const DynamicAdminDashboard = dynamic(

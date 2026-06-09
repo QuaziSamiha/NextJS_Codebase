@@ -1,3 +1,5 @@
+export const APP_NAME = "Essence Lab" as const;
+
 export const COMMON_STATUS_OPTIONS = [
   { id: "ACTIVE", name: "Active" },
   { id: "INACTIVE", name: "Inactive" },

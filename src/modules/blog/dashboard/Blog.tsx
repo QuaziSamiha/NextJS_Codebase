@@ -4,6 +4,7 @@ import { useGetAll } from "@/hooks/api/useGetAll";
 import { useState } from "react";
 import { IBlog } from "../types/blog.type";
 import { IMeta } from "@/types/response.type";
+import { BLOG_API } from "@/constants/api";
 import { useTableModals } from "@/hooks/table/useTableModals";
 import { getBlogColumns } from "./blogColumns";
 import CustomTable from "@/components/shared/table/tanstackTable/CustomTable";
@@ -35,7 +36,7 @@ export default function Blog() {
     isLoading: isBlogLoading,
     refetch: refetchBlog,
   } = useGetAll<{ data: IBlog[]; meta: IMeta }>(
-    `blog/all-blogs`,
+    BLOG_API.paths.ALL,
     [
       "getBlogMeta",
       String(currentPage),

@@ -6,13 +6,14 @@ import { useParams } from "next/navigation";
 import { useGetAll } from "@/hooks/api/useGetAll";
 import { IBlog } from "../../types/blog.type";
 import RelatedBlogs from "./RelatedBlog";
+import { BLOG_API } from "@/constants/api";
 
 export default function BlogDetails() {
   const { slug } = useParams<{ slug: string }>();
 
   const { data, isLoading } = useGetAll<{ data: IBlog }>(
-    `blog/${slug}`,
-    ["blogBySlug", slug],
+    BLOG_API.paths.BY_SLUG(slug),
+    BLOG_API.keys.BY_SLUG(slug),
     undefined,
     undefined,
     Boolean(slug),

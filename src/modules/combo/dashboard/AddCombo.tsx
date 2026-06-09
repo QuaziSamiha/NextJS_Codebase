@@ -16,6 +16,7 @@ import MultipleImageInput from "@/components/shared/form/fileFields/MultipleMedi
 import { IModal } from "@/types/share-component.type";
 import { usePost } from "@/hooks/api/usePost";
 import { COMMON_STATUS_OPTIONS } from "@/constants/common.constants";
+import { COMBO_API } from "@/constants/api";
 import { comboSchema, ComboFormData } from "../schemas/combo.schema";
 import useAdminCombo from "../hooks/useAdminCombo";
 import ComboItems from "./ComboItems";
@@ -43,7 +44,7 @@ export default function AddCombo({ setOpen, refetch }: IModal) {
   const { control, trigger, handleSubmit } = methods;
 
   const { mutate: createCombo, isPending } = usePost(
-    "combo/create-combo",
+    COMBO_API.paths.CREATE,
     () => {
       setOpen?.(false);
       refetch?.();

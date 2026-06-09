@@ -3,10 +3,11 @@
 import { useGet } from "@/hooks/api/useGet";
 import { IGenericResponse } from "@/types/response.type";
 import { ICategory } from "../types/category.type";
+import { CATEGORY_API } from "@/constants/api";
 
 export function usePublicCategories() {
   const { data, isLoading } = useGet<IGenericResponse<ICategory[]>>(
-    "category/all-active-categories",
+    CATEGORY_API.paths.ALL_ACTIVE,
     ["allActiveCategories"],
   );
 
