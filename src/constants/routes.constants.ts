@@ -11,9 +11,16 @@ export const ROUTE_CONFIG = {
     "/delivery-policy",
     "/privacy-policy",
     "/terms-conditions",
+    // Error pages must be publicly reachable regardless of auth state
+    "/unauthorized",
+    "/forbidden",
+    "/network-error",
+    "/maintenance",
+    "/error",
+    "/rate-limit",
   ],
   AUTH: ["/signin", "/signup"],
-  CUSTOMER: ["/my-account", "/my-order"],
+  CUSTOMER: ["/my-account", "/my-order", "/wishlist"],
   ADMIN: [
     "/dashboard/admin-dashboard",
     "/dashboard/user",

@@ -92,9 +92,27 @@ export function proxy(req: NextRequest) {
     );
   }
 
-  // * Rule 5: Block non-admin users from admin routes
-  if (isAdminPath && userRole !== "ADMIN") {
-    return NextResponse.redirect(new URL("/", req.url));
+  // * Rule 5: PROTECT ADMIN ROUTES — DISTINGUISH BETWEEN "NOT LOGGED IN" AND "WRONG ROLE"
+  //* UNAUTHENTICATED → /unauthorized (NEEDS TO SIGN IN FIRST)
+  //* AUTHENTICATED BUT NOT ADMIN → /forbidden (SIGNED IN, BUT NO PERMISSION)
+  if (isAdminPath) {
+    if (!isLoggedIn) {
+      return NextResponse.redirect(
+        new URL(`/unauthorized?from=${encodeURIComponent(path)}`, req.url),
+      );
+    }
+    if (userRole !== "ADMIN") {
+      return NextResponse.redirect(new URL("/forbidden", req.url));
+    }
+  }
+
+  //* Rule 6: PROTECT CUSTOMER ROUTES FROM UNAUTHENTICATED ACCESS
+  //* WITHOUT THIS RULE: /my-account, /my-order, /wishlist ARE PUBLICLY ACCESSIBLE
+  //* BECAUSE NONE OF THE RULES ABOVE BLOCK THEM — THEY FALL THROUGH TO intlResponse
+  if (isCustomerPath && !isLoggedIn) {
+    return NextResponse.redirect(
+      new URL(`/unauthorized?from=${encodeURIComponent(path)}`, req.url),
+    );
   }
 
   return intlResponse;

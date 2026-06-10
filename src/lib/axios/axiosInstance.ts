@@ -4,6 +4,7 @@ import { cookieHelper } from "../utils/cookies.utils";
 import { ACCESS_TOKEN_KEY } from "@/modules/auth/constants/auth.constants";
 import { IGenericErrorResponse } from "@/types/response.type";
 import { authService } from "@/modules/auth/services/auth.service";
+import { navigateToErrorPage } from "../utils/errorRouter";
 
 //* INITIALIZE AXIOS WITH BASE CONFIGURATION
 const instance = axios.create({
@@ -83,8 +84,9 @@ instance.interceptors.response.use(
         originalRequest.headers["Authorization"] = `Bearer ${newAccessToken}`;
         return instance(originalRequest);
       } catch (refreshError) {
-        //* IF REFRESH FAILS, CLEAR SESSION AND LOGOUT
+        //* IF REFRESH FAILS, CLEAR SESSION AND REDIRECT TO UNAUTHORIZED PAGE
         await authService.logout();
+        navigateToErrorPage(401);
         return Promise.reject(refreshError);
       } finally {
         isRefreshing = false;

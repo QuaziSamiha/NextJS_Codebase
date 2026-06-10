@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { signIn } from "next-auth/react";
+import { useSearchParams } from "next/navigation";
 import { FcGoogle } from "react-icons/fc";
 import { SignInFormValues, SignInSchema } from "../../schemas/signin.schema";
 import InputField from "@/components/shared/form/InputField";
@@ -18,14 +19,27 @@ import type { IDecodedToken } from "../../types/auth.types";
 export default function SignIn() {
   const t = useTranslations("Auth");
   const router = useRouter();
+  const searchParams = useSearchParams();
 
-  const redirectByRole = (token: string) => {
+  //* READ callbackUrl FROM THE URL — SET BY Unauthorized.tsx WHEN REDIRECTING HERE
+  //* SECURITY: ONLY ACCEPT RELATIVE PATHS (STARTS WITH "/") — PREVENTS OPEN REDIRECT ATTACKS
+  //* OPEN REDIRECT: ATTACKER CRAFTS /signin?callbackUrl=https://evil.com → USER LANDS ON EVIL SITE
+  const rawCallback = searchParams.get("callbackUrl");
+  const callbackUrl = rawCallback?.startsWith("/") ? rawCallback : null;
+
+  const redirectAfterLogin = (token: string): void => {
+    //* IF A callbackUrl EXISTS, HONOR IT — USER IS RETURNED TO WHERE THEY ORIGINALLY WANTED TO GO
+    //* FALLBACK: REDIRECT BY ROLE WHEN NO callbackUrl IS PRESENT (NORMAL LOGIN FLOW)
+    if (callbackUrl) {
+      router.push(callbackUrl);
+      return;
+    }
     const decoded = getDecodedToken<IDecodedToken>(token);
     router.push(decoded?.role === "ADMIN" ? "/dashboard/admin-dashboard" : "/my-account");
   };
 
-  const { mutate: login, isPending } = useLogin(redirectByRole);
-  const { isPending: isSocialPending } = useSocialAuth(redirectByRole);
+  const { mutate: login, isPending } = useLogin(redirectAfterLogin);
+  const { isPending: isSocialPending } = useSocialAuth(redirectAfterLogin);
 
   const { trigger, control, handleSubmit } = useForm<SignInFormValues>({
     resolver: zodResolver(SignInSchema),
