@@ -13,6 +13,14 @@ import { getDecodedToken } from "./modules/auth/utils/jwt.utils";
 const intlMiddleware = createMiddleware(routing);
 
 export function proxy(req: NextRequest) {
+  //* SERVER ACTIONS CARRY A "Next-Action" HEADER. RETURNING ANY REDIRECT OR REWRITE HERE
+  //* GIVES THE RSC FLIGHT CLIENT AN HTML PAGE INSTEAD OF A BINARY PAYLOAD, WHICH CAUSES
+  //* "AN UNEXPECTED RESPONSE WAS RECEIVED FROM THE SERVER" IN THE BROWSER.
+  //* RBAC IS ENFORCED AT THE PAGE-NAVIGATION LEVEL (GET REQUESTS) — NOT ON ACTION CALLS.
+  if (req.headers.has("Next-Action")) {
+    return NextResponse.next();
+  }
+
   const intlResponse = intlMiddleware(req);
 
   const { pathname } = req.nextUrl;
@@ -109,13 +117,18 @@ export function proxy(req: NextRequest) {
     }
   }
 
-  //* Rule 6: PROTECT CUSTOMER ROUTES FROM UNAUTHENTICATED ACCESS
-  //* WITHOUT THIS RULE: /my-account, /my-order, /wishlist ARE PUBLICLY ACCESSIBLE
-  //* BECAUSE NONE OF THE RULES ABOVE BLOCK THEM — THEY FALL THROUGH TO intlResponse
-  if (isCustomerPath && !isLoggedIn) {
-    return NextResponse.redirect(
-      new URL(`/unauthorized?from=${encodeURIComponent(path)}`, req.url),
-    );
+  //* Rule 6: PROTECT CUSTOMER ROUTES — REQUIRE AUTHENTICATION AND CUSTOMER ROLE
+  //* UNAUTHENTICATED → /unauthorized (MUST SIGN IN FIRST)
+  //* AUTHENTICATED BUT NOT CUSTOMER (E.G. ADMIN) → /forbidden (SIGNED IN, BUT WRONG ROLE)
+  if (isCustomerPath) {
+    if (!isLoggedIn) {
+      return NextResponse.redirect(
+        new URL(`/unauthorized?from=${encodeURIComponent(path)}`, req.url),
+      );
+    }
+    if (userRole !== "CUSTOMER") {
+      return NextResponse.redirect(new URL("/forbidden", req.url));
+    }
   }
 
   return intlResponse;

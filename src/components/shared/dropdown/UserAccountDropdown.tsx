@@ -9,6 +9,7 @@ import {
 import { HiOutlineUser } from "react-icons/hi2";
 import { LuLogOut } from "react-icons/lu";
 import Link from "next/link";
+import { useRouter } from "@/i18n/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
 import { MdOutlineDashboardCustomize } from "react-icons/md";
 
@@ -29,12 +30,14 @@ export default function UserAccountDropdown() {
   useEffect(() => {
     setMounted(true);
   }, []);
+  const router = useRouter();
   const { currentLocale, isHome, pathName } = useNavigationMetadata();
   const isDashboard = pathName.startsWith(`/${currentLocale}/dashboard`)
     ? true
     : false;
-  const handleLogout = () => {
-    authService.logout();
+  const handleLogout = async () => {
+    await authService.logout();
+    router.replace("/signin");
   };
   return (
     <div>
