@@ -2,7 +2,7 @@
 
 import { useCallback } from "react";
 import { LocalStorageAdapter } from "@/lib/storage";
-import { useLocalStorageCollection } from "@/hooks/useLocalStorageCollection";
+import { useStorageCollection } from "@/hooks/storage/useStorageCollection";
 import { IWishlistItem } from "../types/wishlist.type";
 
 const adapter = new LocalStorageAdapter<IWishlistItem>(
@@ -11,7 +11,7 @@ const adapter = new LocalStorageAdapter<IWishlistItem>(
 );
 
 export const useWishlist = () => {
-  const { items, isHydrated, count } = useLocalStorageCollection(adapter);
+  const { items, isHydrated, count } = useStorageCollection(adapter);
 
   const isInWishlist = useCallback(
     (id: number) => items.some((item) => item.id === id),

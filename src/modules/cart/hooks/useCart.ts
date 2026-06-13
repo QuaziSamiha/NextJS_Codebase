@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo } from "react";
 import { LocalStorageAdapter } from "@/lib/storage";
-import { useLocalStorageCollection } from "@/hooks/useLocalStorageCollection";
+import { useStorageCollection } from "@/hooks/storage/useStorageCollection";
 import { ICartItem } from "../types/cart.type";
 
 const adapter = new LocalStorageAdapter<ICartItem>("thp:cart", "thp:cart:change");
@@ -20,7 +20,7 @@ const effectivePrice = (item: ICartItem) =>
     : item.basePrice;
 
 export const useCart = () => {
-  const { items, isHydrated, count } = useLocalStorageCollection(adapter);
+  const { items, isHydrated, count } = useStorageCollection(adapter);
 
   const addToCart = useCallback(
     (

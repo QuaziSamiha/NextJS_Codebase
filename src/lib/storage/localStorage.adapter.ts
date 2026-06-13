@@ -1,4 +1,4 @@
-import { IStorageAdapter } from "./storage.interface";
+import type { IStorageAdapter } from "./storage.interface";
 
 export class LocalStorageAdapter<T> implements IStorageAdapter<T> {
   //* key   — THE localStorage KEY (e.g. "thp:cart"). PREFIX "thp:" NAMESPACES IT TO THIS
@@ -72,3 +72,42 @@ export class LocalStorageAdapter<T> implements IStorageAdapter<T> {
     return this.changeEvent;
   }
 }
+
+//* ─────────────────────────────────────────────────────────────────────────────
+//* FILE GOAL
+//*   CONCRETE IMPLEMENTATION OF IStorageAdapter<T> BACKED BY window.localStorage.
+//*   HANDLES SSR SAFETY, JSON PARSE FAILURES, QUOTA ERRORS, AND CHANGE EVENTS
+//*   SO THAT DOMAIN HOOKS (useCart, useWishlist) CONTAIN ZERO STORAGE LOGIC.
+//*
+//* WORKFLOW
+//*   1. INSTANTIATE ONCE AT MODULE SCOPE IN THE DOMAIN HOOK (NOT INSIDE THE FUNCTION).
+//*      const adapter = new LocalStorageAdapter<ICartItem>("thp:cart", "thp:cart:change");
+//*
+//*   2. PASS THE INSTANCE TO useStorageCollection(adapter).
+//*      THE BASE HOOK CALLS read() ON MOUNT AND SUBSCRIBES TO eventName FOR SYNC.
+//*
+//*   3. CALL adapter.write(newItems) INSIDE DOMAIN HOOK OPERATIONS (addToCart, etc.).
+//*      write() PERSISTS TO localStorage AND DISPATCHES changeEvent ON SUCCESS.
+//*      IF setItem THROWS (QUOTA EXCEEDED), THE EVENT IS NOT DISPATCHED — LISTENERS
+//*      ARE NEVER NOTIFIED OF A STATE THAT WAS NEVER ACTUALLY SAVED.
+//*
+//* USE CASES
+//*   — ANY DOMAIN THAT NEEDS PERSISTENT, REACTIVE, CROSS-TAB-SYNCED BROWSER STORAGE.
+//*   — CURRENT CONSUMERS: useCart ("thp:cart"), useWishlist ("thp:wishlist").
+//*   — ADDING A NEW COLLECTION NEEDS ONLY A NEW INSTANCE — NO CHANGES TO THIS FILE.
+//*
+//* HOW TO USE IN THE CODEBASE
+//*   // IN A DOMAIN HOOK FILE (e.g. src/modules/recently-viewed/hooks/useRecentlyViewed.ts)
+//*   import { LocalStorageAdapter } from "@/lib/storage";
+//*   import { useStorageCollection } from "@/hooks/storage/useStorageCollection";
+//*
+//*   const adapter = new LocalStorageAdapter<IRecentlyViewedItem>(
+//*     "thp:recently-viewed",       // localStorage KEY — MUST USE "thp:" PREFIX
+//*     "thp:recently-viewed:change" // CustomEvent NAME DISPATCHED AFTER EVERY WRITE
+//*   );
+//*
+//*   export const useRecentlyViewed = () => {
+//*     const { items, isHydrated, count } = useStorageCollection(adapter);
+//*     ...
+//*   };
+//* ─────────────────────────────────────────────────────────────────────────────

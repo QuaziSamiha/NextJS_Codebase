@@ -25,11 +25,14 @@ src/
 ├── lib/
 │   └── storage/
 │       ├── storage.interface.ts          ← IStorageAdapter<T> contract
-│       ├── localStorage.adapter.ts       ← LocalStorageAdapter<T> implementation
-│       └── index.ts                      ← barrel export
+│       ├── localStorage.adapter.ts       ← LocalStorageAdapter<T>   — persistent, cross-tab
+│       ├── sessionStorage.adapter.ts     ← SessionStorageAdapter<T> — tab-scoped, no cross-tab
+│       ├── cookie.adapter.ts             ← CookieAdapter<T>         — server-readable, 4 KB limit
+│       └── index.ts                      ← barrel export (all three adapters + interface)
 │
 ├── hooks/
-│   └── useLocalStorageCollection.ts      ← generic hydration + sync engine
+│   └── storage/
+│       └── useStorageCollection.ts       ← generic hydration + sync engine (accepts any IStorageAdapter<T>)
 │
 └── modules/
     ├── wishlist/
@@ -54,18 +57,126 @@ src/
                           ↑
 ┌─────────────────────────────────────────────────────┐
 │  Layer 2 — Base Hook                                │
-│  useLocalStorageCollection<T>                       │
+│  useStorageCollection<T>                       │
+│  Accepts any IStorageAdapter<T> implementation.    │
 │  Hydration · same-tab sync · cross-tab sync        │
 │  Knows nothing about wishlists or carts.            │
 └─────────────────────────────────────────────────────┘
                           ↑
 ┌─────────────────────────────────────────────────────┐
-│  Layer 1 — Storage Adapter                          │
-│  IStorageAdapter<T> interface                       │
-│  LocalStorageAdapter<T> implementation              │
+│  Layer 1 — Storage Adapters                         │
+│  IStorageAdapter<T>          interface / contract   │
+│  LocalStorageAdapter<T>      persistent, cross-tab  │
+│  SessionStorageAdapter<T>    tab-scoped, no persist │
+│  CookieAdapter<T>     server-readable, 4 KB  │
 │  read() · write() · eventName                      │
 └─────────────────────────────────────────────────────┘
 ```
+
+---
+
+## Design Decisions
+
+Three architectural decisions underpin the entire storage system. Understanding these decisions explains why the code is structured the way it is — and why deviating from them breaks something specific.
+
+---
+
+### 1. Adapter Pattern — Storage Backend Is Swappable
+
+Every consumer in the codebase depends on `IStorageAdapter<T>`, not on `LocalStorageAdapter<T>` directly. This distinction is the entire point of the adapter pattern: the interface is stable; the implementation behind it is replaceable.
+
+```ts
+// useStorageCollection accepts any IStorageAdapter<T> — localStorage, sessionStorage, cookie, or custom
+export const useStorageCollection = <T>(adapter: IStorageAdapter<T>) => { ... }
+```
+
+**What swapping looks like in practice:**
+
+```ts
+// Today — localStorage
+const adapter = new LocalStorageAdapter<ICartItem>("thp:cart", "thp:cart:change");
+
+// Tomorrow — IndexedDB, without touching useCart, useStorageCollection, or any component
+class IndexedDBAdapter<T> implements IStorageAdapter<T> {
+  read(): T[] { ... }
+  write(items: T[]): void { ... }
+  get eventName(): string { ... }
+}
+const adapter = new IndexedDBAdapter<ICartItem>("thp:cart", "thp:cart:change");
+```
+
+No consumer changes. No hook changes. No component changes. Only the adapter file is replaced.
+
+**This is not theoretical.** Real-world reasons to swap the backend:
+- Safari's aggressive localStorage eviction policy in ITP → migrate to IndexedDB
+- Server-side persistence for logged-in users → `ServerSyncAdapter` that writes to the API
+- Testing → an in-memory adapter with no browser dependency
+
+If consumers depended on `LocalStorageAdapter` directly, every one of them would need to be updated when the backend changes. The interface is the firewall that prevents that.
+
+---
+
+### 2. Encapsulation — Co-located Interface and Barrel Export
+
+The interface and its implementation live in the same folder. The folder exposes exactly one public surface via a barrel `index.ts`. Consumers never import from internal paths.
+
+```
+src/lib/storage/
+├── storage.interface.ts    ← IStorageAdapter<T> — the contract
+├── localStorage.adapter.ts ← LocalStorageAdapter<T> — the implementation
+└── index.ts                ← the only file consumers are allowed to import from
+```
+
+**Why co-location is correct here:**
+
+The interface `IStorageAdapter<T>` describes exactly what `LocalStorageAdapter<T>` must provide. They are two sides of the same module — the contract and the fulfillment. Separating them into different folders (e.g., moving the interface to `src/types/`) would mean:
+
+- A developer reading `localStorage.adapter.ts` has to look in a different directory to find what it implements
+- The `src/types/` folder accumulates storage-specific vocabulary that belongs to the storage module, not to shared global types
+- The module loses its self-contained boundary
+
+**Why the barrel matters:**
+
+```ts
+// CORRECT — import from the barrel
+import { LocalStorageAdapter } from "@/lib/storage";
+
+// WRONG — import from an internal path
+import { LocalStorageAdapter } from "@/lib/storage/localStorage.adapter";
+```
+
+If `localStorage.adapter.ts` is ever renamed, split, or reorganized, only `index.ts` changes. Every consumer import remains valid. The barrel is the public API contract of the module — internal file structure is an implementation detail that only `index.ts` is allowed to know about.
+
+---
+
+### 3. Domain Isolation — `lib/storage` Has No Domain Knowledge
+
+The storage module (`lib/storage`) knows nothing about carts, wishlists, or any business concept. It knows only about reading and writing arrays of `T`.
+
+Domain modules own their adapters:
+
+```ts
+// src/modules/cart/hooks/useCart.ts
+const adapter = new LocalStorageAdapter<ICartItem>("thp:cart", "thp:cart:change");
+
+// src/modules/wishlist/hooks/useWishlist.ts
+const adapter = new LocalStorageAdapter<IWishlistItem>("thp:wishlist", "thp:wishlist:change");
+```
+
+The storage module never imports from `modules/`. The dependency arrow points one way only:
+
+```
+modules/cart      →  hooks/storage/useStorageCollection  →  lib/storage
+modules/wishlist  →  hooks/storage/useStorageCollection  →  lib/storage
+```
+
+**Why this boundary matters:**
+
+If `lib/storage` imported cart types to handle cart-specific logic, adding a new collection (recently-viewed, compare list, saved addresses) would require modifying `lib/storage`. A module that must be edited every time a new feature is added is a bottleneck, not infrastructure.
+
+With domain isolation, `lib/storage` is finished code. It never needs to change to support new collections. Each domain module brings its own key, event name, and item type — the infrastructure simply stores whatever it receives.
+
+**Practical consequence:** If a developer asks "where is the cart storage key defined?", the answer is `src/modules/cart/hooks/useCart.ts` — not `lib/storage`. Each module is the authority on its own storage configuration.
 
 ---
 
@@ -87,7 +198,7 @@ Three members, nothing more. This is deliberately minimal — the interface desc
 
 **Why an interface at all?**
 
-The base hook `useLocalStorageCollection` only depends on this interface, not on `LocalStorageAdapter` concretely. This means:
+The base hook `useStorageCollection` only depends on this interface, not on `LocalStorageAdapter` concretely. This means:
 
 ```ts
 //* SWAP THE STORAGE BACKEND WITHOUT TOUCHING ANY HOOK OR COMPONENT
@@ -96,7 +207,7 @@ class SessionStorageAdapter<T> implements IStorageAdapter<T> { ... }
 class ServerSyncAdapter<T> implements IStorageAdapter<T> { ... }
 ```
 
-Any of these can be passed to `useLocalStorageCollection` with zero changes to the consuming code.
+Any of these can be passed to `useStorageCollection` with zero changes to the consuming code.
 
 **Naming convention: `.interface.ts` vs `.adapter.ts`**
 
@@ -214,20 +325,225 @@ Exposes the change event name as a read-only property, satisfying `IStorageAdapt
 
 ---
 
+---
+
+### `SessionStorageAdapter<T>` — Tab-Scoped Implementation
+
+`src/lib/storage/sessionStorage.adapter.ts`
+
+```ts
+export class SessionStorageAdapter<T> implements IStorageAdapter<T> {
+  constructor(
+    private readonly key: string,
+    private readonly changeEvent: string,
+  ) {}
+```
+
+The constructor takes the same two strings as `LocalStorageAdapter`. No `maxAge` parameter — sessionStorage lifetime is always tied to the tab session.
+
+#### Key behavioral difference from `LocalStorageAdapter`
+
+| Characteristic | `LocalStorageAdapter` | `SessionStorageAdapter` |
+| --- | --- | --- |
+| Data survives tab close | Yes | **No — cleared on tab close** |
+| Data visible in other tabs | Yes | **No — tab-isolated** |
+| Cross-tab sync via `storage` event | Yes | **No — storage event does not fire across tabs for sessionStorage** |
+| Same-tab sync via `changeEvent` | Yes | Yes |
+| Quota error handling | Yes | Yes — same `QuotaExceededError` names |
+| SSR guard | Yes | Yes |
+
+The base hook registers both `adapter.eventName` and the native `"storage"` event listener for every adapter. For `SessionStorageAdapter`, the `"storage"` listener is harmless but inactive — sessionStorage changes never fire it in other tabs. Same-tab sync via the custom `changeEvent` still works exactly as it does for localStorage.
+
+#### `read(): T[]`
+
+Identical defensive layers to `LocalStorageAdapter`: SSR guard → `getItem` → null/empty check → `JSON.parse` → `Array.isArray` guard → graceful `catch` returning `[]`.
+
+#### `write(items: T[]): void`
+
+Identical to `LocalStorageAdapter`: `setItem` inside `try` → dispatch `CustomEvent` only on success → catch `QuotaExceededError` and `NS_ERROR_DOM_QUOTA_REACHED` with a `console.warn` → re-throw any other error. The atomic event guarantee is preserved.
+
+#### When to use `SessionStorageAdapter`
+
+```ts
+// CORRECT USE CASES
+const adapter = new SessionStorageAdapter<ICheckoutDraft>(
+  "thp:checkout-draft",
+  "thp:checkout-draft:change",
+);
+// ↑ multi-step checkout where abandoning the tab should reset progress
+
+const adapter = new SessionStorageAdapter<IActiveFilter[]>(
+  "thp:active-filters",
+  "thp:active-filters:change",
+);
+// ↑ filter state that should reset on each new browsing session
+
+// WRONG USE CASES — USE LocalStorageAdapter INSTEAD
+// cart, wishlist, user preferences — these must persist across sessions
+```
+
+---
+
+### `CookieAdapter<T>` — Server-Readable Implementation
+
+`src/lib/storage/cookie.adapter.ts`
+
+```ts
+export class CookieAdapter<T> implements IStorageAdapter<T> {
+  constructor(
+    private readonly key: string,
+    private readonly changeEvent: string,
+    private readonly maxAge: number = 60 * 60 * 24 * 7, // default: 7 days
+  ) {}
+```
+
+The constructor takes an optional third parameter `maxAge` (in seconds). This is the only adapter with a lifetime parameter — both `localStorage` and `sessionStorage` manage their own lifetime at the browser level.
+
+- Pass `0` to create a **session cookie** (expires when the browser closes)
+- Pass `60 * 60 * 24 * 365` for a **one-year persistent cookie**
+- Omit for the **7-day default**
+
+#### Key behavioral differences from `LocalStorageAdapter`
+
+| Characteristic | `LocalStorageAdapter` | `CookieAdapter` |
+| --- | --- | --- |
+| Readable on the server (proxy/middleware) | No | **Yes — sent with every HTTP request** |
+| Size limit | ~5–10 MB | **~4096 bytes total (key + value + attributes)** |
+| Write failure detection | Throws `QuotaExceededError` | **Silent — browser ignores oversized writes, no error** |
+| Cross-tab sync | Via native `storage` event | **No — cookies have no `storage` event** |
+| Same-tab sync | Via `changeEvent` | Via `changeEvent` |
+| Sent with HTTP requests | No | **Yes — adds overhead to every server call** |
+| Configurable lifetime | No (persists indefinitely) | **Yes — via `maxAge` constructor parameter** |
+
+#### `read(): T[]`
+
+```ts
+read(): T[] {
+  if (typeof document === "undefined") return [];  // SSR guard — document not window
+  try {
+    const match = document.cookie
+      .split("; ")
+      .find((entry) => entry.startsWith(`${this.key}=`));
+    if (!match) return [];
+    const raw = decodeURIComponent(match.split("=").slice(1).join("="));
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as T[]) : [];
+  } catch {
+    return [];
+  }
+}
+```
+
+Two differences from `LocalStorageAdapter.read()`:
+
+1. **SSR guard checks `document` instead of `window`** — `document.cookie` is the cookie API surface; checking `window` would still throw on `document.cookie` access.
+
+2. **Cookie value extraction uses `.slice(1).join("=")`** — A cookie string looks like `key=value`. Splitting on `"="` and re-joining with `.slice(1).join("=")` safely handles values that contain `"="` characters, which both JSON and `encodeURIComponent` produce.
+
+#### `write(items: T[]): void`
+
+```ts
+write(items: T[]): void {
+  if (typeof document === "undefined") return;
+  try {
+    const serialized = encodeURIComponent(JSON.stringify(items));
+    document.cookie = [
+      `${this.key}=${serialized}`,
+      `max-age=${this.maxAge}`,
+      "path=/",
+      "SameSite=Lax",
+    ].join("; ");
+    window.dispatchEvent(new CustomEvent(this.changeEvent));
+  } catch (error) {
+    if (error instanceof DOMException) {
+      console.warn(`[CookieAdapter] Failed to write cookie ...`);
+      return;
+    }
+    throw error;
+  }
+}
+```
+
+**Critical difference — silent write failure:**
+
+Unlike `localStorage.setItem`, which throws `QuotaExceededError` when storage is full, `document.cookie` assignment is silent when the value exceeds ~4096 bytes. The browser ignores the write without throwing. This means the `changeEvent` is dispatched **optimistically** — it fires after the `document.cookie` assignment regardless of whether the write actually succeeded.
+
+```ts
+//* IF THE SERIALIZED VALUE EXCEEDS ~4096 BYTES, THE BROWSER SILENTLY IGNORES THE WRITE.
+//* THE changeEvent IS STILL DISPATCHED — THE HOOK RE-READS THE COOKIE AND GETS THE OLD VALUE.
+//* RESULT: THE UI STAYS AT THE PREVIOUS STATE. NO CRASH, BUT NO VISIBLE ERROR EITHER.
+//* IF VERIFICATION IS REQUIRED, CALL read() IMMEDIATELY AFTER write() AND COMPARE.
+```
+
+**Cookie attributes written on every `write()`:**
+
+| Attribute | Value | Reason |
+| --- | --- | --- |
+| `max-age` | `this.maxAge` | Controls cookie lifetime in seconds |
+| `path=/` | `/` | Cookie is available on all routes, not just the current path |
+| `SameSite=Lax` | `Lax` | Blocks cross-site request forgery; cookie is sent on same-site navigations |
+
+`HttpOnly` is intentionally absent — `HttpOnly` cookies are invisible to JavaScript. This adapter reads and writes via `document.cookie`, which requires the cookie to be readable client-side.
+
+#### When to use `CookieAdapter`
+
+```ts
+// CORRECT USE CASES
+const adapter = new CookieAdapter<IThemePreference>(
+  "thp:theme",
+  "thp:theme:change",
+  60 * 60 * 24 * 365,  // 1 year — theme should persist
+);
+// ↑ theme/locale the proxy needs to read to render the correct layout on first request
+
+const adapter = new CookieAdapter<IConsentFlags>(
+  "thp:consent",
+  "thp:consent:change",
+);
+// ↑ GDPR consent flags — must be readable by middleware before rendering
+
+// WRONG USE CASES — USE LocalStorageAdapter INSTEAD
+// cart, wishlist, recently-viewed — these are arrays that will quickly exceed 4 KB
+```
+
+---
+
+### Adapter Comparison Table
+
+| Characteristic | `LocalStorageAdapter` | `SessionStorageAdapter` | `CookieAdapter` |
+| --- | --- | --- | --- |
+| Backed by | `window.localStorage` | `window.sessionStorage` | `document.cookie` |
+| Size limit | ~5–10 MB | ~5–10 MB | ~4096 bytes |
+| Persists on tab close | Yes | No | Depends on `maxAge` |
+| Readable on server / proxy | No | No | Yes |
+| Cross-tab sync | Yes (native `storage` event) | No | No |
+| Same-tab sync | Yes (custom `changeEvent`) | Yes | Yes |
+| Write failure detection | Throws `QuotaExceededError` | Throws `QuotaExceededError` | Silent — no error thrown |
+| Extra constructor param | — | — | `maxAge` (seconds) |
+| Use for | Cart, wishlist, large persistent data | Checkout drafts, temporary session state | Theme, consent, proxy-readable preferences |
+
+---
+
 ### Barrel Export
 
 `src/lib/storage/index.ts`
 
 ```ts
-export type { IStorageAdapter } from "./storage.interface";
-export { LocalStorageAdapter } from "./localStorage.adapter";
+export type { IStorageAdapter }    from "./storage.interface";
+export { LocalStorageAdapter }     from "./localStorage.adapter";
+export { SessionStorageAdapter }   from "./sessionStorage.adapter";
+export { CookieAdapter }        from "./cookie.adapter";
 ```
 
 All consumers import from `@/lib/storage`, not from internal file paths:
 
 ```ts
 //* CORRECT — IMPORT FROM BARREL
-import { LocalStorageAdapter } from "@/lib/storage";
+import { LocalStorageAdapter }   from "@/lib/storage";
+import { SessionStorageAdapter } from "@/lib/storage";
+import { CookieAdapter }  from "@/lib/storage";
+import type { IStorageAdapter }  from "@/lib/storage";
 
 //* WRONG — IMPORT FROM INTERNAL PATH (BRITTLE TO REFACTORS)
 import { LocalStorageAdapter } from "@/lib/storage/localStorage.adapter";
@@ -239,31 +555,34 @@ If the internal file structure changes (a file is split, moved, or renamed), onl
 
 ## Layer 2 — Base Hook
 
-`src/hooks/useLocalStorageCollection.ts`
+`src/hooks/storage/useStorageCollection.ts`
 
 ```ts
 "use client";
 
 import { useEffect, useState } from "react";
-import { LocalStorageAdapter } from "@/lib/storage";
+import type { IStorageAdapter } from "@/lib/storage";
 
-//* ADAPTER MUST BE A MODULE-LEVEL CONSTANT IN THE CALLING HOOK — STABLE REFERENCE
-//* GUARANTEES THIS EFFECT RUNS EXACTLY ONCE ON MOUNT, NOT ON EVERY RENDER.
-//* CROSS-TAB SYNC: THE NATIVE "storage" EVENT FIRES IN OTHER TABS ONLY.
-//* SAME-TAB SYNC: THE CUSTOM changeEvent FIRES AFTER EVERY adapter.write() CALL.
-export const useLocalStorageCollection = <T>(
-  adapter: LocalStorageAdapter<T>,
-) => {
-  const [items, setItems] = useState<T[]>([]);
-  const [isHydrated, setIsHydrated] = useState(false);
+export const useStorageCollection = <T>(
+  adapter: IStorageAdapter<T>,
+): { items: T[]; isHydrated: boolean; count: number } => {
+  const [{ items, isHydrated }, setStorageState] = useState<{
+    items: T[];
+    isHydrated: boolean;
+  }>({ items: [], isHydrated: false });
 
   useEffect(() => {
-    setItems(adapter.read());
-    setIsHydrated(true);
+    //* STORAGE IS OUTSIDE REACT'S STATE MODEL — useEffect IS THE ONLY SAFE PLACE TO READ IT.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setStorageState({ items: adapter.read(), isHydrated: true });
 
-    const sync = () => setItems(adapter.read());
-    window.addEventListener(adapter.eventName, sync);
-    window.addEventListener("storage", sync);
+    //* PULL MODEL — sync READS FRESH FROM STORAGE; CUSTOM EVENTS CARRY NO PAYLOAD.
+    const sync = (): void =>
+      setStorageState({ items: adapter.read(), isHydrated: true });
+
+    window.addEventListener(adapter.eventName, sync); //* SAME-TAB WRITES
+    window.addEventListener("storage", sync);          //* CROSS-TAB WRITES (localStorage ONLY)
+
     return () => {
       window.removeEventListener(adapter.eventName, sync);
       window.removeEventListener("storage", sync);
@@ -276,7 +595,7 @@ export const useLocalStorageCollection = <T>(
 
 ### What this hook owns
 
-This hook owns exactly one thing: keeping `items` state in sync with `localStorage` — at mount, after every write in the current tab, and after every write in another tab. It knows nothing about carts, wishlists, or what `T` is.
+This hook owns exactly one thing: keeping `items` state in sync with the storage backend — at mount, after every write in the current tab, and after every write in another tab (for adapters that support it). It knows nothing about carts, wishlists, or what `T` is.
 
 ### The hydration gap and `isHydrated`
 
@@ -299,27 +618,38 @@ Without `isHydrated`, a user with 20 items saved would see an empty wishlist fla
 
 The hook registers two separate event listeners for two separate sync scenarios:
 
-| Event                | Fires in         | Triggered by                           |
-| -------------------- | ---------------- | -------------------------------------- |
-| Custom `changeEvent` | Current tab only | `adapter.write()` dispatch             |
-| Native `"storage"`   | All other tabs   | Browser, on any `localStorage.setItem` |
+| Event                | Fires in         | Triggered by                                                  |
+| -------------------- | ---------------- | ------------------------------------------------------------- |
+| Custom `changeEvent` | Current tab only | `adapter.write()` dispatch — works for all three adapters     |
+| Native `"storage"`   | All other tabs   | Browser, on any `localStorage.setItem` — localStorage only   |
 
 **Why two listeners are needed:**
 
 The native `storage` event is specifically designed for cross-tab communication — it fires in every tab _except_ the one that made the write. Without the custom event, the current tab would never react to its own writes (the cart badge would not update after adding an item).
 
+**Cross-tab sync by adapter:**
+
+| Adapter | Same-tab sync | Cross-tab sync |
+| --- | --- | --- |
+| `LocalStorageAdapter` | Yes — via `changeEvent` | Yes — via native `storage` event |
+| `SessionStorageAdapter` | Yes — via `changeEvent` | No — sessionStorage is tab-isolated |
+| `CookieAdapter` | Yes — via `changeEvent` | No — cookies have no `storage` event |
+
+The `"storage"` event listener is registered for all three adapters. For `SessionStorageAdapter` and `CookieAdapter`, it is inactive but harmless — those backends never trigger it.
+
 ### The adapter stability requirement
 
 `adapter` appears in the `useEffect` dependency array. React will re-run the effect — adding and removing listeners — if the reference changes between renders.
 
-**Adapters must always be module-level constants:**
+**Adapters must always be module-level constants — this rule applies to all three adapters:**
 
 ```ts
 //* CORRECT — DEFINED ONCE AT MODULE SCOPE, STABLE REFERENCE
+//* WORKS THE SAME WAY FOR LocalStorageAdapter, SessionStorageAdapter, AND CookieAdapter
 const adapter = new LocalStorageAdapter<IWishlistItem>("thp:wishlist", "thp:wishlist:change");
 
 export const useWishlist = () => {
-  const { items } = useLocalStorageCollection(adapter);
+  const { items } = useStorageCollection(adapter);
   ...
 };
 ```
@@ -328,12 +658,12 @@ export const useWishlist = () => {
 //* WRONG — RECREATED ON EVERY RENDER, NEW REFERENCE EACH TIME
 export const useWishlist = () => {
   const adapter = new LocalStorageAdapter<IWishlistItem>(...);  //* NEW INSTANCE EVERY RENDER
-  const { items } = useLocalStorageCollection(adapter);         //* EFFECT RE-RUNS EVERY RENDER
+  const { items } = useStorageCollection(adapter);         //* EFFECT RE-RUNS EVERY RENDER
   ...
 };
 ```
 
-In the wrong pattern, each render creates a new `LocalStorageAdapter` instance. React sees a different reference in deps and re-runs the effect: removes the old listeners, adds new ones, re-reads storage, re-sets state — which triggers another render. This is an infinite loop.
+In the wrong pattern, each render creates a new adapter instance. React sees a different reference in deps and re-runs the effect: removes the old listeners, adds new ones, re-reads storage, re-sets state — which triggers another render. This is an infinite loop.
 
 ---
 
@@ -352,7 +682,7 @@ const adapter = new LocalStorageAdapter<IWishlistItem>(
 );
 
 export const useWishlist = () => {
-  const { items, isHydrated, count } = useLocalStorageCollection(adapter);
+  const { items, isHydrated, count } = useStorageCollection(adapter);
   ...
 };
 ```
@@ -526,7 +856,7 @@ export interface IRecentlyViewedItem {
 
 import { useCallback } from "react";
 import { LocalStorageAdapter } from "@/lib/storage";
-import { useLocalStorageCollection } from "@/hooks/useLocalStorageCollection";
+import { useStorageCollection } from "@/hooks/storage/useStorageCollection";
 import { IRecentlyViewedItem } from "../types/recentlyViewed.type";
 
 const MAX_ITEMS = 20;
@@ -537,7 +867,7 @@ const adapter = new LocalStorageAdapter<IRecentlyViewedItem>(
 );
 
 export const useRecentlyViewed = () => {
-  const { items, isHydrated, count } = useLocalStorageCollection(adapter);
+  const { items, isHydrated, count } = useStorageCollection(adapter);
 
   const addToRecent = useCallback((item: IRecentlyViewedItem) => {
     const current = adapter.read().filter((entry) => entry.id !== item.id);
@@ -695,13 +1025,13 @@ test("write does not dispatch event when quota is exceeded", () => {
 });
 ```
 
-**`useLocalStorageCollection` — hydration and sync:**
+**`useStorageCollection` — hydration and sync:**
 
 ```ts
-//* src/hooks/__tests__/useLocalStorageCollection.test.ts
+//* src/hooks/storage/__tests__/useStorageCollection.test.ts
 import { renderHook, act } from "@testing-library/react";
 import { LocalStorageAdapter } from "@/lib/storage";
-import { useLocalStorageCollection } from "../useLocalStorageCollection";
+import { useStorageCollection } from "../useStorageCollection";
 
 const adapter = new LocalStorageAdapter<{ id: number }>(
   "test:col",
@@ -711,7 +1041,7 @@ const adapter = new LocalStorageAdapter<{ id: number }>(
 beforeEach(() => localStorage.clear());
 
 test("starts unhydrated with empty items", () => {
-  const { result } = renderHook(() => useLocalStorageCollection(adapter));
+  const { result } = renderHook(() => useStorageCollection(adapter));
   //* BEFORE EFFECT: still the initial state
   expect(result.current.isHydrated).toBe(false);
   expect(result.current.items).toEqual([]);
@@ -719,7 +1049,7 @@ test("starts unhydrated with empty items", () => {
 
 test("hydrates from storage after mount", async () => {
   adapter.write([{ id: 1 }, { id: 2 }]);
-  const { result } = renderHook(() => useLocalStorageCollection(adapter));
+  const { result } = renderHook(() => useStorageCollection(adapter));
   await act(async () => {});
   expect(result.current.isHydrated).toBe(true);
   expect(result.current.items).toHaveLength(2);
@@ -727,7 +1057,7 @@ test("hydrates from storage after mount", async () => {
 });
 
 test("syncs when adapter.write fires the custom event", async () => {
-  const { result } = renderHook(() => useLocalStorageCollection(adapter));
+  const { result } = renderHook(() => useStorageCollection(adapter));
   await act(async () => {});
 
   act(() => adapter.write([{ id: 99 }]));
@@ -740,13 +1070,37 @@ test("syncs when adapter.write fires the custom event", async () => {
 
 ### Pre-Deployment Checklist
 
+**`LocalStorageAdapter` (cart, wishlist):**
 ```
 □ Hard reload page with items in cart/wishlist — correct count shows with no "0" flash
 □ Add item → cart badge increments immediately in same tab
 □ Open two tabs, remove item in one → the other tab updates without reload
 □ Build passes with no "window is not defined" error
-□ DevTools Application tab shows keys prefixed with "thp:" namespace
-□ Adding 3rd collection (e.g. recently viewed) → works with zero changes to base hook
+□ DevTools → Application → Local Storage shows keys prefixed with "thp:"
+```
+
+**`SessionStorageAdapter` (checkout draft, active filters):**
+```
+□ Data appears correctly within the same tab session
+□ Close and reopen the tab — data is gone (expected behavior, not a bug)
+□ Open two tabs — each tab has independent state (no cross-tab bleed)
+□ Build passes with no "window is not defined" error
+□ DevTools → Application → Session Storage shows keys prefixed with "thp:"
+```
+
+**`CookieAdapter` (theme, consent):**
+```
+□ Data persists after tab close and browser restart (for maxAge > 0)
+□ Cookie is visible to the proxy/middleware on the first request (before React mounts)
+□ DevTools → Application → Cookies shows keys prefixed with "thp:" with correct max-age
+□ Stored value stays well under 4096 bytes — check raw cookie size in DevTools
+□ Build passes with no "document is not defined" error
+```
+
+**All adapters:**
+```
+□ Adding a new collection → works with zero changes to useStorageCollection
+□ isHydrated guard is in place — no empty-list flash before storage is read
 ```
 
 ---
@@ -777,7 +1131,7 @@ IStorageAdapter<T>              ← interface / contract
         ↑
 LocalStorageAdapter<T>          ← read, write, eventName
         ↑
-useLocalStorageCollection<T>    ← hydration + sync engine
+useStorageCollection<T>    ← hydration + sync engine
         ↑
 useCart / useWishlist           ← domain operations only
 ```
@@ -812,7 +1166,7 @@ return <CartGrid items={items} />;
 
 **Old:** Not handled. Open two tabs, add an item in Tab 1 — Tab 2 never knows. Adding cross-tab sync would require a `window.addEventListener("storage", ...)` in every component that needs it.
 
-**New:** The native `"storage"` event listener is registered once in `useLocalStorageCollection`. Every domain hook gets cross-tab sync for free.
+**New:** The native `"storage"` event listener is registered once in `useStorageCollection`. Every domain hook gets cross-tab sync for free.
 
 #### 4. Write Failure Handling
 
