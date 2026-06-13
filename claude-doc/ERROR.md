@@ -43,8 +43,10 @@ src/
 │
 ├── app/
 │   ├── global-error.tsx            ← Root-level Next.js error boundary (catches layout crashes)
+│   ├── not-found.tsx               ← Global 404 page for ALL unmatched URL paths (routing level)
 │   └── [locale]/
 │       ├── error.tsx               ← Segment-level Next.js error boundary (catches page crashes)
+│       ├── not-found.tsx           ← Locale 404 page for explicit notFound() calls (content level)
 │       └── (ErrorPage)/
 │           ├── unauthorized/page.tsx
 │           ├── forbidden/page.tsx
@@ -58,11 +60,12 @@ src/
 │
 ├── lib/
 │   └── axios/
-│       └── axiosInstance.ts        ← Response interceptor routes 401 to /unauthorized
+│       └── axiosInstance.ts        ← Response interceptor: routes 401 → /unauthorized, network errors (!response) → /network-error
 │
 └── hooks/
     └── api/
-        └── useGet.ts               ← throwOnError routes 403/429/503 and surfaces 5xx to boundary
+        ├── useGet.ts               ← throwOnError routes 403/429/503 and surfaces 5xx to boundary; retry disabled for statusCode 0
+        └── useGetAll.ts            ← catch block skips toast for statusCode 0; retry disabled for statusCode 0
 ```
 
 ---
@@ -75,12 +78,117 @@ Every error this application can encounter, what it means, and how the system ha
 |---|---|---|---|---|
 | `UnauthorizedError` | 401 | Not logged in | Sign in | `/unauthorized?from=<path>` |
 | `ForbiddenError` | 403 | Logged in, no permission | Contact admin | `/forbidden` |
-| `NotFoundError` | 404 | Resource does not exist | Go home / search | `not-found.tsx` (Next.js built-in) |
+| `NotFoundError` | 404 | Resource does not exist | Go home / search | `app/not-found.tsx` (unmatched routes) · `[locale]/not-found.tsx` (explicit `notFound()` call) |
 | `RateLimitError` | 429 | Too many requests | Wait, then retry | `/rate-limit` |
 | `ServerError` | 500 | Unhandled backend exception | Retry | `/error` |
 | `MaintenanceError` | 503 | Planned downtime | Check again later | `/maintenance` |
 | `NetworkError` | 0 | No internet / DNS / timeout | Retry | `/network-error` |
 | *(React render crash)* | N/A | Component threw during render | Retry segment | `error.tsx` / `global-error.tsx` |
+
+### The `not-found.tsx` vs `app/not-found.tsx` Distinction
+
+This is one of the most misunderstood file conventions in the Next.js App Router. The two files look similar but serve completely different purposes and trigger under completely different conditions.
+
+```
+app/
+├── not-found.tsx              ← catches UNMATCHED ROUTES (routing level)
+└── [locale]/
+    └── not-found.tsx          ← catches notFound() CALLS (content level)
+```
+
+**`app/[locale]/not-found.tsx` — Content-level 404**
+
+Triggered **only** when `notFound()` is explicitly called from within a page or layout inside that segment. Examples:
+
+```ts
+// product-details/[slug]/page.tsx
+const product = await fetchProduct(params.slug);
+if (!product) notFound();  // ← triggers [locale]/not-found.tsx
+```
+
+```ts
+// order/[id]/page.tsx
+const order = await fetchOrder(params.id);
+if (order.userId !== session.userId) notFound();  // ← triggers [locale]/not-found.tsx
+```
+
+This file is for **"the data doesn't exist"** scenarios — the route itself matched, but the content behind it is missing or inaccessible.
+
+**`app/not-found.tsx` — Route-level 404**
+
+Triggered when a URL **does not match any page file** in the entire app. No layout renders, no page renders — Next.js handles it at the routing layer before any component code runs. Examples:
+
+```
+/en/djnjfd          ← no file matches → app/not-found.tsx
+/en/typo-in-path    ← no file matches → app/not-found.tsx
+/completely/wrong   ← no file matches → app/not-found.tsx
+```
+
+> From the Next.js 16 docs: *"In addition to catching expected notFound() errors, the root `app/not-found.js` file handles any unmatched URLs for your whole application."*
+
+**Why `[locale]/not-found.tsx` alone was NOT enough**
+
+Before `app/not-found.tsx` was created, visiting `/en/djnjfd` showed the default Next.js 404 (black background, "This page could not be found."). The reason:
+
+1. `[locale]/not-found.tsx` only activates after its **parent layout has successfully mounted**
+2. For a route-level miss (no matching file), Next.js never enters the `[locale]` rendering tree at all
+3. Next.js looks for the nearest `not-found.tsx` up the tree — `[locale]/not-found.tsx` is a sibling of `[locale]/page.tsx`, not an ancestor of the route root
+4. No `app/not-found.tsx` existed → Next.js fell back to its built-in default
+
+**The `global-not-found.tsx` Alternative (experimental)**
+
+Next.js 16 also introduced `app/global-not-found.tsx` as an experimental option, enabled via:
+
+```ts
+// next.config.ts
+const nextConfig: NextConfig = {
+  experimental: { globalNotFound: true },
+};
+```
+
+Unlike `app/not-found.tsx`, the global variant **completely bypasses the rendering pipeline** — no layouts, no providers, nothing. It is the recommended option when the app root is a dynamic segment (like this project's `[locale]`). The tradeoff is that the file must return a full `<html>/<body>` document with its own styles and fonts:
+
+```tsx
+// app/global-not-found.tsx
+import '../styles/globals.css'
+export default function GlobalNotFound() {
+  return (
+    <html lang="en">
+      <body>...</body>
+    </html>
+  );
+}
+```
+
+This project uses `app/not-found.tsx` (no experimental flag needed) because the `[locale]` layout does not crash before the not-found handler, making the simpler option viable.
+
+**Three-file not-found hierarchy in this project**
+
+```
+URL: /en/djnjfd  (no matching page file)
+  → app/not-found.tsx                     ← handles it (routing level)
+
+URL: /en/product-details/deleted-slug     (page exists, data does not)
+  → product-details/[slug]/page.tsx calls notFound()
+  → app/[locale]/not-found.tsx            ← handles it (content level)
+
+URL: /en (home page crashes due to layout error)
+  → app/global-error.tsx                  ← handles it (root layout crash)
+```
+
+**Decision rule: which not-found file to call `notFound()` from**
+
+Always call `notFound()` from the deepest segment where the miss is detected. Next.js walks up the tree and renders the nearest `not-found.tsx` ancestor:
+
+```
+If you call notFound() from [locale]/product-details/[slug]/page.tsx
+  → Next.js looks for not-found.tsx at:
+      1. app/[locale]/product-details/[slug]/not-found.tsx  (doesn't exist)
+      2. app/[locale]/not-found.tsx                          ← renders this
+      3. app/not-found.tsx                                   (would use if [locale] one absent)
+```
+
+---
 
 ### The 401 vs 403 Distinction
 
@@ -123,6 +231,7 @@ The error system operates at four distinct layers. Each layer has a clear respon
 │  axiosInstance.ts — response interceptor            │
 │  Normalizes all errors to IGenericErrorResponse     │
 │  Routes 401 (after refresh failure) → /unauthorized │
+│  Routes network errors (!response) → /network-error │
 └─────────────────────────────────────────────────────┘
 ```
 
@@ -191,6 +300,36 @@ The router utility uses a hard navigation (full page reload) rather than client-
 3. **Predictability** — error redirects are rare, one-off events. Optimizing them for speed with `router.push` is premature and introduces complexity.
 
 For non-critical errors (403, 429, 503), the same utility is used for consistency, even though soft navigation would work.
+
+### The `statusCode: 0` Entry Is Non-Negotiable
+
+The destinations map inside `navigateToErrorPage` must explicitly include `0`:
+
+```ts
+const destinations: Record<number, string> = {
+  0:   `/${locale}/network-error`,   // ← must exist
+  401: `/${locale}/unauthorized?from=${from}`,
+  403: `/${locale}/forbidden`,
+  429: `/${locale}/rate-limit`,
+  503: `/${locale}/maintenance`,
+};
+
+const destination =
+  destinations[statusCode] ??
+  (statusCode >= 500 ? `/${locale}/error` : null);
+```
+
+**What happens if `0` is absent:**
+
+1. `destinations[0]` → `undefined`
+2. Fallback `statusCode >= 500` → `0 >= 500` → `false`
+3. `destination = null`
+4. `if (destination)` → false
+5. `window.location.href` is never set → **navigation silently does nothing**
+
+The user stays on the broken page with no error feedback. There is no console error, no thrown exception — just silence. This is the hardest class of bug to diagnose because the code path completes without any indication of failure.
+
+The `statusCode >= 500` fallback exists for unmapped 5xx codes (e.g., 502), but `0 < 500` so network errors fall entirely outside its range.
 
 ### Locale Awareness
 
@@ -339,6 +478,38 @@ interface IGenericErrorResponse {
 }
 ```
 
+### 3. Network Error Detection
+
+Network errors are a distinct failure class: the request left the client but **no HTTP response was ever received** — the server was unreachable, the connection was refused, DNS resolution failed, or the request timed out. Axios signals this condition by setting `error.response` to `undefined`.
+
+The `!error.response` guard **must be the first check** in the response interceptor error callback:
+
+```ts
+async (error) => {
+  //* MUST CHECK !error.response BEFORE status extraction
+  //* Without this guard: status = undefined, then statusCode: undefined || 500
+  //* — a network failure silently masquerades as a 500 server error
+  if (!error.response) {
+    navigateToErrorPage(0);
+    return Promise.reject<IGenericErrorResponse>({
+      statusCode: 0,
+      message: "Network error. Unable to connect to the server.",
+      success: false,
+      errorMessages: "Network error",
+    });
+  }
+
+  //* SAFE TO READ — response is guaranteed to exist past this point
+  const status = error.response.status;
+  const errorMessage = error.response.data?.message || "";
+  // ...
+}
+```
+
+**Why `statusCode: 0`?** There is no HTTP status code for "never reached the server." The value `0` is the conventional sentinel for this condition. It must be a number (not `null` or `undefined`) because all downstream code — `useGet`, `useGetAll`, `errorRouter` — type-checks against `statusCode` as a number.
+
+**The `navigateToErrorPage(0)` call is synchronous.** The interceptor fires before any hook `catch` block runs. By the time `useGet.throwOnError` or `useGetAll.catch` receives `statusCode: 0`, the browser has already started navigating to `/network-error`.
+
 ---
 
 ## `useGet` Hook — Error Routing Strategy
@@ -351,12 +522,61 @@ interface IGenericErrorResponse {
 503 Maintenance    → navigateToErrorPage(503)  — hard redirect, do not toast
 5xx Server Error   → return true               — throw to nearest error.tsx boundary
 4xx Other          → toast.error(message)      — stay on page, show notification
-Network Error      → toast.error(message)      — stay on page, show notification
+Network Error      → navigateToErrorPage(0)    — handled in axios interceptor (Layer 1), not here
 ```
+
+> **Note on Network Errors:** Network errors (`ERR_CONNECTION_REFUSED`, timeout, DNS failure) are detected in the **axios interceptor** — `error.response` is `undefined` when no HTTP response was received. The interceptor calls `navigateToErrorPage(0)` and rejects with `statusCode: 0`. Hooks must skip toasting for `statusCode === 0` since the page is already navigating away. If a hook toasted unconditionally (before checking statusCode), the toast would flash briefly before the navigation completed.
 
 The distinction between "redirect" and "throw to boundary" for 5xx is intentional:
 - Redirecting to `/error` would lose the React Query cache and the user's current context
 - Throwing to `error.tsx` shows the error page inline while preserving the URL, and provides a `reset()` function that retries the query without a full page reload
+
+### Retry Strategy
+
+Both `useGet` and `useGetAll` suppress React Query's automatic retry for `statusCode === 0`:
+
+```ts
+retry: (failureCount, error) => {
+  if ((error as IGenericErrorResponse)?.statusCode === 0) return false;
+  return failureCount < 3;
+},
+```
+
+**Why this matters:** React Query's default retry policy fires up to 3 times on any failed query. For network errors, retries are pointless — if the server is unreachable, the second and third attempts will fail identically. More critically, each retry re-enters the axios interceptor, which calls `navigateToErrorPage(0)` again and fires another `Promise.reject`. This produces a waterfall of failed requests in DevTools and a cascade of redundant navigation calls. Suppressing retries for `statusCode === 0` ensures the interceptor fires exactly once per network failure.
+
+---
+
+## `useGetAll` Hook — Error Routing Strategy
+
+`useGetAll` uses a `try/catch` inside `queryFn` instead of `throwOnError`. Its error routing behavior:
+
+```
+All errors → toast.error(message)   — BUT only when statusCode !== 0
+statusCode 0 → skip toast           — navigation already in flight from axios interceptor
+```
+
+```ts
+queryFn: async (): Promise<T> => {
+  try {
+    const response = await axiosInstance.get<T>(endpoint, { params: queryParams });
+    return response.data as T;
+  } catch (error) {
+    const err = error as IGenericErrorResponse;
+    //* SKIP TOAST FOR NETWORK ERRORS — interceptor already called navigateToErrorPage(0)
+    //* Toasting here would cause a brief flash before the page navigates away
+    if (err?.statusCode !== 0) {
+      toast.error(err?.message || "Failed to fetch data.");
+    }
+    throw error;
+  }
+},
+```
+
+### Why `useGetAll` Uses `try/catch` Instead of `throwOnError`
+
+`useGet` has access to `throwOnError` which receives the typed `IGenericErrorResponse` from React Query's error state. `useGetAll` wraps the error inside `queryFn` itself because it needs to toast on the broad class of "any API error" without differentiating by status code. The tradeoff is that this approach requires explicit `statusCode` checks wherever behavior should differ — specifically for `statusCode === 0`.
+
+> **Extension note:** If `useGetAll` grows to need per-status routing (403 → redirect, 429 → redirect), consider migrating it to a `throwOnError` pattern matching `useGet`, rather than adding more conditionals to the catch block.
 
 ---
 
@@ -428,6 +648,164 @@ useEffect(() => {
   return () => clearInterval(timer);
 }, []); // runs once on mount
 ```
+
+---
+
+## Network Error — Bug Investigation & Root Cause Analysis
+
+### Symptom
+
+When the backend server was down, the expected behavior was: all pages navigate to `/en/network-error`. The actual behavior was: a **"Failed to fetch data."** toast appeared briefly, and the user stayed on the broken page. No navigation occurred.
+
+### Root Cause — Three Chained Bugs
+
+The symptom was produced by three independent bugs that each masked or blocked the one before it. Fixing any one of them alone was insufficient.
+
+---
+
+#### Bug 1 — `axiosInstance.ts`: Network error masquerading as `statusCode: 500`
+
+**Location:** `src/lib/axios/axiosInstance.ts` — response interceptor error callback
+
+**Code before fix:**
+```ts
+async (error) => {
+  const originalRequest = error.config;
+  const status = error.response?.status;          // ← undefined when no response
+  // ...
+  const errorResponse: IGenericErrorResponse = {
+    statusCode: status || 500,                    // ← undefined || 500 = 500
+    // ...
+  };
+  return Promise.reject(errorResponse);
+}
+```
+
+**What happened:** When the backend was down, `error.response` was `undefined` (axios behavior: no response object exists when the server never replied). Reading `error.response?.status` returned `undefined`. The fallback `undefined || 500` normalized the network error into a fake `statusCode: 500`.
+
+`navigateToErrorPage` was never called for network errors at all — the interceptor just rejected with `{ statusCode: 500 }`, letting all downstream code treat it as a server error.
+
+**Fix:**
+```ts
+async (error) => {
+  if (!error.response) {
+    navigateToErrorPage(0);
+    return Promise.reject<IGenericErrorResponse>({
+      statusCode: 0,
+      message: "Network error. Unable to connect to the server.",
+      success: false,
+      errorMessages: "Network error",
+    });
+  }
+  //* SAFE — error.response exists past this guard
+  const status = error.response.status;
+  // ...
+}
+```
+
+---
+
+#### Bug 2 — `errorRouter.ts`: `statusCode: 0` had no routing destination
+
+**Location:** `src/lib/utils/errorRouter.ts` — `navigateToErrorPage` destinations map
+
+**Code before fix:**
+```ts
+const destinations: Record<number, string> = {
+  401: `/${locale}/unauthorized?from=${from}`,
+  403: `/${locale}/forbidden`,
+  429: `/${locale}/rate-limit`,
+  503: `/${locale}/maintenance`,
+  //* 0 was absent
+};
+
+const destination =
+  destinations[statusCode] ??
+  (statusCode >= 500 ? `/${locale}/error` : null);  // 0 >= 500 is false
+```
+
+**What happened:** Even after fixing Bug 1 so that `navigateToErrorPage(0)` was called, `destinations[0]` was `undefined`. The fallback `0 >= 500` evaluated to `false`. So `destination = null`. The `if (destination)` guard prevented `window.location.href` from ever being set. Navigation silently did nothing — no error, no exception, no log.
+
+**Fix:**
+```ts
+const destinations: Record<number, string> = {
+  0:   `/${locale}/network-error`,   // ← added
+  401: `/${locale}/unauthorized?from=${from}`,
+  403: `/${locale}/forbidden`,
+  429: `/${locale}/rate-limit`,
+  503: `/${locale}/maintenance`,
+};
+```
+
+---
+
+#### Bug 3 — `useGetAll.ts`: Unconditional toast fired for every error including `statusCode: 0`
+
+**Location:** `src/hooks/api/useGetAll.ts` — `queryFn` catch block
+
+**Code before fix:**
+```ts
+} catch (error) {
+  if (error instanceof Error) {
+    toast.error(error.message || "Failed to fetch data.");
+  } else {
+    toast.error("Failed to fetch data.");
+  }
+  throw error;
+}
+```
+
+**What happened:** The catch block toasted unconditionally for every error type. It also used `instanceof Error` which is unreliable when the rejected value is a plain `IGenericErrorResponse` object (which is not a class instance). Even after Bugs 1 and 2 were fixed and navigation was in flight, this catch block fired a "Failed to fetch data." toast before the browser completed the navigation, producing a visible flash.
+
+**Fix:**
+```ts
+} catch (error) {
+  const err = error as IGenericErrorResponse;
+  //* SKIP TOAST — navigation is already in flight from the axios interceptor
+  if (err?.statusCode !== 0) {
+    toast.error(err?.message || "Failed to fetch data.");
+  }
+  throw error;
+}
+```
+
+---
+
+#### Bug 4 — React Query retrying on network failure (cascade effect)
+
+**Location:** `src/hooks/api/useGetAll.ts` and `src/hooks/api/useGet.ts`
+
+**What happened:** React Query's default retry policy is 3 attempts. Each failed attempt re-entered the axios interceptor, re-called `navigateToErrorPage(0)`, and added another failed request to the Network tab. The waterfall of requests confused investigation (it looked like a CORS or auth loop) and added ~3–5 seconds of delay before the UI settled.
+
+**Fix (both hooks):**
+```ts
+retry: (failureCount, error) => {
+  if ((error as IGenericErrorResponse)?.statusCode === 0) return false;
+  return failureCount < 3;
+},
+```
+
+---
+
+### Timeline of Symptoms (Before vs After Fix)
+
+| Symptom | Before | After |
+|---|---|---|
+| Toast fires | "Failed to fetch data." — always | Never for network errors |
+| Navigation | Does not happen | Immediately navigates to `/en/network-error` |
+| Network tab | 3–4 failed requests (retry waterfall) | Exactly 1 failed request |
+| Console | Multiple interceptor errors | Single interceptor error |
+| User experience | Stuck on broken page with toast | Clean error page with retry option |
+
+### Lessons
+
+1. **Always guard `!error.response` before reading `error.response.status`.** Axios network errors set `response` to `undefined`. Any downstream code that reads `status` without this guard will silently misclassify the error.
+
+2. **`0` does not satisfy `>= 500`.** If your routing logic uses a `>= 500` fallback for unregistered codes, `statusCode: 0` falls completely outside it. Always add `0` explicitly to the destinations map.
+
+3. **Suppress retries for `statusCode: 0`.** A network failure will never succeed on retry. Retries only produce a flood of redundant interceptor invocations, each one re-triggering navigation.
+
+4. **Chained bugs are hard to diagnose incrementally.** Fixing Bug 1 alone showed no visible change (Bug 2 still silently dropped navigation). Fixing Bug 2 alone showed no change (Bug 1 never called `navigateToErrorPage(0)`). All three bugs had to be fixed together for the symptom to resolve.
 
 ---
 
@@ -510,6 +888,22 @@ try { await fetchData(); } catch {}
 
 // ❌ Two state variables for one derived concept
 const [canRetry, setCanRetry] = useState(false);  // always === countdown <= 0
+
+// ❌ Not checking !error.response before reading status
+// Without the guard: status = undefined, then statusCode: undefined || 500
+// Network errors silently masquerade as 500 server errors
+const status = error.response?.status;  // wrong — must guard !error.response first
+const statusCode = status || 500;       // hides the real failure type
+
+// ❌ Toasting unconditionally in a catch block without checking statusCode
+catch (error) {
+  toast.error(error.message);  // fires even for statusCode 0 — brief flash before navigation
+}
+
+// ❌ Missing statusCode 0 in the errorRouter destinations map
+// 0 >= 500 is false — the fallback condition does not catch it
+// destination becomes null → window.location.href is never set → silent no-op
+const destinations = { 401: "...", 403: "..." };  // 0 is not listed → navigation silently skips
 ```
 
 ---
@@ -728,6 +1122,11 @@ test("routes 500 to /error", () => {
   expect(window.location.href).toBe("/en/error");
 });
 
+test("routes 0 to /network-error", () => {
+  navigateToErrorPage(0);
+  expect(window.location.href).toBe("/en/network-error");
+});
+
 test("does nothing for non-error status codes", () => {
   navigateToErrorPage(200);
   expect(window.location.href).toBe("");
@@ -741,6 +1140,8 @@ test("does nothing for non-error status codes", () => {
 Run through every item manually before each release:
 
 ```
+□ /en/djnjfd                Custom not-found UI (app/not-found.tsx) · NOT the black default
+□ /en/product-details/x    If slug missing → notFound() → [locale]/not-found.tsx renders
 □ /en/unauthorized          Amber icon · Sign In button · ?from= param preserved in link
 □ /en/forbidden             Red icon · Back to Homepage only · NO sign-in button
 □ /en/network-error         Slate icon · Retry button reloads the page
@@ -750,7 +1151,7 @@ Run through every item manually before each release:
 □ Throw in any page         error.tsx catches it · ServerError UI shown · reset() works
 □ Throw in layout           global-error.tsx catches it · inline-styled fallback shown
 □ ErrorBoundary wrapping    Only the wrapped section shows fallback · rest of page intact
-□ Offline mode              useGet shows toast for 4xx · routes 503 to /maintenance
+□ Backend down (kill server) Home page navigates to /en/network-error · NO toast · single request in Network tab
 □ Token expired (no cookie) After refresh failure → logout → /en/unauthorized
 □ CUSTOMER visits /dashboard Middleware redirects to / · does NOT reach /forbidden
 □ All error routes accessible without auth (no redirect loop)

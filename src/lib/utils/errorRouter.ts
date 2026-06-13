@@ -27,6 +27,7 @@ export function navigateToErrorPage(
   const from = encodeURIComponent(fromPath ?? window.location.pathname);
 
   const destinations: Record<number, string> = {
+    0:   `/${locale}/network-error`,
     401: `/${locale}/unauthorized?from=${from}`,
     403: `/${locale}/forbidden`,
     429: `/${locale}/rate-limit`,

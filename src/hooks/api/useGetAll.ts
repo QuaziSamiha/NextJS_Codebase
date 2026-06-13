@@ -24,15 +24,25 @@ export const useGetAll = <T>(
         });
         return response.data as T;
       } catch (error) {
-        if (error instanceof Error) {
-          toast.error(error.message || "Failed to fetch data.");
-        } else {
-          toast.error("Failed to fetch data.");
+        const err = error as IGenericErrorResponse;
+
+        //* NETWORK ERRORS (statusCode 0) ARE HANDLED BY THE AXIOS INTERCEPTOR —
+        //* navigateToErrorPage(0) IS ALREADY IN FLIGHT. SKIP THE TOAST TO AVOID
+        //* A FLASH BEFORE THE PAGE NAVIGATES AWAY.
+        if (err?.statusCode !== 0) {
+          toast.error(err?.message || "Failed to fetch data.");
         }
+
         throw error;
       }
     },
     enabled: shouldFetch,
+    //* NEVER RETRY NETWORK ERRORS — server is unreachable, retries only flood the console
+    //* AND re-trigger the interceptor on each attempt
+    retry: (failureCount, error) => {
+      if ((error as IGenericErrorResponse)?.statusCode === 0) return false;
+      return failureCount < 3;
+    },
     ...options,
   });
 };

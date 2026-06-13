@@ -1,32 +1,17 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo } from "react";
+import { LocalStorageAdapter } from "@/lib/storage";
+import { useLocalStorageCollection } from "@/hooks/useLocalStorageCollection";
 import { ICartItem } from "../types/cart.type";
 
-const STORAGE_KEY = "thp:cart";
-const CHANGE_EVENT = "thp:cart:change";
+const adapter = new LocalStorageAdapter<ICartItem>("thp:cart", "thp:cart:change");
 
 const buildCartKey = (productId: number, variantId?: number) =>
   `${productId}${variantId ? `:${variantId}` : ""}`;
 
-const readStorage = (): ICartItem[] => {
-  if (typeof window === "undefined") return [];
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as ICartItem[]) : [];
-  } catch {
-    return [];
-  }
-};
-
-const writeStorage = (items: ICartItem[]) => {
-  if (typeof window === "undefined") return;
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-  window.dispatchEvent(new CustomEvent(CHANGE_EVENT));
-};
-
+//* SALE PRICE WINS ONLY WHEN IT IS A POSITIVE NUMBER STRICTLY BELOW BASE PRICE.
+//* GUARDS AGAINST salePrice: 0 OR salePrice >= basePrice FROM MALFORMED API DATA.
 const effectivePrice = (item: ICartItem) =>
   typeof item.salePrice === "number" &&
   item.salePrice > 0 &&
@@ -35,25 +20,15 @@ const effectivePrice = (item: ICartItem) =>
     : item.basePrice;
 
 export const useCart = () => {
-  const [items, setItems] = useState<ICartItem[]>([]);
-  const [isHydrated, setIsHydrated] = useState(false);
-
-  useEffect(() => {
-    setItems(readStorage());
-    setIsHydrated(true);
-
-    const sync = () => setItems(readStorage());
-    window.addEventListener(CHANGE_EVENT, sync);
-    window.addEventListener("storage", sync);
-    return () => {
-      window.removeEventListener(CHANGE_EVENT, sync);
-      window.removeEventListener("storage", sync);
-    };
-  }, []);
+  const { items, isHydrated, count } = useLocalStorageCollection(adapter);
 
   const addToCart = useCallback(
-    (item: Omit<ICartItem, "id" | "addedAt" | "quantity"> & { quantity?: number }) => {
-      const current = readStorage();
+    (
+      item: Omit<ICartItem, "id" | "addedAt" | "quantity"> & {
+        quantity?: number;
+      },
+    ) => {
+      const current = adapter.read();
       const id = buildCartKey(item.productId, item.variantId);
       const qty = item.quantity ?? 1;
       const existingIdx = current.findIndex((entry) => entry.id === id);
@@ -64,17 +39,12 @@ export const useCart = () => {
           ...next[existingIdx],
           quantity: next[existingIdx].quantity + qty,
         };
-        writeStorage(next);
+        adapter.write(next);
         return;
       }
 
-      writeStorage([
-        {
-          ...item,
-          id,
-          quantity: qty,
-          addedAt: new Date().toISOString(),
-        },
+      adapter.write([
+        { ...item, id, quantity: qty, addedAt: new Date().toISOString() },
         ...current,
       ]);
     },
@@ -83,21 +53,19 @@ export const useCart = () => {
 
   const updateQuantity = useCallback((id: string, quantity: number) => {
     if (quantity < 1) return;
-    const current = readStorage();
-    writeStorage(
-      current.map((entry) =>
-        entry.id === id ? { ...entry, quantity } : entry,
-      ),
+    const current = adapter.read();
+    adapter.write(
+      current.map((entry) => (entry.id === id ? { ...entry, quantity } : entry)),
     );
   }, []);
 
   const removeFromCart = useCallback((id: string) => {
-    const current = readStorage();
-    writeStorage(current.filter((entry) => entry.id !== id));
+    const current = adapter.read();
+    adapter.write(current.filter((entry) => entry.id !== id));
   }, []);
 
   const clearCart = useCallback(() => {
-    writeStorage([]);
+    adapter.write([]);
   }, []);
 
   const totals = useMemo(() => {
@@ -114,19 +82,13 @@ export const useCart = () => {
     const estimatedTotal = payable + deliveryCharge;
     const totalQuantity = items.reduce((acc, item) => acc + item.quantity, 0);
 
-    return {
-      subtotal,
-      discount,
-      deliveryCharge,
-      estimatedTotal,
-      totalQuantity,
-    };
+    return { subtotal, discount, deliveryCharge, estimatedTotal, totalQuantity };
   }, [items]);
 
   return {
     items,
     isHydrated,
-    count: items.length,
+    count,
     totalQuantity: totals.totalQuantity,
     subtotal: totals.subtotal,
     discount: totals.discount,

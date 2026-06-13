@@ -49,9 +49,23 @@ instance.interceptors.response.use(
   (response) => response,
   //* STANDARDIZE THE ERROR OBJECT FOR CONSISTENT UI NOTIFICATIONS (E.G., TOASTS)
   async (error) => {
+    //* NETWORK ERROR — error.response is undefined when the server never responded
+    //* (backend down, ERR_CONNECTION_REFUSED, DNS failure, request timeout)
+    //* MUST BE CHECKED BEFORE status extraction — status would be undefined and
+    //* fall through to statusCode: 500, masking the real cause
+    if (!error.response) {
+      navigateToErrorPage(0);
+      return Promise.reject<IGenericErrorResponse>({
+        statusCode: 0,
+        message: "Network error. Unable to connect to the server.",
+        success: false,
+        errorMessages: "Network error",
+      });
+    }
+
     const originalRequest = error.config;
-    const status = error.response?.status;
-    const errorMessage = error.response?.data?.message || "";
+    const status = error.response.status;
+    const errorMessage = error.response.data?.message || "";
 
     //* HANDLE 401 UNAUTHORIZED: ATTEMPT TOKEN REFRESH
     if (status === 401 && !originalRequest._retry) {

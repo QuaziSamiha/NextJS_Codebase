@@ -25,8 +25,11 @@ export const useGet = <T>(
       return response.data;
     },
     enabled: shouldFetch,
-    // Surface errors to the nearest error boundary for 500s;
-    // redirect for auth/permission failures; toast for everything else.
+    //* NEVER RETRY NETWORK ERRORS — server is unreachable, retries only flood the console
+    retry: (failureCount, error) => {
+      if ((error as IGenericErrorResponse)?.statusCode === 0) return false;
+      return failureCount < 3;
+    },
     throwOnError: (error) => {
       const { statusCode } = error as IGenericErrorResponse;
 
