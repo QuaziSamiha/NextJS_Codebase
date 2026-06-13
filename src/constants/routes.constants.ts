@@ -4,6 +4,7 @@ export const ROUTE_CONFIG = {
     "/product",
     "/blog",
     "/contact",
+    "/all-combo-product",
     "/otp-verification",
     "/forgot-password",
     "/cancellation-policy",

@@ -749,6 +749,187 @@ test("syncs when adapter.write fires the custom event", async () => {
 □ Adding 3rd collection (e.g. recently viewed) → works with zero changes to base hook
 ```
 
+---
+
+## Architecture Comparison — Old Utility vs New Hook System
+
+This section documents why the hook-based system exists, using the old `localCart` utility as a concrete contrast. This is the full decision record so the reasoning is never lost.
+
+### Old Approach — Plain Object Utility
+
+```ts
+// Structure of the old system
+const localCart = {
+  get()           // reads localStorage
+  set(cart)       // writes + dispatches Event
+  addItem(item)   // calls get() + set()
+  removeItem(id)  // calls get() + set()
+  clear()         // removes key + dispatches Event
+}
+```
+
+No React. No state. No hooks. A plain utility you call manually.
+
+### New Approach — Reactive Hook System
+
+```
+IStorageAdapter<T>              ← interface / contract
+        ↑
+LocalStorageAdapter<T>          ← read, write, eventName
+        ↑
+useLocalStorageCollection<T>    ← hydration + sync engine
+        ↑
+useCart / useWishlist           ← domain operations only
+```
+
+React-first. State is automatic. Components re-render when storage changes.
+
+---
+
+### Dimension-by-Dimension Breakdown
+
+#### 1. Reactivity
+
+The biggest difference.
+
+**Old:** After calling `localCart.addItem(...)`, nothing in the UI updates unless every component that displays cart data manually subscribes to the `"cart-updated"` event in its own `useEffect`. This wiring is the caller's responsibility — it is easy to forget and impossible to enforce.
+
+**New:** After calling `addToCart(...)`, every component that calls `useCart()` re-renders automatically. The subscription is inside the base hook — it exists once and works everywhere.
+
+#### 2. Hydration / SSR Safety
+
+**Old:** Has the basic `if (typeof window === "undefined") return []` guard, which prevents a crash. But there is no `isHydrated` flag. A component that reads `localCart.get()` on first render gets `[]`, and has no way to know whether that `[]` is real (empty cart) or temporary (data not yet loaded from storage). The result is an empty-content flash with no mechanism to show a skeleton instead.
+
+**New:**
+```tsx
+const { items, isHydrated } = useCart();
+if (!isHydrated) return <CartSkeleton />;  // correct: show skeleton, not empty state
+return <CartGrid items={items} />;
+```
+`isHydrated` is `false` until the first `adapter.read()` completes on the client. Components can distinguish "loading" from "genuinely empty."
+
+#### 3. Cross-Tab Synchronization
+
+**Old:** Not handled. Open two tabs, add an item in Tab 1 — Tab 2 never knows. Adding cross-tab sync would require a `window.addEventListener("storage", ...)` in every component that needs it.
+
+**New:** The native `"storage"` event listener is registered once in `useLocalStorageCollection`. Every domain hook gets cross-tab sync for free.
+
+#### 4. Write Failure Handling
+
+**Old:**
+```ts
+// in localCart.set()
+localStorage.setItem(CART_KEY, JSON.stringify(cart)); // may throw QuotaExceededError
+window.dispatchEvent(new Event("cart-updated"));       // fires regardless
+```
+If `setItem` throws, the event still fires. Every listener calls `get()` and reads the pre-write state — but the UI already reacted to the action. The result is a phantom state: the user sees an item that was never actually saved.
+
+**New:** The `CustomEvent` is dispatched inside the `try` block, after `setItem`. A failed write produces no event. The UI does not update. `QuotaExceededError` is caught specifically and logged as a warning; the app does not crash.
+
+#### 5. Type Safety
+
+**Old has a type inconsistency:**
+```ts
+// ILocalCartItem declares:
+price: number;
+
+// addItem parameter declares:
+price?: string;  // ← mismatch — string vs number, will produce silent bugs at runtime
+```
+The interface and the method signature disagree. TypeScript cannot catch this at the call site because the parameter is typed as `string` — the error only surfaces at runtime when arithmetic is attempted on a string price.
+
+**New:** The adapter is generic (`LocalStorageAdapter<T>`). The domain hook defines `T` once as the interface, and all operations are fully typed against it. No mismatches are possible.
+
+#### 6. Race Condition Safety
+
+**Old `addItem` mutates the parsed array in place:**
+```ts
+const existing = cart.find((i: ILocalCartItem) => i.id === item.id);
+if (existing) {
+  existing.quantity += item.quantity; // mutates the object from JSON.parse directly
+}
+```
+The mutation modifies the JavaScript object that `JSON.parse` returned. While this works in practice, it is a subtle anti-pattern: the array and its objects are treated as mutable references even though they came from a read operation.
+
+**New:** All mutation operations call `adapter.read()` for a fresh snapshot, construct a new array via spread, and write that new array. The parsed data from storage is never mutated in place.
+
+#### 7. Extensibility
+
+| Task | Old | New |
+|---|---|---|
+| Add a wishlist | Copy-paste `localCart`, rename everything | 30-line hook using the existing engine |
+| Add recently-viewed | Copy-paste again | Another 30-line hook |
+| Switch to IndexedDB | Rewrite every utility | Implement `IStorageAdapter<T>`, pass to base hook |
+| Add session storage | Rewrite every utility | `SessionStorageAdapter<T>` — one new file |
+
+**Old scales by copy-paste.** Each new collection duplicates the get/set/event logic. When storage strategy changes (error handling, key namespacing, event model), every copy must be found and updated.
+
+**New scales by composition.** The get/set/event logic lives once. Adding a collection means writing only the domain-specific operations.
+
+#### 8. Event Namespacing
+
+**Old:** `new Event("cart-updated")` — a generic name with no namespace. Any third-party script, browser extension, or future feature that also dispatches `"cart-updated"` will trigger the cart listener.
+
+**New:** `"thp:cart:change"` — the `thp:` prefix is a namespace owned by this codebase. Third-party collisions are not possible.
+
+#### 9. Event Type
+
+**Old:** `new Event("cart-updated")` — base `Event`, carries no data.
+
+**New:** `new CustomEvent(this.changeEvent)` — `CustomEvent` supports a `detail` field for carrying payload data if needed in the future. No migration required to add that capability.
+
+#### 10. Testability
+
+**Old:** No isolation. To test `addItem`, you must test `get()` and `set()` at the same time. Mocking requires patching the global `localStorage`.
+
+**New:** The adapter can be constructed with any key and tested independently. The base hook is tested with `renderHook`. Domain hooks can be tested by calling operations and verifying what the adapter wrote. Each layer is independently testable.
+
+---
+
+### Why You Cannot Keep Both Systems in Parallel
+
+Running both systems for the same domain (e.g., both `localCart` and `useCart` for the cart) creates three failure modes:
+
+**1. Split events.** `localCart.set()` dispatches `"cart-updated"`. `useCart`'s adapter dispatches `"thp:cart:change"`. The two listeners do not cross. A write from one system is invisible to the other's hook.
+
+**2. Split storage keys.** `localCart` uses `"local_cart"`. The adapter uses `"thp:cart"`. They store separate carts. An item added through `localCart` does not appear in `useCart().items`.
+
+**3. Split storage keys (forced same key, worse).** If both are forced to the same key, `localCart` writes will fire `"cart-updated"` which `useCart`'s listener ignores. The hook's React state goes stale while localStorage has new data.
+
+**Rule:** One system per domain. For this Next.js codebase, the hook system is the correct choice. If a plain utility is needed for a non-React context (a server script, a one-off migration), use `adapter.read()` and `adapter.write()` directly — the adapter itself has no React dependency.
+
+---
+
+### When the Old Pattern Is Appropriate
+
+The old utility pattern is not wrong — it is wrong for this context. It is appropriate when:
+
+- The consumer is not a React component (a Node.js script, a plain HTML page, a non-hook utility)
+- No reactivity is needed (a one-time read on page load, a write triggered by a form submit with a full page reload)
+- The project has no SSR and no multi-tab requirement
+
+For a Next.js App Router project with reactive UI, the hook system is the only correct choice.
+
+---
+
+### Summary Table
+
+| Capability | Old `localCart` | New Hook System |
+|---|---|---|
+| React state / auto re-render | No | Yes |
+| Hydration gap / `isHydrated` | No | Yes |
+| Cross-tab sync | No | Yes |
+| Same-tab sync | Partially (event outside `try`) | Yes (event inside `try`, error-safe) |
+| Write failure handling | No — crashes or phantom state | Yes — silent warn, no phantom event |
+| Type safety / generics | Inconsistent (`price: string` vs `number`) | Full — types enforced at the adapter |
+| Extensible to new collections | Copy-paste the whole utility | 30-line domain hook |
+| Swappable storage backend | No | Yes — `IStorageAdapter<T>` |
+| Unit testable in isolation | Partial | Full — each layer independently |
+| Event namespacing | No (`"cart-updated"`) | Yes (`"thp:cart:change"`) |
+| Suitable for Next.js App Router | Partial | Yes |
+
+---
+
 <details>
 <summary>prompt</summary>
 const CART_KEY = "local_cart";

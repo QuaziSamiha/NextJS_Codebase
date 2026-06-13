@@ -42,7 +42,10 @@ export function proxy(req: NextRequest) {
   // * ROUTE CHECKS
   // ==============================
 
-  const isDynamicPublicRoute: boolean = path.startsWith("/product-details/");
+  const isDynamicPublicRoute: boolean =
+    path.startsWith("/product-details/") ||
+    path.startsWith("/blog-details/") ||
+    path.startsWith("/combo-product-details/");
 
   const isPublic: boolean =
     ROUTE_CONFIG.PUBLIC.some((route) => route === path) || isDynamicPublicRoute;
