@@ -1,163 +1,159 @@
 "use client";
 
-import React, { useState } from "react";
-import {
-  HardHat,
-  Construction,
-  Clock,
-  ChevronRight,
-  CheckCircle2,
-  AlertTriangle,
-  Sparkles,
-} from "lucide-react";
+import { Construction, CheckCircle2, Clock, Rocket, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 
+const OVERALL_PROGRESS = 40;
+const CONTACT_URL = "https://atilimited.net/";
+
+const MILESTONES = [
+  { label: "Design Phase", percent: 100, done: true },
+  { label: "Backend API",  percent: 35,  done: false },
+  { label: "Frontend",     percent: 50,  done: false },
+  { label: "Testing & QA", percent: 0,   done: false },
+] as const;
+
 export default function UnderDevelopment() {
   const t = useTranslations("UnderDevelopment");
-  const [progress] = useState(40);
 
   return (
-    <div className="flex flex-col items-center justify-center p-4 md:p-8 mt-12 animate-in fade-in duration-700">
-      <div className="w-full max-w-4xl">
-        
-        {/* Header Section */}
-        <div className="text-center mb-12">
-          <div className="flex justify-center mb-4">
-            <div className="p-4 rounded-full bg-tertiary-800 shadow-lg shadow-tertiary-800/20">
-              <Construction size={48} className="text-white" />
+    <div className="min-h-[80vh] flex items-center justify-center p-6 md:p-12">
+      <div className="w-full max-w-3xl">
+
+        {/* Hero */}
+        <div className="text-center mb-14">
+          <div className="relative inline-flex mb-8">
+            <span className="absolute inset-0 rounded-3xl bg-mauve-500 opacity-20 animate-ping" />
+            <div className="relative w-24 h-24 rounded-3xl bg-linear-to-br from-mauve-700 to-mauve-900 flex items-center justify-center shadow-2xl shadow-mauve-800/40">
+              <Construction size={44} className="text-white" />
             </div>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-slate-800">
+          <h1 className="text-5xl md:text-6xl font-extrabold text-slate-800 tracking-tight mb-4">
             {t("title")}
           </h1>
-          <p className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto">
+          <p className="text-lg text-slate-500 max-w-xl mx-auto leading-relaxed">
             {t("subtitle")}
           </p>
         </div>
 
-        {/* Progress Card */}
-        <Card className="mb-8 border-0 shadow-xl overflow-hidden rounded-2xl">
-          <div className="py-4 px-6 flex items-center gap-2 text-white bg-tertiary-800">
-            <HardHat size={20} />
-            <h2 className="text-xl font-semibold">{t("progressTitle")}</h2>
+        {/* Progress card */}
+        <Card className="mb-8 border-0 shadow-2xl shadow-mauve-800/10 rounded-3xl overflow-hidden">
+          <div className="bg-linear-to-r from-mauve-900 to-mauve-600 px-8 py-5 flex items-center justify-between">
+            <span className="text-white font-semibold text-lg">{t("progressTitle")}</span>
+            <Badge className="bg-white/20 text-white border-none text-sm px-3">
+              {OVERALL_PROGRESS}%
+            </Badge>
           </div>
-          <CardContent className="p-8 bg-white">
+          <CardContent className="p-8">
             <div className="mb-8">
-              <div className="flex justify-between mb-3">
-                <span className="font-semibold text-slate-700">{t("overall")}</span>
-                <span className="font-bold text-tertiary-800">{progress}%</span>
+              <div className="flex justify-between text-sm mb-3">
+                <span className="font-medium text-slate-600">{t("overall")}</span>
+                <span className="font-bold text-mauve-800">{OVERALL_PROGRESS}%</span>
               </div>
-
-              {/* Functional Progress Bar */}
-              <div className="h-3 w-full bg-slate-100 rounded-full overflow-hidden">
-                <div 
-                  className="h-full bg-tertiary-800 transition-all duration-1000 ease-out rounded-full"
-                  style={{ width: `${progress}%` }}
+              <div className="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-linear-to-r from-mauve-800 to-mauve-500 rounded-full transition-all duration-1000 ease-out"
+                  style={{ width: `${OVERALL_PROGRESS}%` }}
                 />
               </div>
             </div>
-
-            {/* Task List */}
-            <div className="grid sm:grid-cols-2 gap-4">
-              <StatusItem icon={<CheckCircle2 size={18}/>} label="Design Phase" status="Completed" variant="success" />
-              <StatusItem icon={<Construction size={18}/>} label="Backend" status="35%" variant="info" />
-              <StatusItem icon={<Construction size={18}/>} label="Frontend" status="50%" variant="info" />
-              <StatusItem icon={<Clock size={18}/>} label="Testing & QA" status="Pending" variant="outline" />
+            <div className="grid sm:grid-cols-2 gap-3">
+              {MILESTONES.map((m) => (
+                <MilestoneItem key={m.label} label={m.label} percent={m.percent} done={m.done} />
+              ))}
             </div>
           </CardContent>
         </Card>
 
-        {/* Info Grid */}
-        <div className="grid md:grid-cols-2 gap-6 mb-10">
-          <Card className="border-0 shadow-md bg-white hover:shadow-lg transition-shadow">
-            <CardContent className="p-6">
-              <div className="flex items-start gap-4">
-                <div className="p-3 rounded-xl bg-emerald-50">
-                  <Sparkles size={24} className="text-tertiary-800" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold mb-1">{t("expectedTitle")}</h3>
-                  <p className="text-sm text-slate-500 mb-3">{t("expectedDesc")}</p>
-                  <Badge className="bg-tertiary-800 text-white border-none hover:bg-tertiary-700">
-                    {t("comingSoon")}
-                  </Badge>
-                </div>
+        {/* Info cards */}
+        <div className="grid md:grid-cols-2 gap-5 mb-10">
+          <Card className="border border-slate-100 shadow-md rounded-2xl hover:shadow-lg transition-shadow">
+            <CardContent className="p-6 flex items-start gap-4">
+              <div className="p-3 rounded-xl bg-mauve-50 shrink-0">
+                <Rocket size={22} className="text-mauve-800" />
+              </div>
+              <div>
+                <h3 className="font-semibold text-slate-800 mb-1">{t("expectedTitle")}</h3>
+                <p className="text-sm text-slate-500 mb-3">{t("expectedDesc")}</p>
+                <Badge className="bg-mauve-800 text-white border-none">{t("comingSoon")}</Badge>
               </div>
             </CardContent>
           </Card>
 
-          <Card className="border-0 shadow-md bg-white hover:shadow-lg transition-shadow">
-            <CardContent className="p-6">
-              <div className="flex items-start gap-4">
-                <div className="p-3 rounded-xl bg-rose-50">
-                  <AlertTriangle size={24} className="text-rose-500" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold mb-1">{t("waitTitle")}</h3>
-                  <p className="text-sm text-slate-500">{t("waitDesc")}</p>
-                  <Button variant="link" className="p-0 h-auto mt-2 text-rose-500 hover:text-rose-600 gap-1 text-sm no-underline hover:underline">
-                    Learn more <ChevronRight size={14} />
-                  </Button>
-                </div>
+          <Card className="border border-slate-100 shadow-md rounded-2xl hover:shadow-lg transition-shadow">
+            <CardContent className="p-6 flex items-start gap-4">
+              <div className="p-3 rounded-xl bg-amber-50 shrink-0">
+                <Clock size={22} className="text-amber-500" />
+              </div>
+              <div>
+                <h3 className="font-semibold text-slate-800 mb-1">{t("waitTitle")}</h3>
+                <p className="text-sm text-slate-500">{t("waitDesc")}</p>
               </div>
             </CardContent>
           </Card>
         </div>
 
-        <Separator className="my-8 bg-slate-200 opacity-50" />
-
-        {/* Footer Actions */}
-        <div className="text-center pb-12">
-          <p className="mb-6 text-slate-500 italic">
-            {t("exploreMore")}
-          </p>
+        {/* Actions */}
+        <div className="text-center">
+          <p className="text-sm text-slate-400 mb-6 italic">{t("exploreMore")}</p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link href="/">
-              <Button variant="outline" className="cursor-pointer border-tertiary-800 text-tertiary-800 hover:bg-tertiary-50 hover:text-tertiary-800 px-8 py-6 rounded-xl transition-colors">
+              <Button
+                variant="outline"
+                className="border-slate-200 text-slate-700 hover:bg-slate-50 px-8 h-12 rounded-xl"
+              >
                 {t("returnHome")}
               </Button>
             </Link>
-            <Link href="https://atilimited.net/" target="_blank">
-              <Button className="cursor-pointer bg-tertiary-800 hover:bg-tertiary-50 text-white hover:text-tertiary-800 px-8 py-6 rounded-xl shadow-lg shadow-tertiary-800/20 transition-all active:scale-95">
+            <Link href={CONTACT_URL} target="_blank">
+              <Button className="bg-mauve-800 hover:bg-mauve-700 text-white px-8 h-12 rounded-xl shadow-lg shadow-mauve-800/25 gap-2">
                 {t("contactSupport")}
+                <ArrowRight size={16} />
               </Button>
             </Link>
           </div>
         </div>
+
       </div>
     </div>
   );
 }
 
-// Helper Sub-component
-function StatusItem({ icon, label, status, variant }: { 
-  icon: React.ReactNode, 
-  label: string, 
-  status: string, 
-  variant: 'success' | 'info' | 'outline' 
-}) {
-  const variants = {
-    success: "bg-emerald-100 text-emerald-700 border-none",
-    info: "bg-sky-50 text-sky-700 border-none",
-    outline: "text-slate-400 bg-transparent border-slate-200"
-  };
+interface MilestoneItemProps {
+  label: string;
+  percent: number;
+  done: boolean;
+}
 
+function MilestoneItem({ label, percent, done }: MilestoneItemProps) {
   return (
-    <div className="flex items-center gap-3 p-3 rounded-lg border border-slate-50 bg-slate-50/30">
-      <span className="text-slate-400">{icon}</span>
-      <span className="text-sm font-medium text-slate-700">{label}</span>
-      <Badge 
-        className={cn("ml-auto text-[10px] uppercase tracking-wider font-bold", variants[variant])} 
-        variant={variant === 'outline' ? 'outline' : 'default'}
-      >
-        {status}
-      </Badge>
+    <div className="p-4 rounded-xl bg-slate-50 border border-slate-100">
+      <div className="flex items-center justify-between mb-2">
+        <div className="flex items-center gap-2">
+          <CheckCircle2
+            size={16}
+            className={cn(done ? "text-emerald-500" : "text-slate-300")}
+          />
+          <span className="text-sm font-medium text-slate-700">{label}</span>
+        </div>
+        <span className={cn("text-xs font-bold", done ? "text-emerald-600" : "text-slate-400")}>
+          {percent}%
+        </span>
+      </div>
+      <div className="h-1 bg-slate-200 rounded-full overflow-hidden">
+        <div
+          className={cn(
+            "h-full rounded-full transition-all duration-700",
+            done ? "bg-emerald-400" : "bg-mauve-500",
+          )}
+          style={{ width: `${percent}%` }}
+        />
+      </div>
     </div>
   );
 }
