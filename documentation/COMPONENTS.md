@@ -75,20 +75,18 @@ src/components/
 │       ├── UnderDevelopment.tsx
 │       └── UnderDevelopmentModal.tsx
 │
-├── primitives/                  # Custom composites with no feature dependency
-│   ├── AddButton.tsx
-│   ├── QuantityCounter.tsx
-│   ├── CustomTabGroup.tsx
-│   ├── CustomModalPrimary.tsx
-│   ├── UserAccountDropdown.tsx
-│   └── tooltip/
-│       ├── CustomTooltip.tsx
-│       └── CustomTooltipPrimary.tsx
-│
-└── features/                    # Frontend-only feature UI with no backend module counterpart
-    └── wishlist/
-        └── Wishlist.tsx
+└── primitives/                  # Custom composites with no feature dependency
+    ├── AddButton.tsx
+    ├── QuantityCounter.tsx
+    ├── CustomTabGroup.tsx
+    ├── CustomModalPrimary.tsx
+    ├── UserAccountDropdown.tsx
+    └── tooltip/
+        ├── CustomTooltip.tsx
+        └── CustomTooltipPrimary.tsx
 ```
+
+> **Note on `features/`:** This folder is intentionally absent from `src/components/`. Frontend-only features with complex structure (hooks, types, multiple views) — such as **wishlist** and **cart**, which are built on `localStorage` with no backend API — live in `src/modules/` alongside backend-mapped modules. The organizing principle for `src/modules/` is structural complexity, not whether a backend exists. See the [Decision Guide](#decision-guide) for the full rule.
 
 ---
 
@@ -299,36 +297,74 @@ primitives/
 
 ---
 
-### `features/`
+### `src/modules/` — Frontend Features Included
 
-**One-line rule:** Is it a frontend-only feature composite with no backend module counterpart?
+`src/modules/` is not limited to backend-mapped features. The organizing rule is **structural complexity**, not the presence of a backend.
 
-`features/` solves a specific gap: some UI is product-feature-level (not a generic primitive) but does not map to a backend module, so it does not belong in `src/modules/`. These are typically client-side UI compositions that aggregate data from multiple sources or manage local UI state for a specific user-facing capability.
+**The real distinction:**
 
-**Naming reason:** `features/` is the standard term in feature-sliced design and many enterprise React architectures. It immediately signals "this is a product feature."
-
-**The distinction from `modules/`:**
-
-| | `src/modules/` | `src/components/features/` |
+| | `src/modules/` | `src/components/primitives/` |
 |---|---|---|
-| Has backend counterpart | Yes (API route, DB table) | No |
-| Contains hooks, schemas, types | Yes | No (or minimal) |
-| Example | `modules/product/` | `features/wishlist/` |
+| Has own hooks | Yes | No |
+| Has own types | Yes | No |
+| Has multiple view components | Yes | No (single component) |
+| Example (backend) | `modules/product/` | — |
+| Example (frontend-only) | `modules/wishlist/`, `modules/cart/` | `QuantityCounter.tsx` |
 
-**What does NOT belong here:**
-- A component that calls its own API endpoint — belongs in `modules/`
-- A generic UI widget — belongs in `primitives/`
-- A full page section with server-side data needs — belongs in `modules/` or the page file
+**Wishlist and Cart — real examples of frontend feature modules:**
 
-**Scaling note:** If a feature in `features/` grows to require its own API calls, types, and hooks, promote it to a full module in `src/modules/`. This folder is intentionally a stepping stone.
+Both `modules/wishlist/` and `modules/cart/` are **100% frontend** — they use `localStorage` via a `LocalStorageAdapter`, with no backend API. Yet they rightfully live in `src/modules/` because each has:
 
 ```
-features/
-├── wishlist/
-├── recently-viewed/    # Client-side browsing history
-├── product-compare/    # Comparison tray with no own backend
-└── search-history/     # Local search history management
+modules/wishlist/
+├── hooks/
+│   └── useWishlist.ts       # Storage reads/writes, toggle, clear
+├── public/
+│   ├── Wishlist.tsx         # Full page view with hydration guard
+│   ├── WishlistCard.tsx     # Per-item card with remove action
+│   └── EmptyWishlist.tsx    # Empty state
+└── types/
+    └── wishlist.type.ts
+
+modules/cart/
+├── hooks/
+│   └── useCart.ts           # Line items, totals, sale price logic
+├── public/
+│   ├── Cart.tsx
+│   ├── CartItemRow.tsx
+│   ├── OrderSummary.tsx
+│   └── EmptyCart.tsx
+└── types/
+    └── cart.type.ts
 ```
+
+A feature of this complexity — its own hook, multiple views, dedicated types — belongs in `src/modules/` regardless of whether a server is involved.
+
+**Page files import module views directly:**
+
+```ts
+// src/app/[locale]/(customer)/wishlist/page.tsx
+import Wishlist from "@/modules/wishlist/public/Wishlist";
+
+// src/app/[locale]/(public)/(cart)/my-cart/page.tsx
+import Cart from "@/modules/cart/public/Cart";
+```
+
+No wrapper component in `components/` should exist in between. A thin wrapper like `components/features/wishlist/Wishlist.tsx` that only renders `<WishlistView />` is **dead indirection** — delete it.
+
+**When would `components/features/` actually be needed?**
+
+Only when a feature UI is too simple to warrant a full module (no own hook, no own types, just JSX composed from primitives). Examples that do not yet exist in this project:
+
+```
+components/features/
+├── cookie-banner/          # Static UI, no hook needed
+│   └── CookieBanner.tsx
+└── announcement-bar/       # Dismissible banner from a CMS config value
+    └── AnnouncementBar.tsx
+```
+
+If a feature in that folder later grows a hook or its own types, promote it to `src/modules/`.
 
 ---
 
@@ -355,11 +391,12 @@ Does it communicate a system state (error, loading, empty, maintenance)?
 Is it a reusable composite with no feature dependency?
 └─ YES → primitives/ (or primitives/[subfolder]/ if 2+ related)
 
-Does it have a backend module counterpart (API, DB table)?
+Does it need its own hook, types, or more than one view component?
 └─ YES → src/modules/[name]/
+         (true even if it has NO backend — e.g. wishlist, cart use localStorage)
 
-None of the above — it's a frontend feature with no backend module:
-└─ features/[feature-name]/
+It's a simple feature UI: no own hook, no own types, single component:
+└─ components/features/[name]/  (rare — most features grow into modules quickly)
 ```
 
 ---
@@ -433,14 +470,22 @@ primitives/
 
 ### Consumer E-commerce (current project type)
 
-Current structure is well-fitted. As the product grows:
+Current structure is well-fitted. Wishlist and cart already exist as `localStorage`-based modules in `src/modules/`. As the product grows, add more frontend-only modules following the same pattern:
 
 ```
-features/
-├── wishlist/
-├── recently-viewed/
-├── product-compare/
-└── cart-preview/    # Cart drawer / mini-cart (if stateless)
+src/modules/
+├── wishlist/          # Already exists — localStorage, no backend
+├── cart/              # Already exists — localStorage, no backend
+├── recently-viewed/   # Browser history, same pattern as wishlist/cart
+└── product-compare/   # In-memory comparison state, own hook + views
+```
+
+Simple UI-only additions (no hook needed) can go in `components/features/`:
+
+```
+components/features/
+├── cookie-banner/
+└── announcement-bar/
 ```
 
 ### Multi-tenant Platform (multiple user roles with different UIs)
@@ -512,6 +557,16 @@ If a primitive makes an API call, it is not a primitive. Move it to `modules/` o
 
 **6. Copying `ui/` to customize it**
 Do not copy a Shadcn file and modify it. Wrap it in `primitives/` instead. This preserves the ability to upgrade Shadcn.
+
+**7. Thin wrapper components that only re-render a module**
+```tsx
+// components/features/wishlist/Wishlist.tsx  ← DELETE THIS
+import WishlistView from "@/modules/wishlist/public/Wishlist";
+export default function Wishlist() {
+  return <WishlistView />;   // zero added value
+}
+```
+This pattern adds an import hop with no logic, no props transformation, no context. The page file should import the module view directly. Wrappers are only justified when they add Suspense boundaries, error boundaries, or prop adaptation — write those in the page file or a layout, not a named wrapper component.
 
 ---
 

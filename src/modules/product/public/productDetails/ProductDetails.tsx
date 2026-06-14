@@ -10,8 +10,8 @@ import { FiHeart, FiTruck, FiShield, FiRefreshCw, FiAward, FiChevronRight } from
 
 import CustomTabGroup from "@/components/primitives/CustomTabGroup";
 import QuantityCounter from "@/components/primitives/QuantityCounter";
-import { useCart } from "@/modules/cart/hooks/useCart";
-import { useWishlist } from "@/modules/wishlist/hooks/useWishlist";
+import { useCart } from "@/components/features/cart/hooks/useCart";
+import { useWishlist } from "@/components/features/wishlist/hooks/useWishlist";
 import { useGetProductBySlug } from "../../hooks/usePublicProduct";
 import { IProductVariant, StockStatus } from "../../types/product.type";
 

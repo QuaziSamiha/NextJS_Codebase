@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
-import { ICartItem } from "@/modules/cart/types/cart.type";
+import { ICartItem } from "@/components/features/cart/types/cart.type";
 
 interface IProps {
   items: ICartItem[];

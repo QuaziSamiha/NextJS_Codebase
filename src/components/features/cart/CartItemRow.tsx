@@ -4,7 +4,7 @@ import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { FiMinus, FiPlus } from "react-icons/fi";
 import { ProductType } from "@/modules/product/types/product.type";
-import { ICartItem } from "../types/cart.type";
+import { ICartItem } from "./types/cart.type";
 
 interface IProps {
   item: ICartItem;

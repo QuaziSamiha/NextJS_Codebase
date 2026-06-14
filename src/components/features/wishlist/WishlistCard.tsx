@@ -5,7 +5,7 @@ import Image from "next/image";
 import { CgShoppingCart } from "react-icons/cg";
 import { FiTrash2 } from "react-icons/fi";
 import { ProductType } from "@/modules/product/types/product.type";
-import { IWishlistItem } from "../types/wishlist.type";
+import { IWishlistItem } from "./types/wishlist.type";
 
 interface IProps {
   item: IWishlistItem;

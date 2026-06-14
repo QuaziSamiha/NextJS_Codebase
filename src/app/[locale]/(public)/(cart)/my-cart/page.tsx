@@ -1,7 +1,7 @@
 ﻿import type { Metadata } from "next";
 import { Suspense } from "react";
 import LoadingPage from "@/components/feedback/loading/LoadingPage";
-import Cart from "@/modules/cart/public/Cart";
+import Cart from "@/components/features/cart/Cart";
 import { APP_NAME } from "@/constants/common.constants";
 
 export const metadata: Metadata = {

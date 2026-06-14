@@ -1,7 +1,7 @@
 "use client";
 
 import { toast } from "react-toastify";
-import { useCart } from "../hooks/useCart";
+import { useCart } from "./hooks/useCart";
 import CartItemRow from "./CartItemRow";
 import EmptyCart from "./EmptyCart";
 import OrderSummary from "./OrderSummary";
