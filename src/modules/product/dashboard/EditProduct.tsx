@@ -1,14 +1,14 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { useForm, SubmitHandler, FormProvider } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "react-toastify";
-import InputField from "@/components/shared/form/InputField";
-import { TextEditor } from "@/components/shared/form/TextEditor";
-import SingleSelectSearch from "@/components/shared/form/SingleSelectSearch";
-import SwitchField from "@/components/shared/form/SwitchField";
-import SubmitButton from "@/components/shared/form/SubmitButton";
+import InputField from "@/components/form/InputField";
+import { TextEditor } from "@/components/form/TextEditor";
+import SingleSelectSearch from "@/components/form/SingleSelectSearch";
+import SwitchField from "@/components/form/SwitchField";
+import SubmitButton from "@/components/form/SubmitButton";
 import { IModal } from "@/types/share-component.type";
 import {
   updateProductSchema,
@@ -19,7 +19,7 @@ import useAdminProduct from "../hooks/useAdminProduct";
 import { PRODUCT_API } from "@/constants/api";
 import { COMMON_STATUS_OPTIONS } from "@/constants/common.constants";
 import { IProduct } from "../types/product.type";
-import MultipleImageInput from "@/components/shared/form/fileFields/MultipleMediaInput";
+import MultipleImageInput from "@/components/form/file-upload/MultipleMediaInput";
 import ProductVariation from "./ProductVariant";
 
 const PRODUCT_TYPE_OPTIONS = [

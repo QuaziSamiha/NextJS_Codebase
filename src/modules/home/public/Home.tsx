@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Link } from "@/i18n/navigation";
 import Hero from "./Hero";
@@ -7,7 +7,7 @@ import HomeCategories from "./HomeCategories";
 import PromotionProduct from "./promotionProduct/PromotionProduct";
 import HomeComboProduct from "./HomeComboProduct";
 import HomeProductSection from "./HomeProductSection";
-import ContinuousCarousel from "@/components/shared/carousel/ContinuousCarousel";
+import ContinuousCarousel from "@/components/data-display/carousel/ContinuousCarousel";
 import HomeBlogs from "./HomeBlogs";
 import CustomerFeedback from "./CustomerFeedback";
 import { useTranslations } from "next-intl";

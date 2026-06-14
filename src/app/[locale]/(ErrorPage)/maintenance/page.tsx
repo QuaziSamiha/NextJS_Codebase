@@ -1,4 +1,4 @@
-import { MaintenanceError } from "@/components/Error";
+﻿import { MaintenanceError } from "@/components/feedback/errors";
 
 export const metadata = { title: "503 — Under Maintenance" };
 

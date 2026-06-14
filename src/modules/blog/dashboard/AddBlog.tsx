@@ -1,15 +1,15 @@
-"use client";
-import InputField from "@/components/shared/form/InputField";
-import SingleSelectSearch from "@/components/shared/form/SingleSelectSearch";
-import SubmitButton from "@/components/shared/form/SubmitButton";
+﻿"use client";
+import InputField from "@/components/form/InputField";
+import SingleSelectSearch from "@/components/form/SingleSelectSearch";
+import SubmitButton from "@/components/form/SubmitButton";
 import { IModal } from "@/types/share-component.type";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { SubmitHandler, useForm } from "react-hook-form";
-import SingleMediaInput from "@/components/shared/form/fileFields/SingleMediaInput";
+import SingleMediaInput from "@/components/form/file-upload/SingleMediaInput";
 import { BlogFormData, blogSchema } from "../schemas/blog.schema";
 import { usePost } from "@/hooks/api/usePost";
 import { BLOG_API } from "@/constants/api";
-import { TextEditor } from "@/components/shared/form/TextEditor";
+import { TextEditor } from "@/components/form/TextEditor";
 
 const BLOG_CATEGORY_OPTIONS = [
   { id: "Patient Stories", name: "Patient Stories" },

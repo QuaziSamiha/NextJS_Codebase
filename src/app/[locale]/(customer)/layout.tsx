@@ -1,6 +1,6 @@
-import CustomerSidebar from "@/components/customer/customerSidebar/CustomerSidebar";
-import Footer from "@/components/shared/footer/Footer";
-import Navbar from "@/components/shared/navbar/Navbar";
+﻿import CustomerSidebar from "@/components/layout/sidebar/CustomerSidebar";
+import Footer from "@/components/layout/footer/Footer";
+import Navbar from "@/components/layout/navbar/Navbar";
 import React from "react";
 
 export default function CustomerLayout({

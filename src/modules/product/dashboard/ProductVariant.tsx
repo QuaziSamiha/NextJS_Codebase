@@ -1,6 +1,6 @@
 "use client";
 
-import InputField from "@/components/shared/form/InputField";
+import InputField from "@/components/form/InputField";
 import { useEffect } from "react";
 import {
   useFormContext,

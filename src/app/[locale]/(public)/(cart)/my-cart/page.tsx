@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Suspense } from "react";
-import LoadingPage from "@/components/shared/loading/LoadingPage";
+import LoadingPage from "@/components/feedback/loading/LoadingPage";
 import Cart from "@/modules/cart/public/Cart";
 import { APP_NAME } from "@/constants/common.constants";
 

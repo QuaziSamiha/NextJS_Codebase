@@ -1,4 +1,4 @@
-import LoadingPage from "@/components/shared/loading/LoadingPage";
+﻿import LoadingPage from "@/components/feedback/loading/LoadingPage";
 import BlogDetails from "@/modules/blog/public/blogDetails/BlogDetails";
 import { Suspense } from "react";
 

@@ -1,13 +1,13 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import { axiosInstance } from "@/lib/axios/axiosInstance";
 import { useTableModals } from "@/hooks/table/useTableModals";
-import CustomTable from "@/components/shared/table/tanstackTable/CustomTable";
-import AddButton from "@/components/shared/button/AddButton";
-import CustomModalPrimary from "@/components/shared/modal/CustomModalPrimary";
+import CustomTable from "@/components/data-display/table/CustomTable";
+import AddButton from "@/components/primitives/AddButton";
+import CustomModalPrimary from "@/components/primitives/CustomModalPrimary";
 import { IProduct } from "../types/product.type";
 import { getProductColumns } from "./productColumns";
 import { PRODUCT_API } from "@/constants/api";

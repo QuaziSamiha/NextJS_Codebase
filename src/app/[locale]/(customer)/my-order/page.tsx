@@ -1,5 +1,5 @@
-
-import LoadingPage from "@/components/shared/loading/LoadingPage";
+﻿
+import LoadingPage from "@/components/feedback/loading/LoadingPage";
 import MyOrder from "@/modules/order/customer/myOrder/MyOrder";
 import { Suspense } from "react";
 

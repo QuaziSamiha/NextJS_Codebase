@@ -7,9 +7,9 @@ import {
   ForgotPasswordSchema,
 } from "../../schemas/forgot-password.schema";
 import { SubmitHandler, useForm } from "react-hook-form";
-import InputField from "@/components/shared/form/InputField";
+import InputField from "@/components/form/InputField";
 import { Link } from "@/i18n/navigation";
-import SubmitButton from "@/components/shared/form/SubmitButton";
+import SubmitButton from "@/components/form/SubmitButton";
 
 export default function ForgotPassword() {
   const t = useTranslations("Auth");

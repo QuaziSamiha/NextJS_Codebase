@@ -1,11 +1,11 @@
-"use client";
+﻿"use client";
 
 import {
   InputOTP,
   InputOTPGroup,
   InputOTPSlot,
 } from "@/components/ui/input-otp";
-import UnderDevelopmentModal from "@/components/shared/common/UnderDevelopmentModal";
+import UnderDevelopmentModal from "@/components/feedback/placeholders/UnderDevelopmentModal";
 import { REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp";
 import Link from "next/link";
 import React, { useState } from "react";

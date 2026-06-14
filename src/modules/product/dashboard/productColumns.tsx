@@ -1,7 +1,7 @@
-import { ColumnDef } from "@tanstack/react-table";
+﻿import { ColumnDef } from "@tanstack/react-table";
 import Image from "next/image";
 import { IProduct } from "../types/product.type";
-import CustomTooltipPrimary from "@/components/shared/tooltip/CustomTooltipPrimary";
+import CustomTooltipPrimary from "@/components/primitives/tooltip/CustomTooltipPrimary";
 
 const statusStyles: Record<string, string> = {
   ACTIVE: "text-green-600 bg-green-100",

@@ -1,5 +1,5 @@
-import { Suspense } from "react";
-import { Unauthorized } from "@/components/Error";
+﻿import { Suspense } from "react";
+import { Unauthorized } from "@/components/feedback/errors";
 
 export const metadata = { title: "401 — Authentication Required" };
 

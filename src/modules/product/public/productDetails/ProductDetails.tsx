@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
@@ -8,8 +8,8 @@ import { toast } from "react-toastify";
 import { GoHeartFill, GoStarFill } from "react-icons/go";
 import { FiHeart, FiTruck, FiShield, FiRefreshCw, FiAward, FiChevronRight } from "react-icons/fi";
 
-import CustomTabGroup from "@/components/shared/customTab/CustomTabGroup";
-import QuantityCounter from "@/components/shared/quantityCounter/QuantityCounter";
+import CustomTabGroup from "@/components/primitives/CustomTabGroup";
+import QuantityCounter from "@/components/primitives/QuantityCounter";
 import { useCart } from "@/modules/cart/hooks/useCart";
 import { useWishlist } from "@/modules/wishlist/hooks/useWishlist";
 import { useGetProductBySlug } from "../../hooks/usePublicProduct";

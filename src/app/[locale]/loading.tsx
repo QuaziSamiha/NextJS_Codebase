@@ -1,4 +1,4 @@
-import LoadingPage from "@/components/shared/loading/LoadingPage";
+﻿import LoadingPage from "@/components/feedback/loading/LoadingPage";
 
 export default function Loading() {
   return <LoadingPage />;

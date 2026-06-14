@@ -1,14 +1,14 @@
-"use client";
+﻿"use client";
 
-import InputField from "@/components/shared/form/InputField";
-import SingleSelectSearch from "@/components/shared/form/SingleSelectSearch";
-import SubmitButton from "@/components/shared/form/SubmitButton";
+import InputField from "@/components/form/InputField";
+import SingleSelectSearch from "@/components/form/SingleSelectSearch";
+import SubmitButton from "@/components/form/SubmitButton";
 import { IModal } from "@/types/share-component.type";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { SubmitHandler, useForm } from "react-hook-form";
 import useCategory from "../hooks/useCategory";
 import { COMMON_STATUS_OPTIONS } from "@/constants/common.constants";
-import SingleMediaInput from "@/components/shared/form/fileFields/SingleMediaInput";
+import SingleMediaInput from "@/components/form/file-upload/SingleMediaInput";
 import {
   UpdateCategoryFormData,
   updateCategorySchema,

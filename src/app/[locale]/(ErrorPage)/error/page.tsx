@@ -1,4 +1,4 @@
-import { ServerError } from "@/components/Error";
+﻿import { ServerError } from "@/components/feedback/errors";
 
 export const metadata = { title: "500 — Server Error" };
 

@@ -1,6 +1,6 @@
-import { ColumnDef } from "@tanstack/react-table";
+﻿import { ColumnDef } from "@tanstack/react-table";
 import { IBlog } from "../types/blog.type";
-import CustomTooltipPrimary from "@/components/shared/tooltip/CustomTooltipPrimary";
+import CustomTooltipPrimary from "@/components/primitives/tooltip/CustomTooltipPrimary";
 import { truncateText } from "@/lib/utils/truncateText";
 import Image from "next/image";
 import dayjs from "dayjs";

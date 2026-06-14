@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useGetAll } from "@/hooks/api/useGetAll";
 import { useState } from "react";
@@ -7,10 +7,10 @@ import { IMeta } from "@/types/response.type";
 import { BLOG_API } from "@/constants/api";
 import { useTableModals } from "@/hooks/table/useTableModals";
 import { getBlogColumns } from "./blogColumns";
-import CustomTable from "@/components/shared/table/tanstackTable/CustomTable";
-import AddButton from "@/components/shared/button/AddButton";
+import CustomTable from "@/components/data-display/table/CustomTable";
+import AddButton from "@/components/primitives/AddButton";
 import AddBlog from "./AddBlog";
-import CustomModalPrimary from "@/components/shared/modal/CustomModalPrimary";
+import CustomModalPrimary from "@/components/primitives/CustomModalPrimary";
 import EditBlog from "./EditBlog";
 import ViewBlog from "./ViewBlog";
 

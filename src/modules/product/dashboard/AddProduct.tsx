@@ -1,21 +1,21 @@
-"use client";
+﻿"use client";
 
 import { useForm, SubmitHandler, FormProvider } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import InputField from "@/components/shared/form/InputField";
-import SingleSelectSearch from "@/components/shared/form/SingleSelectSearch";
-import SwitchField from "@/components/shared/form/SwitchField";
-import SubmitButton from "@/components/shared/form/SubmitButton";
+import InputField from "@/components/form/InputField";
+import SingleSelectSearch from "@/components/form/SingleSelectSearch";
+import SwitchField from "@/components/form/SwitchField";
+import SubmitButton from "@/components/form/SubmitButton";
 import { IModal } from "@/types/share-component.type";
 import { productSchema, ProductFormData } from "../schemas/product.schema";
 import { usePost } from "@/hooks/api/usePost";
 import { COMMON_STATUS_OPTIONS } from "@/constants/common.constants";
 import { PRODUCT_API } from "@/constants/api";
 import { PRODUCT_TYPE_OPTIONS } from "../constants/product.constants";
-import MultipleImageInput from "@/components/shared/form/fileFields/MultipleMediaInput";
+import MultipleImageInput from "@/components/form/file-upload/MultipleMediaInput";
 import ProductVariation from "./ProductVariant";
 import useAdminProduct from "../hooks/useAdminProduct";
-import { TextEditor } from "@/components/shared/form/TextEditor";
+import { TextEditor } from "@/components/form/TextEditor";
 
 export default function AddProduct({ setOpen, refetch }: IModal) {
   const { productCategories, productCategoryLoading } = useAdminProduct();

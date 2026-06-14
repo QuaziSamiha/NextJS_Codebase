@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
 import { useEffect } from "react";
-import { ServerError } from "@/components/Error";
+import { ServerError } from "@/components/feedback/errors";
 
 interface ErrorProps {
   error: Error & { digest?: string };

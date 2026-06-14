@@ -1,6 +1,6 @@
-import { ColumnDef } from "@tanstack/react-table";
+﻿import { ColumnDef } from "@tanstack/react-table";
 import { CategoryStatus, ICategory } from "../types/category.type";
-import CustomTooltipPrimary from "@/components/shared/tooltip/CustomTooltipPrimary";
+import CustomTooltipPrimary from "@/components/primitives/tooltip/CustomTooltipPrimary";
 import { truncateText } from "@/lib/utils/truncateText";
 import Image from "next/image";
 

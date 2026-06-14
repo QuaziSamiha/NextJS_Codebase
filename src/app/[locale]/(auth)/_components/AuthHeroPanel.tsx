@@ -1,6 +1,6 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import LogoIcon from "@/components/shared/logo/LogoIcon";
+import LogoIcon from "@/components/layout/brand/LogoIcon";
 import { APP_NAME } from "@/constants/common.constants";
 
 export default function AuthHeroPanel() {

@@ -1,4 +1,4 @@
-import { Forbidden } from "@/components/Error";
+﻿import { Forbidden } from "@/components/feedback/errors";
 
 export const metadata = { title: "403 — Access Forbidden" };
 

@@ -1,5 +1,5 @@
-import LoadingPage from "@/components/shared/loading/LoadingPage";
-import Wishlist from "@/components/customer/wishlist/Wishlist";
+﻿import LoadingPage from "@/components/feedback/loading/LoadingPage";
+import Wishlist from "@/components/features/wishlist/Wishlist";
 import { Suspense } from "react";
 
 export default function WishlistPage() {

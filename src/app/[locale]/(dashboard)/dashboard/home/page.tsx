@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import LoadingPage from "@/components/shared/loading/LoadingPage";
+﻿import type { Metadata } from "next";
+import LoadingPage from "@/components/feedback/loading/LoadingPage";
 import dynamic from "next/dynamic";
 import { APP_NAME } from "@/constants/common.constants";
 

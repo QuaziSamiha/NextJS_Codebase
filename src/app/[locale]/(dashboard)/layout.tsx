@@ -1,6 +1,6 @@
-
-import DashboardNavbar from "@/components/dashboard/DashboardNavbar";
-import DashboardSidebar from "@/components/dashboard/DashboardSidebar";
+﻿
+import DashboardNavbar from "@/components/layout/topbar/DashboardNavbar";
+import DashboardSidebar from "@/components/layout/sidebar/DashboardSidebar";
 import { ReactNode } from "react";
 
 export default function DashboardLayout({

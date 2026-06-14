@@ -6,8 +6,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "react-toastify";
 import { useRouter } from "@/i18n/navigation";
 
-import InputField from "@/components/shared/form/InputField";
-import SingleSelectSearch from "@/components/shared/form/SingleSelectSearch";
+import InputField from "@/components/form/InputField";
+import SingleSelectSearch from "@/components/form/SingleSelectSearch";
 import { useCart } from "@/modules/cart/hooks/useCart";
 
 import {
