@@ -1,6 +1,6 @@
-import { useGetAll } from "@/hooks/api/useGetAll";
+﻿import { useGetAll } from "@/hooks/api/useGetAll";
 import type { IQueryParams, IMeta } from "@/types";
-import { IProduct } from "../types/product.type";
+import { IProduct } from "../types/product.types";
 import { PRODUCT_API } from "@/constants/api";
 
 export interface IProductQueryParams extends IQueryParams {

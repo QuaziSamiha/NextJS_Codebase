@@ -1,6 +1,6 @@
 ﻿
 import LoadingPage from "@/components/feedback/loading/LoadingPage";
-import MyOrder from "@/modules/order/customer/myOrder/MyOrder";
+import MyOrder from "@/modules/order/public/my-order/MyOrder";
 import { Suspense } from "react";
 
 export default function MyOrderPage() {

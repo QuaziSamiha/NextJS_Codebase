@@ -1,5 +1,5 @@
-import { useGetAll } from "@/hooks/api/useGetAll";
-import { IHomeData } from "../types/home.type";
+﻿import { useGetAll } from "@/hooks/api/useGetAll";
+import { IHomeData } from "../types/home.types";
 import { PRODUCT_API } from "@/constants/api";
 
 export function useGetHomeData() {

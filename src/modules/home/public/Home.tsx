@@ -4,7 +4,7 @@ import { Link } from "@/i18n/navigation";
 import Hero from "./Hero";
 import Image from "next/image";
 import HomeCategories from "./HomeCategories";
-import PromotionProduct from "./promotionProduct/PromotionProduct";
+import promotion-product from "./promotion-product/promotion-product";
 import HomeComboProduct from "./HomeComboProduct";
 import HomeProductSection from "./HomeProductSection";
 import ContinuousCarousel from "@/components/data-display/carousel/ContinuousCarousel";
@@ -42,7 +42,7 @@ export default function Home() {
           categories={home?.categories ?? []}
           isLoading={isLoading}
         />
-        <PromotionProduct />
+        <promotion-product />
         <HomeComboProduct
           products={home?.comboProducts ?? []}
           isLoading={isLoading}

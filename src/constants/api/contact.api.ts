@@ -1,4 +1,4 @@
-import { v } from "./_version";
+import { v } from "./version";
 
 export const CONTACT_API = {
   paths: {

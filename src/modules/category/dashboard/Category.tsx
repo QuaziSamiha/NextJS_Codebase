@@ -2,11 +2,11 @@
 
 import { useGetAll } from "@/hooks/api/useGetAll";
 import { useState } from "react";
-import { ICategory } from "../types/category.type";
+import { ICategory } from "../types/category.types";
 import type { IMeta } from "@/types";
 import { CATEGORY_API } from "@/constants/api";
 import { useTableModals } from "@/hooks/table/useTableModals";
-import { getCategoryColumns } from "./categoryColumns";
+import { getCategoryColumns } from "./category.columns";
 import CustomTable from "@/components/data-display/table/CustomTable";
 import AddButton from "@/components/primitives/AddButton";
 import AddCategory from "./AddCategory";

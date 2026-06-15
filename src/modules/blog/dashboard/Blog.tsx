@@ -2,11 +2,11 @@
 
 import { useGetAll } from "@/hooks/api/useGetAll";
 import { useState } from "react";
-import { IBlog } from "../types/blog.type";
+import { IBlog } from "../types/blog.types";
 import type { IMeta } from "@/types";
 import { BLOG_API } from "@/constants/api";
 import { useTableModals } from "@/hooks/table/useTableModals";
-import { getBlogColumns } from "./blogColumns";
+import { getBlogColumns } from "./blog.columns";
 import CustomTable from "@/components/data-display/table/CustomTable";
 import AddButton from "@/components/primitives/AddButton";
 import AddBlog from "./AddBlog";

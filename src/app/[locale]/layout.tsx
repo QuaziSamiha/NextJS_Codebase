@@ -7,10 +7,8 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
-// import QueryProvider from "@/providers/QueryProvider";
 import { ToastContainer } from "react-toastify";
 import { NextAuthProvider } from "@/providers/NextAuthProvider";
-import TanstackProvider from "@/providers/TanstackProvider";
 import QueryProvider from "@/providers/QueryProvider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 

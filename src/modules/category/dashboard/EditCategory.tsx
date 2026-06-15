@@ -14,7 +14,7 @@ import {
   updateCategorySchema,
 } from "../schemas/category.schema";
 import { toast } from "react-toastify";
-import { ICategory } from "../types/category.type";
+import { ICategory } from "../types/category.types";
 import { usePatch } from "@/hooks/api/usePatch";
 import { CATEGORY_API } from "@/constants/api";
 

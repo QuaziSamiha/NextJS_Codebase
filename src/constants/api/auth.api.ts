@@ -1,4 +1,4 @@
-import { v } from "./_version";
+import { v } from "./version";
 
 //* AUTH IS MUTATION-ONLY — NO QUERY KEYS NEEDED
 export const AUTH_API = {

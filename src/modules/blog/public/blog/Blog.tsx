@@ -1,10 +1,10 @@
-"use client";
+﻿"use client";
 
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import dayjs from "dayjs";
 import { useGetAll } from "@/hooks/api/useGetAll";
-import { IBlog } from "../../types/blog.type";
+import { IBlog } from "../../types/blog.types";
 import { BLOG_API } from "@/constants/api";
 
 const stripHtml = (html: string) =>
@@ -101,7 +101,7 @@ export default function Blog() {
                         "MMM DD, YYYY",
                       )}
                     </span>
-                    <span aria-hidden>·</span>
+                    <span aria-hidden>Â·</span>
                     <span>
                       {blog.totalComments > 0
                         ? `${blog.totalComments} Comments`
@@ -111,7 +111,7 @@ export default function Blog() {
 
                   <div className="flex items-center gap-1 text-sm font-semibold text-primary-600 translate-x-0 group-hover:translate-x-1 transition-transform duration-300">
                     <span>Read More</span>
-                    <span aria-hidden>→</span>
+                    <span aria-hidden>â†’</span>
                   </div>
                 </div>
               </div>

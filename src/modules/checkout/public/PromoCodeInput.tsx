@@ -1,10 +1,10 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { toast } from "react-toastify";
 import { FiCheckCircle, FiX } from "react-icons/fi";
 import { PROMO_CODES } from "../constants/checkout.constants";
-import { IPromoCode } from "../types/checkout.type";
+import { IPromoCode } from "../types/checkout.types";
 
 interface IProps {
   appliedPromo: IPromoCode | null;
@@ -65,7 +65,7 @@ export default function PromoCodeInput({
           <div className="flex items-center gap-2">
             <FiCheckCircle className="w-4 h-4 text-primary-600" />
             <span className="text-mauve-800 text-sm font-medium">
-              {appliedPromo.code} · {appliedPromo.label}
+              {appliedPromo.code} Â· {appliedPromo.label}
             </span>
           </div>
           <button

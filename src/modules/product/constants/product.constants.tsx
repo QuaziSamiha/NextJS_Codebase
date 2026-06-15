@@ -1,7 +1,7 @@
-import type { ITabContent, ITabList } from "@/types";
-import ProductAdditionalInformation from "../public/productDetails/ProductAdditionalInformation";
-import ProductDescription from "../public/productDetails/ProductDescription";
-import ProductReviews from "../public/productDetails/ProductReviews";
+﻿import type { ITabContent, ITabList } from "@/types";
+import ProductAdditionalInformation from "../public/product-details/ProductAdditionalInformation";
+import ProductDescription from "../public/product-details/ProductDescription";
+import ProductReviews from "../public/product-details/ProductReviews";
 
 export const PRODUCT_TYPE_OPTIONS = [
   { id: "SIMPLE", name: "Simple" },

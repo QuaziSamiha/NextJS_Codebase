@@ -1,8 +1,8 @@
-"use client";
+﻿"use client";
 
 import { useGet } from "@/hooks/api/useGet";
 import type { IGenericResponse } from "@/types";
-import { ICategory } from "../types/category.type";
+import { ICategory } from "../types/category.types";
 import { CATEGORY_API } from "@/constants/api";
 
 export function usePublicCategories() {

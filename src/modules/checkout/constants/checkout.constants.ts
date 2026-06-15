@@ -1,5 +1,5 @@
-import type { ISingleSelectOption } from "@/types";
-import { IPromoCode, PaymentMethod } from "../types/checkout.type";
+﻿import type { ISingleSelectOption } from "@/types";
+import { IPromoCode, PaymentMethod } from "../types/checkout.types";
 
 export const CHECKOUT_STATES: ISingleSelectOption[] = [
   { id: "bangkok", name: "Bangkok" },
@@ -51,6 +51,6 @@ export const PROMO_CODES: IPromoCode[] = [
     code: "HEALTH50",
     type: "FIXED",
     value: 50,
-    label: "฿50 off your order",
+    label: "à¸¿50 off your order",
   },
 ];

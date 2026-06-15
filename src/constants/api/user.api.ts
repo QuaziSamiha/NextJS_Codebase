@@ -1,4 +1,4 @@
-import { v } from "./_version";
+import { v } from "./version";
 
 export const USER_API = {
   paths: {

@@ -1,8 +1,8 @@
-"use client";
+﻿"use client";
 
 import { Control, FieldValues, Path, useController } from "react-hook-form";
 import { PAYMENT_METHODS } from "../constants/checkout.constants";
-import { PaymentMethod } from "../types/checkout.type";
+import { PaymentMethod } from "../types/checkout.types";
 
 interface IProps<T extends FieldValues> {
   name: Path<T>;

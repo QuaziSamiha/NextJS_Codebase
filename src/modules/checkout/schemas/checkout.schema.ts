@@ -1,5 +1,5 @@
-import { z } from "zod";
-import { PaymentMethod } from "../types/checkout.type";
+﻿import { z } from "zod";
+import { PaymentMethod } from "../types/checkout.types";
 
 export const checkoutSchema = z.object({
   firstName: z.string().min(1, "First name is required"),

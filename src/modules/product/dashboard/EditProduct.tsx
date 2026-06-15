@@ -18,7 +18,7 @@ import { usePatch } from "@/hooks/api/usePatch";
 import useAdminProduct from "../hooks/useAdminProduct";
 import { PRODUCT_API } from "@/constants/api";
 import { COMMON_STATUS_OPTIONS } from "@/constants/common.constants";
-import { IProduct } from "../types/product.type";
+import { IProduct } from "../types/product.types";
 import MultipleImageInput from "@/components/form/file-upload/MultipleMediaInput";
 import ProductVariation from "./ProductVariant";
 

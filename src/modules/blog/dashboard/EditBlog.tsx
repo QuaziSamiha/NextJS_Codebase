@@ -10,7 +10,7 @@ import { BlogFormData, blogSchema } from "../schemas/blog.schema";
 import { usePatch } from "@/hooks/api/usePatch";
 import { BLOG_API } from "@/constants/api";
 import { TextEditor } from "@/components/form/TextEditor";
-import { IBlog } from "../types/blog.type";
+import { IBlog } from "../types/blog.types";
 
 const BLOG_CATEGORY_OPTIONS = [
   { id: "Patient Stories", name: "Patient Stories" },

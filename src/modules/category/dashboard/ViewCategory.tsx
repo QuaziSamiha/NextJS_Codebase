@@ -1,8 +1,8 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import type { IModal } from "@/types";
-import { CategoryStatus, ICategory } from "../types/category.type";
+import { CategoryStatus, ICategory } from "../types/category.types";
 
 const statusStyles: Record<CategoryStatus, string> = {
   [CategoryStatus.ACTIVE]: "text-green-600 bg-green-100",
@@ -16,7 +16,7 @@ function Field({ label, value }: { label: string; value?: string | number | null
   return (
     <div className="flex flex-col gap-1">
       <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide">{label}</p>
-      <p className="text-sm text-slate-800">{value ?? <span className="text-slate-300">—</span>}</p>
+      <p className="text-sm text-slate-800">{value ?? <span className="text-slate-300">â€”</span>}</p>
     </div>
   );
 }

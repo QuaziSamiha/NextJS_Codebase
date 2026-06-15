@@ -1,8 +1,8 @@
-import { useGet } from "@/hooks/api/useGet";
+﻿import { useGet } from "@/hooks/api/useGet";
 import { useGetAll } from "@/hooks/api/useGetAll";
-import { IOptionCategory } from "@/modules/category/types/category.type";
+import { IOptionCategory } from "@/modules/category/types/category.types";
 import type { IQueryParams, IGenericResponse, IMeta } from "@/types";
-import { IProduct } from "../types/product.type";
+import { IProduct } from "../types/product.types";
 import { PRODUCT_API, CATEGORY_API } from "@/constants/api";
 
 export interface IProductOption {

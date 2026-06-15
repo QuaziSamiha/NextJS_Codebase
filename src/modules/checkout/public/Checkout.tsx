@@ -8,7 +8,7 @@ import { useRouter } from "@/i18n/navigation";
 
 import InputField from "@/components/form/InputField";
 import SingleSelectSearch from "@/components/form/SingleSelectSearch";
-import { useCart } from "@/components/features/cart/hooks/useCart";
+import { useCart } from "@/modules/cart/hooks/useCart";
 
 import {
   CHECKOUT_REGIONS,
@@ -18,7 +18,7 @@ import {
   CheckoutFormValues,
   checkoutSchema,
 } from "../schemas/checkout.schema";
-import { IPromoCode, PaymentMethod } from "../types/checkout.type";
+import { IPromoCode, PaymentMethod } from "../types/checkout.types";
 import CheckoutSummary from "./CheckoutSummary";
 import PaymentMethodSelector from "./PaymentMethodSelector";
 import PromoCodeInput from "./PromoCodeInput";

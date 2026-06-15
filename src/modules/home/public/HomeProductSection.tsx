@@ -1,8 +1,8 @@
-"use client";
+﻿"use client";
 
 import { Link } from "@/i18n/navigation";
 import ProductCard from "@/modules/product/public/product/ProductCard";
-import { IProduct } from "@/modules/product/types/product.type";
+import { IProduct } from "@/modules/product/types/product.types";
 import { useTranslations } from "next-intl";
 import ProductCardSkeleton from "./ProductCardSkeleton";
 

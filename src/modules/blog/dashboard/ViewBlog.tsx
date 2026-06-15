@@ -1,6 +1,6 @@
-"use client";
+﻿"use client";
 import type { IModal } from "@/types";
-import { IBlog } from "../types/blog.type";
+import { IBlog } from "../types/blog.types";
 import Image from "next/image";
 import dayjs from "dayjs";
 
@@ -43,7 +43,7 @@ export default function ViewBlog({
             <div className="grid grid-cols-2 gap-y-4 gap-x-8 text-sm pt-2">
               <div className="flex flex-col gap-1">
                 <span className="text-neutral-500 font-medium">Category</span>
-                <span className="text-slate-800 font-semibold">{data.blogCategory || "—"}</span>
+                <span className="text-slate-800 font-semibold">{data.blogCategory || "â€”"}</span>
               </div>
               <div className="flex flex-col gap-1">
                 <span className="text-neutral-500 font-medium">Status</span>

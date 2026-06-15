@@ -1,8 +1,8 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import type { IModal } from "@/types";
-import { IProduct, ProductStatus } from "../types/product.type";
+import { IProduct, ProductStatus } from "../types/product.types";
 
 const statusStyles: Record<string, string> = {
   [ProductStatus.ACTIVE]: "text-green-600 bg-green-100",
@@ -32,7 +32,7 @@ function Field({
       </p>
       <p className="text-sm text-slate-800">
         {value == null || value === "" ? (
-          <span className="text-slate-300">—</span>
+          <span className="text-slate-300">â€”</span>
         ) : typeof value === "boolean" ? (
           value ? "Yes" : "No"
         ) : (
@@ -183,11 +183,11 @@ export default function ViewProduct({ data, setOpen }: IModal) {
                   >
                     <td className="py-2 px-3 text-slate-700">{v.name}</td>
                     <td className="py-2 px-3 text-slate-600">
-                      {v.size ?? "—"}
+                      {v.size ?? "â€”"}
                     </td>
                     <td className="py-2 px-3 text-slate-700">{v.price}</td>
                     <td className="py-2 px-3 text-slate-700">
-                      {v.salePrice ?? "—"}
+                      {v.salePrice ?? "â€”"}
                     </td>
                     <td className="py-2 px-3 text-slate-600">
                       {v.quantity ?? 0}

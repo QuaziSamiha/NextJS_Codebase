@@ -2,7 +2,7 @@
 
 import { Link } from "@/i18n/navigation";
 import { useNavigationMetadata } from "@/hooks/useNavigationMetadata";
-import { DASHBOARD_LINKS } from "@/constants/navigation";
+import { DASHBOARD_LINKS } from "@/constants/navigation.constants";
 import type { IDashboardNavLink } from "@/types";
 
 export default function DashboardSidebar() {

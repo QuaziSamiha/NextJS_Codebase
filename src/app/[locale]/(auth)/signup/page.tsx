@@ -1,6 +1,6 @@
 
 import { APP_NAME } from "@/constants/common.constants";
-import SignUp from "@/modules/auth/components/signup/SignUp";
+import SignUp from "@/modules/auth/signup/SignUp";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

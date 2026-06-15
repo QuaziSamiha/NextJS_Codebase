@@ -4,7 +4,7 @@ import { cookieHelper } from "../utils/cookies.utils";
 import { ACCESS_TOKEN_KEY } from "@/modules/auth/constants/auth.constants";
 import type { IGenericErrorResponse } from "@/types";
 import { authService } from "@/modules/auth/services/auth.service";
-import { navigateToErrorPage } from "../utils/errorRouter";
+import { navigateToErrorPage } from "../utils/error.utils";
 
 //* INITIALIZE AXIOS WITH BASE CONFIGURATION
 const instance = axios.create({

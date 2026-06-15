@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
@@ -13,7 +13,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { useGetPublishedProducts } from "@/modules/product/hooks/usePublicProduct";
-import { IProduct, ProductType } from "@/modules/product/types/product.type";
+import { IProduct, ProductType } from "@/modules/product/types/product.types";
 
 const RECENT_KEY = "thp:recentSearches";
 const RECENT_MAX = 5;
@@ -309,15 +309,15 @@ function SearchResultRow({
           {showSale ? (
             <>
               <span className="text-sm font-semibold text-slate-900">
-                ฿{salePrice!.toFixed(2)}
+                à¸¿{salePrice!.toFixed(2)}
               </span>
               <span className="text-xs text-slate-400 line-through">
-                ฿{basePrice.toFixed(2)}
+                à¸¿{basePrice.toFixed(2)}
               </span>
             </>
           ) : (
             <span className="text-sm font-semibold text-slate-900">
-              ฿{basePrice.toFixed(2)}
+              à¸¿{basePrice.toFixed(2)}
             </span>
           )}
         </div>
