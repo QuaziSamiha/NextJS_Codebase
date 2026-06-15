@@ -4,16 +4,16 @@ import dynamic from "next/dynamic";
 import { APP_NAME } from "@/constants/common.constants";
 
 export const metadata: Metadata = {
-  title: `Orders | ${APP_NAME}`,
-  description: "Manage customer orders in Essence Lab.",
+  title: `Blog | ${APP_NAME}`,
+  description: "Manage blog posts in Essence Lab.",
 };
 
-const DynamicManageOrder = dynamic(
-  () => import("@/modules/order/dashboard/Order"),
+const DynamicManageBlog = dynamic(
+  () => import("@/modules/blog/admin/Blog"),
   {
     loading: () => <LoadingPage />,
   },
 );
-export default function ManageOrderPage() {
-  return <DynamicManageOrder />;
+export default function ManageBlogPage() {
+  return <DynamicManageBlog />;
 }

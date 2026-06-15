@@ -1,5 +1,5 @@
 
-import OTPVerification from "@/modules/auth/otp-verification/OtpVerification";
+import OTPVerification from "@/modules/auth/public/otp-verification/OtpVerification";
 import { Metadata } from "next";
 
 

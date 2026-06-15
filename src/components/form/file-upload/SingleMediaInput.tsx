@@ -8,7 +8,7 @@ import { Upload, X, ImageIcon, FileIcon } from "lucide-react";
 import { toast } from "react-toastify";
 import Image from "next/image";
 import type { IMediaInput, TImageInput } from "@/types";
-import { mediaHelpers } from "./helpers/mediaHelper";
+import { mediaHelpers } from "./helpers/media.helpers";
 
 //? Helper function to check if file is an image
 const isImageFile = (file: File): boolean => {

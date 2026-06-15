@@ -7,7 +7,7 @@ import {
   SortingState,
   useReactTable,
 } from "@tanstack/react-table";
-import Pagination from "./Pagination";
+import TablePagination from "./TablePagination";
 import TableSkeleton from "./TableSkeleton";
 import {
   LuArrowDown,
@@ -187,7 +187,7 @@ export default function CustomTable<T extends object>({
         </table>
       </section>
       {/* //? ============ PAGINATION ========== */}
-      <Pagination table={table} totalItems={totalItems} />
+      <TablePagination table={table} totalItems={totalItems} />
     </section>
   );
 }

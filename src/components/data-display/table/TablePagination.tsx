@@ -5,7 +5,7 @@ import { GrFormNext } from "react-icons/gr";
 import PaginationSkeleton from "./PaginationSkeleton";
 import type { ITablePagination } from "@/types";
 
-export default function Pagination<T extends object>({
+export default function TablePagination<T extends object>({
   table,
   totalItems,
   isLoading,

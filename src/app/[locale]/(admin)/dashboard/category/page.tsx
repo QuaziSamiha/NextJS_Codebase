@@ -4,16 +4,17 @@ import dynamic from "next/dynamic";
 import { APP_NAME } from "@/constants/common.constants";
 
 export const metadata: Metadata = {
-  title: `Users | ${APP_NAME}`,
-  description: "Manage user accounts in Essence Lab.",
+  title: `Category | ${APP_NAME}`,
+  description: "Manage product categories in Essence Lab.",
 };
 
-const DynamicManageUser = dynamic(
-  () => import("@/modules/user/dashboard/User"),
+const DynamicAdminCategory = dynamic(
+  () => import("@/modules/category/admin/Category"),
   {
     loading: () => <LoadingPage />,
-  },
+  }
 );
-export default function ManageUserPage() {
-  return <DynamicManageUser />;
+
+export default function AdminCategoryPage() {
+  return <DynamicAdminCategory />;
 }

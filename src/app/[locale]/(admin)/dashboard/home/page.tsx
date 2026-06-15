@@ -4,16 +4,16 @@ import dynamic from "next/dynamic";
 import { APP_NAME } from "@/constants/common.constants";
 
 export const metadata: Metadata = {
-  title: `Set Up | ${APP_NAME}`,
-  description: "Configure Essence Lab store settings.",
+  title: `Home | ${APP_NAME}`,
+  description: "Manage homepage content in Essence Lab.",
 };
 
-const DynamicManageSetUp = dynamic(
-  () => import("@/modules/setUp/SetUp"),
+const DynamicManageHome = dynamic(
+  () => import("@/modules/home/admin/Home"),
   {
     loading: () => <LoadingPage />,
   },
 );
-export default function ManageSetUpPage() {
-  return <DynamicManageSetUp />;
+export default function ManageHomePage() {
+  return <DynamicManageHome />;
 }

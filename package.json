@@ -5,9 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "dev:local": "node node_modules/dotenv-cli/cli.js -e .env.development.local -- next dev",
-    "dev:office": "node node_modules/dotenv-cli/cli.js -e .env.office -- next dev",
+    "dev:office": "node node_modules/dotenv-cli/cli.js -e .env.development.office -- next dev",
     "build": "next build",
-    "build:office": "node node_modules/dotenv-cli/cli.js -e .env.office -- next build",
+    "build:office": "node node_modules/dotenv-cli/cli.js -e .env.development.office -- next build",
     "start": "next start",
     "lint": "eslint"
   },

@@ -1,4 +1,4 @@
-import SignIn from "@/modules/auth/signin/SignIn";
+import SignIn from "@/modules/auth/public/signin/SignIn";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {

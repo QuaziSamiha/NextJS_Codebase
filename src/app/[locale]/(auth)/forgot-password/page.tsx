@@ -1,4 +1,4 @@
-import ForgotPassword from "@/modules/auth/forgot-password/ForgotPassword";
+import ForgotPassword from "@/modules/auth/public/forgot-password/ForgotPassword";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
