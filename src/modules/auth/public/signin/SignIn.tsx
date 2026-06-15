@@ -6,15 +6,15 @@ import { SubmitHandler, useForm } from "react-hook-form";
 import { signIn } from "next-auth/react";
 import { useSearchParams } from "next/navigation";
 import { FcGoogle } from "react-icons/fc";
-import { SignInFormValues, SignInSchema } from "../schemas/signin.schema";
+import { SignInFormValues, SignInSchema } from "../../schemas/signin.schema";
 import InputField from "@/components/form/InputField";
 import PasswordField from "@/components/form/PasswordField";
 import { Link, useRouter } from "@/i18n/navigation";
 import SubmitButton from "@/components/form/SubmitButton";
-import { useLogin } from "../hooks/useLogin";
-import { useSocialAuth } from "../hooks/useSocialAuth";
-import { getDecodedToken } from "../utils/jwt.utils";
-import type { IDecodedToken } from "../types/auth.types";
+import { useLogin } from "../../hooks/useLogin";
+import { useSocialAuth } from "../../hooks/useSocialAuth";
+import { getDecodedToken } from "../../utils/jwt.utils";
+import type { IDecodedToken } from "../../types/auth.types";
 
 export default function SignIn() {
   const t = useTranslations("Auth");

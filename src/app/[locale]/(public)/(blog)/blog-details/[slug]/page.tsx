@@ -1,5 +1,5 @@
 ﻿import LoadingPage from "@/components/feedback/loading/LoadingPage";
-import BlogDetails from "@/modules/blog/public/blogDetails/BlogDetails";
+import BlogDetails from "@/modules/blog/public/blog-details/BlogDetails";
 import { Suspense } from "react";
 
 export default function BlogDetailsPage() {

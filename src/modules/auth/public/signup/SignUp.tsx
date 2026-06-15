@@ -9,11 +9,11 @@ import InputField from "@/components/form/InputField";
 import PasswordField from "@/components/form/PasswordField";
 import SubmitButton from "@/components/form/SubmitButton";
 import { Link, useRouter } from "@/i18n/navigation";
-import { SignUpFormValues, signUpSchema } from "../schemas/signup.schema";
-import { useSignUp } from "../hooks/useSignUp";
-import { useSocialAuth } from "../hooks/useSocialAuth";
-import { getDecodedToken } from "../utils/jwt.utils";
-import type { IDecodedToken } from "../types/auth.types";
+import { SignUpFormValues, signUpSchema } from "../../schemas/signup.schema";
+import { useSignUp } from "../../hooks/useSignUp";
+import { useSocialAuth } from "../../hooks/useSocialAuth";
+import { getDecodedToken } from "../../utils/jwt.utils";
+import type { IDecodedToken } from "../../types/auth.types";
 
 export default function SignUp() {
   const t = useTranslations("Auth");

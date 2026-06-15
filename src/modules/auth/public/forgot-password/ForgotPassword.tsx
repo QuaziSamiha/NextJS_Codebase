@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import {
   ForgotPasswordFormValues,
   ForgotPasswordSchema,
-} from "../schemas/forgot-password.schema";
+} from "../../schemas/forgot-password.schema";
 import { SubmitHandler, useForm } from "react-hook-form";
 import InputField from "@/components/form/InputField";
 import { Link } from "@/i18n/navigation";
