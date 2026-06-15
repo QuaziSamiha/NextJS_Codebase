@@ -7,7 +7,7 @@ export default function AuthHeroPanel() {
   return (
     <div className="relative w-1/2 max-lg:hidden">
       <Image
-        src="/images/common/login.png"
+        src="/images/auth/auth-hero.png"
         fill
         alt={`${APP_NAME} Authentication`}
         priority

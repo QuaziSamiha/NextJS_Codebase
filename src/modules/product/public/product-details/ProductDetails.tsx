@@ -76,7 +76,7 @@ export default function product-details() {
 
   const wishlisted = product ? isInWishlist(product.id) : false;
   const primaryImageUrl =
-    primaryImage?.url ?? "/images/home/product-placeholder.png";
+    primaryImage?.url ?? "/images/ui/placeholders/product-placeholder.png";
 
   const handleAddToCart = () => {
     if (!product || isOutOfStock) return;

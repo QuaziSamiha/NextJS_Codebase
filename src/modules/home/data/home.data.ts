@@ -2,7 +2,7 @@ export const comboProducts = [
   {
     id: 1,
     name: "Digestive balance probiotics",
-    imageSrc: "/images/combo-product/combo-product1.png",
+    imageSrc: "/images/products/combo/combo-product-1.png",
     price: 250,
     discountPrice: 220,
     rating: 5,
@@ -10,7 +10,7 @@ export const comboProducts = [
   {
     id: 2,
     name: "Digestive balance probiotics",
-    imageSrc: "/images/combo-product/combo-product2.png",
+    imageSrc: "/images/products/combo/combo-product-2.png",
     price: 250,
     discountPrice: 220,
     rating: 5,
@@ -18,7 +18,7 @@ export const comboProducts = [
   {
     id: 3,
     name: "Digestive balance probiotics",
-    imageSrc: "/images/combo-product/combo-product3.png",
+    imageSrc: "/images/products/combo/combo-product-3.png",
     price: 250,
     discountPrice: 220,
     rating: 5,
@@ -26,7 +26,7 @@ export const comboProducts = [
   {
     id: 4,
     name: "Digestive balance probiotics",
-    imageSrc: "/images/combo-product/combo-product4.png",
+    imageSrc: "/images/products/combo/combo-product-4.png",
     price: 250,
     discountPrice: 220,
     rating: 5,
@@ -37,7 +37,7 @@ export const products = [
   {
     id: 1,
     name: "Digestive balance probiotics",
-    imageSrc: "/images/combo-product/combo-product1.png",
+    imageSrc: "/images/products/combo/combo-product-1.png",
     price: 250,
     discountPrice: 220,
     rating: 15,
@@ -45,7 +45,7 @@ export const products = [
   {
     id: 2,
     name: "Digestive balance probiotics",
-    imageSrc: "/images/combo-product/combo-product2.png",
+    imageSrc: "/images/products/combo/combo-product-2.png",
     price: 250,
     discountPrice: 220,
     rating: undefined,
@@ -53,7 +53,7 @@ export const products = [
   {
     id: 3,
     name: "Digestive balance probiotics",
-    imageSrc: "/images/combo-product/combo-product3.png",
+    imageSrc: "/images/products/combo/combo-product-3.png",
     price: 250,
     discountPrice: 220,
     rating: undefined,
@@ -61,7 +61,7 @@ export const products = [
   {
     id: 4,
     name: "Digestive balance probiotics",
-    imageSrc: "/images/combo-product/combo-product4.png",
+    imageSrc: "/images/products/combo/combo-product-4.png",
     price: 250,
     discountPrice: 220,
     rating: undefined,
@@ -72,7 +72,7 @@ export const bestProducts = [
   {
     id: 1,
     name: "Digestive balance probiotics",
-    imageSrc: "/images/combo-product/combo-product3.png",
+    imageSrc: "/images/products/combo/combo-product-3.png",
     price: 250,
     discountPrice: 220,
     rating: undefined,
@@ -80,7 +80,7 @@ export const bestProducts = [
   {
     id: 2,
     name: "Digestive balance probiotics",
-    imageSrc: "/images/combo-product/combo-product2.png",
+    imageSrc: "/images/products/combo/combo-product-2.png",
     price: 250,
     discountPrice: 220,
     rating: undefined,
@@ -88,7 +88,7 @@ export const bestProducts = [
   {
     id: 3,
     name: "Digestive balance probiotics",
-    imageSrc: "/images/combo-product/combo-product1.png",
+    imageSrc: "/images/products/combo/combo-product-1.png",
     price: 250,
     discountPrice: 220,
     rating: undefined,
@@ -96,7 +96,7 @@ export const bestProducts = [
   {
     id: 4,
     name: "Digestive balance probiotics",
-    imageSrc: "/images/combo-product/combo-product4.png",
+    imageSrc: "/images/products/combo/combo-product-4.png",
     price: 250,
     discountPrice: 220,
     rating: 15,
@@ -115,7 +115,7 @@ export const ourServices = [
 
 export const blogData = [
   {
-    imageSrc: "/images/blog/blog1.jpg",
+    imageSrc: "/images/blog/blog-1.jpg",
     blogCategory: "WELLNESS GUIDES",
     title:
       "How local drugstores are adapting to the rise in medical cannabi prescription",
@@ -123,7 +123,7 @@ export const blogData = [
     totalComments: 2,
   },
   {
-    imageSrc: "/images/blog/blog2.jpg",
+    imageSrc: "/images/blog/blog-2.jpg",
     blogCategory: "PATIENT STORIES",
     title:
       "Understanding proper dosage and safety guidelines when using medical cannabis",
@@ -131,7 +131,7 @@ export const blogData = [
     totalComments: 0,
   },
   {
-    imageSrc: "/images/blog/blog3.jpg",
+    imageSrc: "/images/blog/blog-3.jpg",
     blogCategory: "PRODUCT REVIEWS",
     title:
       "Potential risks and benefits of combining medical weed with prescription drugs",
@@ -139,7 +139,7 @@ export const blogData = [
     totalComments: 2,
   },
   {
-    imageSrc: "/images/blog/blog4.jpg",
+    imageSrc: "/images/blog/blog-4.jpg",
     blogCategory: "PRODUCT REVIEWS",
     title:
       "How pharmacists expertly guide patients through medical cannabis options",
@@ -151,7 +151,7 @@ export const blogData = [
 export const testimonials = [
   {
     ratings: 4,
-    imageSrc: "/images/home/female-doctor.png",
+    imageSrc: "/images/ui/avatars/female-doctor.png",
     description:
       "Chemist's approach is honest and focused on patients. Their help with my meds and advice on wellness has made real impact on my life. Their help with my meds and advice on wellness has made real impact.",
     name: "Dr. Kavitra Thani",
@@ -159,7 +159,7 @@ export const testimonials = [
   },
   {
     ratings: 4,
-    imageSrc: "/images/home/feedback1.jpg",
+    imageSrc: "/images/ui/avatars/feedback-1.jpg",
     description:
       "Chemist's approach is honest and focused on patients. Their help with my meds and advice on wellness has made real impact on my life.",
     name: "Somchai Rakdee",
@@ -167,7 +167,7 @@ export const testimonials = [
   },
   {
     ratings: 5,
-    imageSrc: "/images/home/feedback2.png",
+    imageSrc: "/images/ui/avatars/feedback-2.png",
     description:
       "Chemist made my experience simple from start to end. Their team gave me support and clear advice on what I needed. I trust their care.",
     name: "Daniel Reeves",
@@ -175,7 +175,7 @@ export const testimonials = [
   },
   {
     ratings: 5,
-    imageSrc: "/images/home/feedback3.jpg",
+    imageSrc: "/images/ui/avatars/feedback-3.jpg",
     description:
       "Chemist guided me through my options and helped me find relief. Their caring staff listened and made the whole process much easier.",
     name: "Anan Srisai",
@@ -183,7 +183,7 @@ export const testimonials = [
   },
   {
     ratings: 4.5,
-    imageSrc: "/images/home/feedback4.jpg",
+    imageSrc: "/images/ui/avatars/feedback-4.jpg",
     description:
       "Chemist's approach is honest and focused on patients. Their help with my meds and advice on wellness has made real impact on my life.",
     name: "Sophie Ellis",
@@ -193,17 +193,17 @@ export const testimonials = [
 
 export const categories = [
   {
-    imageSrc: "/images/home/category1.png",
+    imageSrc: "/images/categories/category-1.png",
     name: "Beauty & Anti-Aging",
     link: "/product/",
   },
   {
-    imageSrc: "/images/home/category2.png",
+    imageSrc: "/images/categories/category-2.png",
     name: "Basic Health & Immunity",
     link: "/product/",
   },
   {
-    imageSrc: "/images/home/category3.png",
+    imageSrc: "/images/categories/category-3.png",
     name: "Targeted Health",
     link: "/",
   },

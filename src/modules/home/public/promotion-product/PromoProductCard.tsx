@@ -22,7 +22,7 @@ export default function PromoProductCard() {
         </div>
         <div>
           <Image
-            src="/images/home/promo-product1.png"
+            src="/images/home/promo-product-1.png"
             alt="Promotion Product"
             width={204}
             height={290}

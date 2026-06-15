@@ -6,7 +6,7 @@ const reviews = [
     id: 1,
     name: "Somchai Rakdee",
     date: "Nov 27, 2025",
-    avatar: "/images/home/feedback1.jpg",
+    avatar: "/images/ui/avatars/feedback-1.jpg",
     rating: 5,
     comment:
       "I've been taking the Build Biotin Hair & Skin Gummies for a few weeks now, and I'm honestly impressed. My hair feels stronger, looks shinier, and I've noticed less breakage when brushing. My skin also looks a bit smoother and brighter. The best part? They taste amazing — it actually feels like a treat instead of a supplement. Super easy to take daily, and I'm definitely sticking with them!",
@@ -15,7 +15,7 @@ const reviews = [
     id: 2,
     name: "Sophie Ellis",
     date: "Nov 27, 2025",
-    avatar: "/images/home/feedback1.jpg", // Ensure you have a second image or reuse the first
+    avatar: "/images/ui/avatars/feedback-1.jpg", // Ensure you have a second image or reuse the first
     rating: 5,
     comment:
       "I've been taking the Build Biotin Hair & Skin Gummies for a few weeks now, and I'm honestly impressed. My hair feels stronger, looks shinier, and I've noticed less breakage when brushing. My skin also looks a bit smoother and brighter. The best part? They taste amazing — it actually feels like a treat instead of a supplement. Super easy to take daily, and I'm definitely sticking with them!",
@@ -82,7 +82,7 @@ export default function ProductReviews() {
 //       <div className="flex items-start gap-2">
 //         <div>
 //           <Image
-//             src={"/images/home/feedback1.jpg"}
+//             src={"/images/ui/avatars/feedback-1.jpg"}
 //             alt="review"
 //             width={241}
 //             height={245}
@@ -109,7 +109,7 @@ export default function ProductReviews() {
 //       <div className="flex items-start gap-2">
 //         <div>
 //           <Image
-//             src={"/images/home/feedback1.jpg"}
+//             src={"/images/ui/avatars/feedback-1.jpg"}
 //             alt="review"
 //             width={241}
 //             height={245}

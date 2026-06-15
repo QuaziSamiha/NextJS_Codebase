@@ -10,7 +10,7 @@ export default function ProfilePhoto() {
         <div className="flex items-center gap-6">
           <div className="relative w-20 h-20 md:w-24 md:h-24">
             <Image
-              src="/images/home/feedback1.jpg" // Replace with dynamic user image
+              src="/images/ui/avatars/feedback-1.jpg" // Replace with dynamic user image
               alt="Profile"
               fill
               className="rounded-full object-cover border-2 border-slate-50"

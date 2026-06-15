@@ -19,7 +19,7 @@ export default function Hero() {
 
       <div className="absolute inset-0 w-full h-full">
         <Image
-          src="/images/home/hero1.png"
+          src="/images/home/hero.png"
           alt="Hero background"
           fill
           priority

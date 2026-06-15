@@ -10,7 +10,7 @@ interface IProps {
   isLoading?: boolean;
 }
 
-const PLACEHOLDER_IMAGE = "/images/home/product-placeholder.png";
+const PLACEHOLDER_IMAGE = "/images/ui/placeholders/product-placeholder.png";
 
 export default function HomeCategories({ categories, isLoading }: IProps) {
   const t = useTranslations("Home.categories");

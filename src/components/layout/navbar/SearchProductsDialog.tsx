@@ -264,7 +264,7 @@ function SearchResultRow({
 }) {
   const primaryImage =
     product.images?.find((img) => img.isPrimary) ?? product.images?.[0];
-  const imageUrl = primaryImage?.url ?? "/images/home/product-placeholder.png";
+  const imageUrl = primaryImage?.url ?? "/images/ui/placeholders/product-placeholder.png";
 
   const defaultVariant =
     product.variants?.find((v) => v.isDefault) ?? product.variants?.[0];

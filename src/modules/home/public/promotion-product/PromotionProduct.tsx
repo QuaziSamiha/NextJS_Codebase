@@ -4,7 +4,7 @@ import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 
-export default function promotion-product() {
+export default function PromotionProduct() {
   const t = useTranslations("Home.promo");
   return (
     <section className="w-full">
@@ -39,7 +39,7 @@ export default function promotion-product() {
             {/* Image */}
             <div className="relative w-full sm:w-1/2 h-[240px] sm:h-[280px] lg:h-[320px]">
               <Image
-                src="/images/home/promo-product1.png"
+                src="/images/home/promo-product-1.png"
                 alt="Promotion Product"
                 fill
                 className="object-contain object-center group-hover:scale-110 transition-transform duration-700 ease-out drop-shadow-xl"
@@ -78,7 +78,7 @@ export default function promotion-product() {
             {/* Image */}
             <div className="relative w-full sm:w-1/2 h-[240px] sm:h-[280px] lg:h-[320px]">
               <Image
-                src="/images/home/promo-product2.png"
+                src="/images/home/promo-product-2.png"
                 alt="Promotion Product"
                 fill
                 className="object-contain object-center group-hover:scale-110 transition-transform duration-700 ease-out drop-shadow-xl"
