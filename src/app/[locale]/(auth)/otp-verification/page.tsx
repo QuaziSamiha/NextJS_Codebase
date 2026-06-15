@@ -4,8 +4,8 @@ import { Metadata } from "next";
 
 
 export const metadata: Metadata = {
-  title: "OTP Verification | Essence Lab",
-  description: "OTP Verification at Essence Lab",
+  title: "OTP Verification | App Name",
+  description: "OTP Verification at App Name",
 };
 
 export default function OtpVerificationPage() {

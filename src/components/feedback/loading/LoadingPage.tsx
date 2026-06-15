@@ -10,7 +10,7 @@ interface LoadingPageProps {
 }
 
 const LoadingPage = ({
-  message = "Loading Essence Labs...",
+  message = "Loading App Names...",
   className,
   fullPage = true,
 }: LoadingPageProps) => {

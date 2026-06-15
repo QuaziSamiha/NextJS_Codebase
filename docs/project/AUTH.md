@@ -713,8 +713,8 @@ import type { Metadata } from "next";
 import SignUp from "@/modules/auth/components/signup/SignUp";
 
 export const metadata: Metadata = {
-  title: "Sign Up | Essence Lab",
-  description: "Create your Essence Lab account to access science-backed healthcare products.",
+  title: "Sign Up | App Name",
+  description: "Create your App Name account to access science-backed healthcare products.",
 };
 
 export default function SignUpPage() {
@@ -778,8 +778,8 @@ The auth `layout.tsx` defines fallback metadata:
 ```typescript
 // layout.tsx — fallback for any auth page that forgets to set metadata
 export const metadata: Metadata = {
-  title: "Auth | Essence Lab",
-  description: "Secure access to Essence Lab e-commerce.",
+  title: "Auth | App Name",
+  description: "Secure access to App Name e-commerce.",
 };
 ```
 
@@ -787,11 +787,11 @@ Each page overrides this with its own specific title and description. Next.js me
 
 | Page | Title in browser tab |
 |---|---|
-| `/signup` | Sign Up \| Essence Lab |
-| `/signin` | Sign In \| Essence Lab |
-| `/forgot-password` | Forgot Password \| Essence Lab |
-| `/otp-verification` | OTP Verification \| Essence Lab |
-| Any future page without metadata | Auth \| Essence Lab ← fallback from layout |
+| `/signup` | Sign Up \| App Name |
+| `/signin` | Sign In \| App Name |
+| `/forgot-password` | Forgot Password \| App Name |
+| `/otp-verification` | OTP Verification \| App Name |
+| Any future page without metadata | Auth \| App Name ← fallback from layout |
 
 ### When This Pattern Would Change
 

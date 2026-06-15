@@ -1,7 +1,7 @@
 import { env } from "@/config/env.config";
 import { REFRESH_TOKEN_KEY } from "@/modules/auth/constants/auth.constants";
 import { cookieHelper } from "@/lib/utils/cookies.utils";
-import { axiosInstance } from "@/lib/axios/axiosInstance";
+import { axiosInstance } from "@/lib/axios/axios.instance";
 import axios from "axios";
 import type { IGenericResponse } from "@/types";
 import type {

@@ -6,7 +6,7 @@ import { APP_NAME } from "@/constants/common.constants";
 
 export const metadata: Metadata = {
   title: `Checkout | ${APP_NAME}`,
-  description: "Complete your Essence Lab order securely.",
+  description: "Complete your App Name order securely.",
 };
 
 export default function CheckoutPage() {

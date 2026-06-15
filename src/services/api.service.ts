@@ -1,4 +1,4 @@
-import { axiosInstance } from "@/lib/axios/axiosInstance";
+import { axiosInstance } from "@/lib/axios/axios.instance";
 
 type HttpMethod = "POST" | "PATCH" | "PUT" | "DELETE";
 

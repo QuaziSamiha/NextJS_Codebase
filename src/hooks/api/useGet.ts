@@ -1,4 +1,4 @@
-import { axiosInstance } from "@/lib/axios/axiosInstance";
+import { axiosInstance } from "@/lib/axios/axios.instance";
 import { navigateToErrorPage } from "@/lib/utils/error.utils";
 import type { IGenericErrorResponse } from "@/types";
 import { QueryKey, useQuery, UseQueryOptions } from "@tanstack/react-query";

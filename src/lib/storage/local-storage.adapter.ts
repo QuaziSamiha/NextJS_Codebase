@@ -1,4 +1,4 @@
-import type { IStorageAdapter } from "./storage.interface";
+import type { IStorageAdapter } from "./storage.types";
 
 export class LocalStorageAdapter<T> implements IStorageAdapter<T> {
   //* key   — THE localStorage KEY (e.g. "thp:cart"). PREFIX "thp:" NAMESPACES IT TO THIS

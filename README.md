@@ -1,4 +1,4 @@
-# Essence Lab
+# Application Name
 
 ---
 

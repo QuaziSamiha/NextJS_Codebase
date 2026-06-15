@@ -1,6 +1,6 @@
 "use client";
 
-import { useNavigationMetadata } from "@/hooks/useNavigationMetadata";
+import { useNavigationMetadata } from "@/hooks/navigation/useNavigationMetadata";
 import { Link, useRouter } from "@/i18n/navigation";
 import { authService } from "@/modules/auth/services/auth.service";
 import { BsBox } from "react-icons/bs";

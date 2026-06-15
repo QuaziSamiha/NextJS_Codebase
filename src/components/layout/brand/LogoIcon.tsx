@@ -13,7 +13,7 @@ export default function LogoIcon({ className }: LogoIconProps) {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={cn("w-11 h-11 shrink-0", className)}
-      aria-label="Essence Lab"
+      aria-label="App Name"
     >
       <circle cx="22" cy="22" r="20" stroke="currentColor" strokeWidth="0.5" strokeOpacity="0.25" />
       <rect x="18" y="4" width="8" height="6" rx="1.5" fill="currentColor" />

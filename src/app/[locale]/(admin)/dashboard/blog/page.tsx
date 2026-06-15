@@ -5,7 +5,7 @@ import { APP_NAME } from "@/constants/common.constants";
 
 export const metadata: Metadata = {
   title: `Blog | ${APP_NAME}`,
-  description: "Manage blog posts in Essence Lab.",
+  description: "Manage blog posts in App Name.",
 };
 
 const DynamicManageBlog = dynamic(

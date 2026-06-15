@@ -39,7 +39,7 @@
 //*   };
 //* ─────────────────────────────────────────────────────────────────────────────
 
-import type { IStorageAdapter } from "./storage.interface";
+import type { IStorageAdapter } from "./storage.types";
 
 export class SessionStorageAdapter<T> implements IStorageAdapter<T> {
   //* key         — THE sessionStorage KEY (e.g. "thp:draft"). PREFIX "thp:" NAMESPACES IT TO THIS

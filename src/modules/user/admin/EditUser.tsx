@@ -23,7 +23,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
-import { axiosInstance } from "@/lib/axios/axiosInstance";
+import { axiosInstance } from "@/lib/axios/axios.instance";
 import type { IModal } from "@/types";
 import type { IAdminUser, IUpdateUserPayload } from "../types/user.types";
 

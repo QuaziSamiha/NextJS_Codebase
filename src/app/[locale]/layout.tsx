@@ -20,7 +20,7 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   title: APP_NAME,
-  description: "Premium fragrances and beauty products by Essence Lab.",
+  description: "Premium fragrances and beauty products by App Name.",
 };
 
 export default async function RootLayout({

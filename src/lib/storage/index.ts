@@ -1,6 +1,6 @@
-export type { IStorageAdapter } from "./storage.interface";
-export { LocalStorageAdapter } from "./localStorage.adapter";
-export { SessionStorageAdapter } from "./sessionStorage.adapter";
+export type { IStorageAdapter } from "./storage.types";
+export { LocalStorageAdapter } from "./local-storage.adapter";
+export { SessionStorageAdapter } from "./session-storage.adapter";
 export { CookieAdapter }        from "./cookie.adapter";
 
 //* ─────────────────────────────────────────────────────────────────────────────
@@ -9,7 +9,7 @@ export { CookieAdapter }        from "./cookie.adapter";
 //*   ALL CONSUMERS IMPORT FROM "@/lib/storage" — NEVER FROM INTERNAL FILE PATHS.
 //*
 //* WORKFLOW
-//*   INTERNAL FILES (storage.interface.ts, localStorage.adapter.ts) ARE PRIVATE.
+//*   INTERNAL FILES (storage.types.ts, local-storage.adapter.ts) ARE PRIVATE.
 //*   THIS BARREL RE-EXPORTS ONLY WHAT EXTERNAL CODE IS ALLOWED TO USE.
 //*   WHEN AN INTERNAL FILE IS RENAMED, SPLIT, OR MOVED, ONLY THIS FILE CHANGES —
 //*   EVERY CONSUMER IMPORT STAYS VALID WITHOUT A SINGLE EDIT ELSEWHERE.
@@ -17,8 +17,8 @@ export { CookieAdapter }        from "./cookie.adapter";
 //* USE CASES
 //*   CORRECT   → import { LocalStorageAdapter }        from "@/lib/storage"
 //*   CORRECT   → import type { IStorageAdapter }       from "@/lib/storage"
-//*   INCORRECT → import { LocalStorageAdapter }        from "@/lib/storage/localStorage.adapter"
-//*   INCORRECT → import type { IStorageAdapter }       from "@/lib/storage/storage.interface"
+//*   INCORRECT → import { LocalStorageAdapter }        from "@/lib/storage/local-storage.adapter"
+//*   INCORRECT → import type { IStorageAdapter }       from "@/lib/storage/storage.types"
 //*   DIRECT INTERNAL IMPORTS COUPLE CONSUMERS TO FILE STRUCTURE AND BREAK ON REFACTORS.
 //*
 //* HOW TO USE IN THE CODEBASE

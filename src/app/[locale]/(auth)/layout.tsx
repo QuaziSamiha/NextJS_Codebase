@@ -6,7 +6,7 @@ import { APP_NAME } from "@/constants/common.constants";
 
 export const metadata: Metadata = {
   title: `Auth | ${APP_NAME}`,
-  description: "Secure access to your Essence Lab account.",
+  description: "Secure access to your App Name account.",
 };
 
 export default function AuthLayout({

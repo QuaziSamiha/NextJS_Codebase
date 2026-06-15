@@ -1,7 +1,7 @@
 "use client";
 
 import { Link } from "@/i18n/navigation";
-import { useNavigationMetadata } from "@/hooks/useNavigationMetadata";
+import { useNavigationMetadata } from "@/hooks/navigation/useNavigationMetadata";
 import { DASHBOARD_LINKS } from "@/constants/navigation.constants";
 import type { IDashboardNavLink } from "@/types";
 

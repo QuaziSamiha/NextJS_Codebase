@@ -1,4 +1,4 @@
-import { axiosInstance } from "@/lib/axios/axiosInstance";
+import { axiosInstance } from "@/lib/axios/axios.instance";
 import type { IGenericErrorResponse } from "@/types";
 import { QueryKey, useQuery, UseQueryOptions } from "@tanstack/react-query";
 import { toast } from "react-toastify";
@@ -47,7 +47,7 @@ export const useGetAll = <T>(
   });
 };
 
-// import { axiosInstance } from "@/lib/axios/axiosInstance";
+// import { axiosInstance } from "@/lib/axios/axios.instance";
 // import type { IGenericErrorResponse } from "@/types";
 // import { QueryKey, useQuery, UseQueryOptions } from "@tanstack/react-query";
 // import { toast } from "react-toastify";

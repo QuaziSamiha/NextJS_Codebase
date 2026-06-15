@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import UserAccountDropdown from "@/components/primitives/UserAccountDropdown";
 import LanguageSwitcher from "./LanguageSwitcher";
 import SearchProductsDialog from "./SearchProductsDialog";
-import { useNavigationMetadata } from "@/hooks/useNavigationMetadata";
+import { useNavigationMetadata } from "@/hooks/navigation/useNavigationMetadata";
 import { NAV_LINKS } from "@/constants/navigation.constants";
 import { useUser } from "@/modules/user/hooks/useUser";
 import { useWishlist } from "@/features/wishlist/hooks/useWishlist";

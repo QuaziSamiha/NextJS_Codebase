@@ -39,10 +39,10 @@ Developer should stick with **`decodedToken`** (using the library) because it ha
 
 ### Where to keep this file
 
-To keep your **Essence Lab** architecture clean, move this to:
+To keep your **App Name** architecture clean, move this to:
 **`src/modules/auth/services/jwt.ts`** or **`src/modules/auth/utils/jwt.ts`**.
 
-For a senior-level architecture like the one you are building for **Essence Lab**, **`src/modules/auth/utils/jwt.ts`** is the better choice.
+For a senior-level architecture like the one you are building for **App Name**, **`src/modules/auth/utils/jwt.ts`** is the better choice.
 
 Here is the architectural reasoning to help you decide:
 
@@ -75,7 +75,7 @@ src/modules/auth/
 #### Why this is "Senior" level:
 
 - **Separation of Concerns:** You’ve separated constants, UI logic (hooks), business logic (services), and helper logic (utils).
-- **Scalability:** When you add **Natura Care** or more features to **Essence Lab**, any new developer can find exactly what they need in seconds.
+- **Scalability:** When you add **Natura Care** or more features to **App Name**, any new developer can find exactly what they need in seconds.
 - **Testability:** Pure functions in `/utils` are the easiest parts of a codebase to write unit tests for.
 
 

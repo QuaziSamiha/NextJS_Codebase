@@ -45,7 +45,7 @@
 //*   };
 //* ─────────────────────────────────────────────────────────────────────────────
 
-import type { IStorageAdapter } from "./storage.interface";
+import type { IStorageAdapter } from "./storage.types";
 
 //* 7 DAYS IN SECONDS — REASONABLE DEFAULT FOR PREFERENCE-LEVEL DATA.
 const DEFAULT_MAX_AGE = 60 * 60 * 24 * 7;

@@ -1,6 +1,6 @@
 # Phase 1 — Full Codebase Audit Report
 
-**Project:** Essence Lab / Thai Health Products (THP)
+**Project:** App Name / Thai Health Products (THP)
 **Audit Date:** 2026-06-08
 **Stack:** Next.js 16 · React 19 · TypeScript (strict) · TanStack Query · Axios · NextAuth · next-intl · Tailwind CSS v4 · shadcn/ui · Zod · React Hook Form
 

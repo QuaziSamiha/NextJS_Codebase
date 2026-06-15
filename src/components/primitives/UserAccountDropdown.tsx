@@ -14,7 +14,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { MdOutlineDashboardCustomize } from "react-icons/md";
 
 import { LuUser } from "react-icons/lu"; // Your original icon
-import { useNavigationMetadata } from "@/hooks/useNavigationMetadata";
+import { useNavigationMetadata } from "@/hooks/navigation/useNavigationMetadata";
 import { useUser } from "@/modules/user/hooks/useUser";
 import { authService } from "@/modules/auth/services/auth.service";
 import { formatEnumString } from "@/lib/utils/string.utils";

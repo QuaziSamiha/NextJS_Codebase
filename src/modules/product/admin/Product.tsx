@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
-import { axiosInstance } from "@/lib/axios/axiosInstance";
+import { axiosInstance } from "@/lib/axios/axios.instance";
 import { useTableModals } from "@/hooks/table/useTableModals";
 import CustomTable from "@/components/data-display/table/CustomTable";
 import AddButton from "@/components/primitives/AddButton";

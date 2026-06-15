@@ -1,2 +1,2 @@
-export * from "./classes";
+export * from "./error.classes";
 export * from "./codes.types";

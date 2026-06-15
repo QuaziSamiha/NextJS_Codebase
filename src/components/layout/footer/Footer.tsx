@@ -38,7 +38,7 @@ export default async function Footer() {
               <div className="flex items-center lg:gap-2 xl:gap-6">
                 <LogoIcon className="w-20 h-20 text-slate-800" />
                 <p className="text-slate-800 text-2xl font-semibold">
-                  Essence Lab
+                  App Name
                 </p>
               </div>
               <p className="text-sm text-slate-800 xl:w-[75%]">

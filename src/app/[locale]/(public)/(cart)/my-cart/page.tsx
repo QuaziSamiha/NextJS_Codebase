@@ -6,7 +6,7 @@ import { APP_NAME } from "@/constants/common.constants";
 
 export const metadata: Metadata = {
   title: `My Cart | ${APP_NAME}`,
-  description: "Review and manage items in your Essence Lab cart.",
+  description: "Review and manage items in your App Name cart.",
 };
 
 export default function MyCartPage() {
