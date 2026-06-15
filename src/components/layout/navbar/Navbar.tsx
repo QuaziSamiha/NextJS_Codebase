@@ -14,8 +14,8 @@ import SearchProductsDialog from "./SearchProductsDialog";
 import { useNavigationMetadata } from "@/hooks/useNavigationMetadata";
 import { NAV_LINKS } from "@/constants/navigation.constants";
 import { useUser } from "@/modules/user/hooks/useUser";
-import { useWishlist } from "@/modules/wishlist/hooks/useWishlist";
-import { useCart } from "@/modules/cart/hooks/useCart";
+import { useWishlist } from "@/features/wishlist/hooks/useWishlist";
+import { useCart } from "@/features/cart/hooks/useCart";
 import LogoIcon from "@/components/layout/brand/LogoIcon";
 
 //* EMPTY SUBSCRIBE — REQUIRED BY useSyncExternalStore TO DETECT CLIENT HYDRATION WITHOUT useState/useEffect

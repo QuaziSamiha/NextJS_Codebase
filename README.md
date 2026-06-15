@@ -1,7 +1,5 @@
 # Essence Lab
 
-Thai health products e-commerce platform — customer storefront + admin dashboard.
-
 ---
 
 ## Tech Stack
@@ -15,7 +13,7 @@ Thai health products e-commerce platform — customer storefront + admin dashboa
 | Tables | TanStack Table v8 |
 | HTTP Client | Axios |
 | Auth | NextAuth v4 + NestJS JWT (dual-token) |
-| i18n | next-intl v4 (EN / TH) |
+| i18n | next-intl v4 |
 | Forms | React Hook Form + Zod |
 | UI Primitives | shadcn/ui + Radix UI |
 | Icons | Lucide React |
@@ -46,7 +44,7 @@ Copy the appropriate env file before starting:
 |---|---|
 | `.env.development` | Shared dev config — standard localhost setup |
 | `.env.development.local` | Personal local override — not committed |
-| `.env.development.office` | Office/internal network — API at `192.168.100.242:5001` |
+| `.env.development.office` | Office/internal network — points to internal API server |
 | `.env.production` | Production — loaded automatically by Next.js |
 
 See [Environment File Guide](./docs/architecture/ENV_FILE.md) for variable reference and how to add new variables.
@@ -81,7 +79,7 @@ src/
 │       ├── (public)/     Public storefront — products, blog, cart
 │       └── (error-pages)/  Error pages — 401, 403, 404, 429, 500, 503
 ├── components/           Shared UI components
-├── modules/              Domain modules (auth, product, user, blog, …)
+├── modules/              API-backed domain modules (auth, product, user, blog, …)
 │   └── <module>/
 │       ├── public/       Customer-facing views
 │       ├── admin/        Admin-facing views
@@ -89,13 +87,18 @@ src/
 │       ├── types/
 │       ├── schemas/
 │       └── services/
+├── features/             Client-only features — no backend module (cart, wishlist, checkout)
+│   └── <feature>/
+│       ├── public/       Feature views
+│       ├── hooks/
+│       └── types/
 ├── constants/            App-wide constants and API path registry
 ├── hooks/                Shared React hooks
 ├── lib/                  Third-party client setup (axios, storage adapters)
 ├── config/               Typed environment variable access (T3 Env)
 ├── types/                Shared TypeScript types
 ├── i18n/                 next-intl routing config
-├── messages/             Translation files (en.json, th.json)
+├── messages/             Translation files per locale
 ├── providers/            React context providers
 └── proxy.ts              Auth + i18n middleware (Next.js 16)
 ```

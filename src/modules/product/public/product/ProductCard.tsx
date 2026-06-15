@@ -6,8 +6,8 @@ import { MouseEvent } from "react";
 import { toast } from "react-toastify";
 import { CgShoppingCart } from "react-icons/cg";
 import { GoHeart, GoHeartFill, GoStarFill } from "react-icons/go";
-import { useWishlist } from "@/modules/wishlist/hooks/useWishlist";
-import { useCart } from "@/modules/cart/hooks/useCart";
+import { useWishlist } from "@/features/wishlist/hooks/useWishlist";
+import { useCart } from "@/features/cart/hooks/useCart";
 import { IProduct, ProductType, StockStatus } from "../../types/product.types";
 
 interface IProps {

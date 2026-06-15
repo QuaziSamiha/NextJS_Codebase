@@ -8,7 +8,7 @@ import { useRouter } from "@/i18n/navigation";
 
 import InputField from "@/components/form/InputField";
 import SingleSelectSearch from "@/components/form/SingleSelectSearch";
-import { useCart } from "@/modules/cart/hooks/useCart";
+import { useCart } from "@/features/cart/hooks/useCart";
 
 import {
   CHECKOUT_REGIONS,
