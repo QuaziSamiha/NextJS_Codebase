@@ -1,23 +1,40 @@
-﻿"use client";
+"use client";
 
 import Image from "next/image";
 import dayjs from "dayjs";
 import { useParams } from "next/navigation";
-import { useGetAll } from "@/hooks/api/useGetAll";
+import { useQuery } from "@tanstack/react-query";
 import { IBlog } from "../../types/blog.types";
 import RelatedBlogs from "./RelatedBlog";
-import { BLOG_API } from "@/constants/api";
+import { MOCK_BLOGS } from "@/mocks/data/blog.mock";
 
-export default function blog-details() {
+export default function BlogDetails() {
   const { slug } = useParams<{ slug: string }>();
 
-  const { data, isLoading } = useGetAll<{ data: IBlog }>(
-    BLOG_API.paths.BY_SLUG(slug),
-    BLOG_API.keys.BY_SLUG(slug),
-    undefined,
-    undefined,
-    Boolean(slug),
-  );
+  //* ─── MOCK MODE ─────────────────────────────────────────────────────────────
+  //* TO SWITCH TO REAL API: delete this useQuery block and uncomment the
+  //* useGetAll call below.
+  //* ───────────────────────────────────────────────────────────────────────────
+  const { data, isLoading } = useQuery<{ data: IBlog }>({
+    queryKey: ["blogBySlug", slug],
+    queryFn: () =>
+      Promise.resolve({
+        data: MOCK_BLOGS.find((b) => b.slug === slug) ?? MOCK_BLOGS[0],
+      }),
+    enabled: Boolean(slug),
+  });
+
+  //* ─── REAL API — uncomment when backend is available ─────────────────────
+  // import { useGetAll } from "@/hooks/api/useGetAll";
+  // import { BLOG_API } from "@/constants/api";
+  // const { data, isLoading } = useGetAll<{ data: IBlog }>(
+  //   BLOG_API.paths.BY_SLUG(slug),
+  //   [...BLOG_API.keys.BY_SLUG(slug)],
+  //   undefined,
+  //   undefined,
+  //   Boolean(slug),
+  // );
+  //* ───────────────────────────────────────────────────────────────────────────
 
   const blog = data?.data;
 
@@ -61,11 +78,9 @@ export default function blog-details() {
           </h1>
           <div className="flex items-center gap-2 text-slate-400 text-sm font-medium uppercase tracking-wide">
             <span>
-              {dayjs(blog.publishedAt ?? blog.createdAt).format(
-                "MMM DD, YYYY",
-              )}
+              {dayjs(blog.publishedAt ?? blog.createdAt).format("MMM DD, YYYY")}
             </span>
-            <span>â€¢</span>
+            <span>•</span>
             <span>
               {blog.totalComments > 0
                 ? `${blog.totalComments} Comments`

@@ -1,20 +1,33 @@
-﻿"use client";
+"use client";
 
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import dayjs from "dayjs";
-import { useGetAll } from "@/hooks/api/useGetAll";
+import { useQuery } from "@tanstack/react-query";
 import { IBlog } from "../../types/blog.types";
-import { BLOG_API } from "@/constants/api";
+import { MOCK_BLOGS } from "@/mocks/data/blog.mock";
 
 const stripHtml = (html: string) =>
   html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 
 export default function Blog() {
-  const { data, isLoading } = useGetAll<{ data: IBlog[] }>(
-    BLOG_API.paths.PUBLISHED,
-    BLOG_API.keys.PUBLISHED,
-  );
+  //* ─── MOCK MODE ─────────────────────────────────────────────────────────────
+  //* TO SWITCH TO REAL API: delete this useQuery block and uncomment the
+  //* useGetAll call below.
+  //* ───────────────────────────────────────────────────────────────────────────
+  const { data, isLoading } = useQuery<{ data: IBlog[] }>({
+    queryKey: ["publishedBlogs"],
+    queryFn: () => Promise.resolve({ data: MOCK_BLOGS }),
+  });
+
+  //* ─── REAL API — uncomment when backend is available ─────────────────────
+  // import { useGetAll } from "@/hooks/api/useGetAll";
+  // import { BLOG_API } from "@/constants/api";
+  // const { data, isLoading } = useGetAll<{ data: IBlog[] }>(
+  //   BLOG_API.paths.PUBLISHED,
+  //   BLOG_API.keys.PUBLISHED,
+  // );
+  //* ───────────────────────────────────────────────────────────────────────────
 
   const blogs = data?.data ?? [];
 
@@ -101,7 +114,7 @@ export default function Blog() {
                         "MMM DD, YYYY",
                       )}
                     </span>
-                    <span aria-hidden>Â·</span>
+                    <span aria-hidden>·</span>
                     <span>
                       {blog.totalComments > 0
                         ? `${blog.totalComments} Comments`
@@ -111,7 +124,7 @@ export default function Blog() {
 
                   <div className="flex items-center gap-1 text-sm font-semibold text-primary-600 translate-x-0 group-hover:translate-x-1 transition-transform duration-300">
                     <span>Read More</span>
-                    <span aria-hidden>â†’</span>
+                    <span aria-hidden>→</span>
                   </div>
                 </div>
               </div>

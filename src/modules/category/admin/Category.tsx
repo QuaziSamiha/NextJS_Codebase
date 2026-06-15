@@ -1,10 +1,9 @@
-﻿"use client";
+"use client";
 
-import { useGetAll } from "@/hooks/api/useGetAll";
+import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { ICategory } from "../types/category.types";
 import type { IMeta } from "@/types";
-import { CATEGORY_API } from "@/constants/api";
 import { useTableModals } from "@/hooks/table/useTableModals";
 import { getCategoryColumns } from "./category.columns";
 import CustomTable from "@/components/data-display/table/CustomTable";
@@ -13,6 +12,7 @@ import AddCategory from "./AddCategory";
 import CustomModalPrimary from "@/components/primitives/CustomModalPrimary";
 import EditCategory from "./EditCategory";
 import ViewCategory from "./ViewCategory";
+import { MOCK_CATEGORIES, MOCK_CATEGORY_META } from "@/mocks/data/category.mock";
 
 export default function Category() {
   const [openModal, setOpenModal] = useState<boolean>(false);
@@ -24,28 +24,28 @@ export default function Category() {
   const [searchTerm, setSearchTerm] = useState("");
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
 
-  const queryParams = {
-    page: currentPage,
-    limit: pageSize,
-    search: searchTerm || undefined,
-    sortOrder: sortOrder || undefined,
-  };
-
+  //* ─── MOCK MODE ─────────────────────────────────────────────────────────────
+  //* TO SWITCH TO REAL API: delete this useQuery block and uncomment the
+  //* useGetAll call below.
+  //* ───────────────────────────────────────────────────────────────────────────
   const {
     data: categoryData,
     isLoading: isCategoryLoading,
     refetch: refetchCategory,
-  } = useGetAll<{ data: ICategory[]; meta: IMeta }>(
-    CATEGORY_API.paths.ALL,
-    [
-      "getCategoryMeta",
-      String(currentPage),
-      String(pageSize),
-      searchTerm,
-      sortOrder,
-    ],
-    queryParams,
-  );
+  } = useQuery<{ data: ICategory[]; meta: IMeta }>({
+    queryKey: ["getCategoryMeta", String(currentPage), String(pageSize), searchTerm, sortOrder],
+    queryFn: () => Promise.resolve({ data: MOCK_CATEGORIES, meta: MOCK_CATEGORY_META }),
+  });
+
+  //* ─── REAL API — uncomment when backend is available ─────────────────────
+  // const queryParams = { page: currentPage, limit: pageSize, search: searchTerm || undefined, sortOrder: sortOrder || undefined };
+  // const { data: categoryData, isLoading: isCategoryLoading, refetch: refetchCategory } =
+  //   useGetAll<{ data: ICategory[]; meta: IMeta }>(
+  //     CATEGORY_API.paths.ALL,
+  //     ["getCategoryMeta", String(currentPage), String(pageSize), searchTerm, sortOrder],
+  //     queryParams,
+  //   );
+  //* ───────────────────────────────────────────────────────────────────────────
 
   const columns = getCategoryColumns(handleView, handleEdit);
 

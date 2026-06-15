@@ -35,7 +35,7 @@ const TRUST_BADGES = [
   { icon: FiAward, title: "Authentic", desc: "Verified by Thai Health" },
 ];
 
-export default function product-details() {
+export default function ProductDetails() {
   const { slug } = useParams<{ slug: string }>();
   const { data, isLoading } = useGetProductBySlug(slug);
   const product = data?.data;
