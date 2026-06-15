@@ -6,7 +6,7 @@ import InputField from "@/components/form/InputField";
 import SingleSelectSearch from "@/components/form/SingleSelectSearch";
 import SwitchField from "@/components/form/SwitchField";
 import SubmitButton from "@/components/form/SubmitButton";
-import { IModal } from "@/types/share-component.type";
+import type { IModal } from "@/types";
 import { productSchema, ProductFormData } from "../schemas/product.schema";
 import { usePost } from "@/hooks/api/usePost";
 import { COMMON_STATUS_OPTIONS } from "@/constants/common.constants";

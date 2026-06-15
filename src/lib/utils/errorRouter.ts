@@ -1,4 +1,4 @@
-import { IGenericErrorResponse } from "@/types/response.type";
+import type { IGenericErrorResponse } from "@/types";
 
 /**
  * Derives the current locale from the browser URL path.

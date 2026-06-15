@@ -1,3 +1,5 @@
+//* STANDARDIZED API RESPONSE STRUCTURES
+
 export interface IMeta {
   totalItems?: number;
   itemCount?: number;
@@ -18,7 +20,7 @@ export interface IGenericErrorResponse {
   statusCode: number;
   message: string;
   errorMessages: string[] | string;
-  success: boolean; //* ADD THIS PROPERTY
+  success: boolean;
   timestamp?: string;
   path?: string;
 }
@@ -27,5 +29,5 @@ export interface IGenericResponse<T> {
   success: boolean;
   statusCode: number;
   message: string;
-  data: T; // This is the actual array/object you want
+  data: T;
 }

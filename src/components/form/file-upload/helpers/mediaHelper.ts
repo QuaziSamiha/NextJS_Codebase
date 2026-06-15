@@ -1,4 +1,4 @@
-import { TImageInput } from "@/types/form.type";
+import type { TImageInput } from "@/types";
 
 export const mediaHelpers = {
   getImageName: (image: TImageInput): string => {

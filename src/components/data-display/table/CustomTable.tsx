@@ -15,7 +15,7 @@ import {
   LuArrowUpDown,
   LuSearch,
 } from "react-icons/lu";
-import { ICustomTable } from "@/types/share-component.type";
+import type { ICustomTable } from "@/types";
 import { debounce } from "lodash-es";
 
 export default function CustomTable<T extends object>({

@@ -3,7 +3,7 @@
 import InputField from "@/components/form/InputField";
 import SingleSelectSearch from "@/components/form/SingleSelectSearch";
 import SubmitButton from "@/components/form/SubmitButton";
-import { IModal } from "@/types/share-component.type";
+import type { IModal } from "@/types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { SubmitHandler, useForm } from "react-hook-form";
 import useCategory from "../hooks/useCategory";

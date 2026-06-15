@@ -7,7 +7,7 @@ import { useController, type FieldValues } from "react-hook-form";
 import { Upload, X, ImageIcon } from "lucide-react";
 import { toast } from "react-toastify";
 import Image from "next/image";
-import { IImageInput, IImagePreview, TImageInput } from "@/types/form.type";
+import type { IImageInput, IImagePreview, TImageInput } from "@/types";
 
 //? Helper function to get image name
 const getImageName = (image: TImageInput): string => {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useGet } from "@/hooks/api/useGet";
-import { IGenericResponse } from "@/types/response.type";
+import type { IGenericResponse } from "@/types";
 import { ICategory } from "../types/category.type";
 import { CATEGORY_API } from "@/constants/api";
 

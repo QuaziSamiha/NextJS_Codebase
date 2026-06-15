@@ -1,4 +1,4 @@
-import { ITableModals } from "@/types/share-component.type";
+import type { ITableModals } from "@/types";
 import { useState } from "react";
 
 export function useTableModals<T>(): ITableModals<T> {

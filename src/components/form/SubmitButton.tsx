@@ -1,4 +1,4 @@
-import { ISubmitButton } from "@/types/form.type";
+import type { ISubmitButton } from "@/types";
 
 const SubmitButton: React.FC<ISubmitButton> = ({
   submitTitle = "Submit",

@@ -2,7 +2,7 @@
 
 import { FieldValues, Path, PathValue, useController } from "react-hook-form";
 import { Skeleton } from "@/components/ui/skeleton";
-import { IInputField } from "@/types/form.type";
+import type { IInputField } from "@/types";
 
 export default function InputField<
   T extends FieldValues,

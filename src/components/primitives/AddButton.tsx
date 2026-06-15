@@ -1,4 +1,4 @@
-import { IAddButton } from "@/types/share-component.type";
+import type { IAddButton } from "@/types";
 import { MdAdd } from "react-icons/md";
 
 export default function AddButton({ label, setOpen }: IAddButton) {

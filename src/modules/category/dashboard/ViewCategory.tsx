@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { IModal } from "@/types/share-component.type";
+import type { IModal } from "@/types";
 import { CategoryStatus, ICategory } from "../types/category.type";
 
 const statusStyles: Record<CategoryStatus, string> = {

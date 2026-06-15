@@ -3,7 +3,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { ICustomTooltip } from "@/types/share-component.type";
+import type { ICustomTooltip } from "@/types";
 import { BiSolidEdit } from "react-icons/bi";
 import { IoEyeOutline } from "react-icons/io5";
 import { MdDelete } from "react-icons/md";

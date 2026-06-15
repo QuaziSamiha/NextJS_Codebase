@@ -1,14 +1,14 @@
+//* FORM FIELD COMPONENT TYPES
 
-import {
+import type {
   Control,
   FieldValues,
   Path,
   PathValue,
   UseFormTrigger,
 } from "react-hook-form";
-import { IconType } from "react-icons/lib";
+import type { IconType } from "react-icons/lib";
 
-// ============= THIS INPUT FIELD IS USEFUL FOR USE-FIELD-ARRAY ===================
 export interface IInputField<
   T extends FieldValues,
   Type extends "text" | "number" | "email",
@@ -25,13 +25,12 @@ export interface IInputField<
   isRequired?: boolean;
   defaultValue?: Type extends "number" ? number : string;
   requiredMessage?: string;
-  autoFocus?: boolean; // Add this line
-  onKeyDown?: (e: React.KeyboardEvent<HTMLInputElement>) => void; // Add this
+  autoFocus?: boolean;
+  onKeyDown?: (e: React.KeyboardEvent<HTMLInputElement>) => void;
   onPaste?: (e: React.ClipboardEvent<HTMLInputElement>) => void;
-  inputRef?: React.RefObject<HTMLInputElement>; // Add this
+  inputRef?: React.RefObject<HTMLInputElement>;
 }
 
-// ============= PASSWORD FIELD ===================
 export interface IPasswordField<T extends FieldValues> {
   labelName?: string;
   placeholderText: string;
@@ -43,7 +42,6 @@ export interface IPasswordField<T extends FieldValues> {
   requiredMessage?: string;
 }
 
-// ========= FORM SUBMIT BUTTON ==========
 export interface ISubmitButton {
   submitTitle: string;
   bgColor?: string;
@@ -53,7 +51,6 @@ export interface ISubmitButton {
   isPending?: boolean;
 }
 
-// ============= TEXTAREA ===========
 export interface ITextArea<T extends FieldValues> {
   labelName?: string;
   inputType?: string;
@@ -69,7 +66,6 @@ export interface ITextArea<T extends FieldValues> {
   isLoading?: boolean;
 }
 
-// ============= SINGLE MEDIA INPUT FIELD =============
 export type TImageInput =
   | File
   | string
@@ -95,16 +91,13 @@ export interface IImageInput<T extends FieldValues> {
   onRemoveImage?: (attachId: number) => void;
 }
 
-export interface IMediaInput<T extends FieldValues> extends Omit<
-  IImageInput<T>,
-  "multiple" | "maxFileSize"
-> {
+export interface IMediaInput<T extends FieldValues>
+  extends Omit<IImageInput<T>, "multiple" | "maxFileSize"> {
   maxFileSize?: number;
-  acceptedFileTypes?: string[]; // e.g., ['image/*', 'video/*']
+  acceptedFileTypes?: string[];
   onRemove?: (media: TImageInput) => void;
 }
 
-// =============== SELECT SINGLE ITEM INPUT FIELD, THERE WILL BE SEARCH OPTION ===================
 export interface ISingleSelectOption {
   id: string | number;
   name: string;
@@ -122,7 +115,6 @@ export interface ISingleSelectSearch<T extends FieldValues> {
   onSelectionChange?: (id: string, name: string) => void;
 }
 
-// =========== TEXT EDITOR ===========
 export interface ITextEditor<T extends FieldValues> {
   labelName?: string;
   placeholderText?: string;

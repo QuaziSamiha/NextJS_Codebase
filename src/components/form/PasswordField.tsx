@@ -1,6 +1,6 @@
 "use client";
 
-import { IPasswordField } from "@/types/form.type";
+import type { IPasswordField } from "@/types";
 import { useState } from "react";
 import { FieldValues, useController } from "react-hook-form";
 import { BsFillEyeSlashFill } from "react-icons/bs";

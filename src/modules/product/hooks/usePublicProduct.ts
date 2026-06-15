@@ -1,6 +1,5 @@
 import { useGetAll } from "@/hooks/api/useGetAll";
-import { IQueryParams } from "@/types/common.types";
-import { IMeta } from "@/types/response.type";
+import type { IQueryParams, IMeta } from "@/types";
 import { IProduct } from "../types/product.type";
 import { PRODUCT_API } from "@/constants/api";
 

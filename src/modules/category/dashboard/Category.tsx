@@ -3,7 +3,7 @@
 import { useGetAll } from "@/hooks/api/useGetAll";
 import { useState } from "react";
 import { ICategory } from "../types/category.type";
-import { IMeta } from "@/types/response.type";
+import type { IMeta } from "@/types";
 import { CATEGORY_API } from "@/constants/api";
 import { useTableModals } from "@/hooks/table/useTableModals";
 import { getCategoryColumns } from "./categoryColumns";

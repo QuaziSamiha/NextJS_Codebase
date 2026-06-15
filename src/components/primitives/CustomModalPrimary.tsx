@@ -7,7 +7,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
-import { ICustomModalPrimary } from "@/types/share-component.type";
+import type { ICustomModalPrimary } from "@/types";
 
 export default function CustomModalPrimary({
   open,

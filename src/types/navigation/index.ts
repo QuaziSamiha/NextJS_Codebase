@@ -1,4 +1,6 @@
-import { IconType } from "react-icons/lib";
+//* NAVIGATION LINK TYPES
+
+import type { IconType } from "react-icons/lib";
 
 export interface IDashboardNavLink {
   label: string;

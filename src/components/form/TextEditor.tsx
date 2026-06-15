@@ -1,7 +1,7 @@
 "use client";
 
 import { Skeleton } from "@/components/ui/skeleton";
-import { ITextEditor } from "@/types/form.type";
+import type { ITextEditor } from "@/types";
 import { useEffect } from "react";
 import {
   type FieldValues,

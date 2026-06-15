@@ -1,6 +1,6 @@
 import { axiosInstance } from "@/lib/axios/axiosInstance";
 import { navigateToErrorPage } from "@/lib/utils/errorRouter";
-import { IGenericErrorResponse } from "@/types/response.type";
+import type { IGenericErrorResponse } from "@/types";
 import { QueryKey, useQuery, UseQueryOptions } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 

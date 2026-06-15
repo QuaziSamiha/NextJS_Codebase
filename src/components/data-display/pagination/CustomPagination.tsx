@@ -1,6 +1,6 @@
 "use client";
 
-import { IPagination } from "@/types/share-component.type";
+import type { IPagination } from "@/types";
 import { GrFormPrevious, GrFormNext } from "react-icons/gr";
 
 export default function CustomPagination({

@@ -1,28 +1,17 @@
-//* ERROR TYPE HIERARCHY — DEFINES ALL TYPED ERRORS USED ACROSS THE APPLICATION
-//* GOAL: REPLACE GENERIC throw new Error("string") WITH STRUCTURED, TYPE-SAFE ERROR OBJECTS
-//* BENEFIT: EVERY CATCH BLOCK AND ERROR HANDLER CAN USE instanceof TO ROUTE ERRORS CORRECTLY
-//* PATTERN: AppError (BASE) → DOMAIN-SPECIFIC CHILD CLASSES (UNAUTHORIZED, FORBIDDEN, ETC.)
+//* ERROR CLASS HIERARCHY — STRUCTURED, TYPE-SAFE ERRORS USED ACROSS THE APPLICATION
+//* PATTERN: AppError (BASE) → DOMAIN-SPECIFIC CHILD CLASSES
+//* BENEFIT: EVERY CATCH BLOCK CAN USE instanceof TO ROUTE ERRORS CORRECTLY
 
-//* ALL POSSIBLE ERROR CATEGORIES
-//* THIS ALLOWS UI LOGIC TO BRANCH ON CODE INSTEAD OF PARSING HUMAN-READABLE MESSAGE STRINGS
-export type ErrorCode =
-  | "NOT_FOUND"
-  | "UNAUTHORIZED"
-  | "FORBIDDEN"
-  | "NETWORK_ERROR"
-  | "SERVER_ERROR"
-  | "RATE_LIMIT"
-  | "MAINTENANCE"
-  | "VALIDATION_ERROR";
+import type { ErrorCode } from "./codes.types";
 
 //* BASE CLASS — ALL APPLICATION ERRORS EXTEND THIS SINGLE CLASS
-//* EXTENDING THE NATIVE JS Error GIVES US: STACK TRACES, instanceof CHECKS, AND catch(e) COMPATIBILITY
+//* EXTENDING NATIVE JS Error GIVES: STACK TRACES, instanceof CHECKS, AND catch(e) COMPATIBILITY
 //* WHY CLASS AND NOT PLAIN OBJECT: instanceof IS THE ONLY RELIABLE WAY TO TYPE-CHECK ERRORS AT RUNTIME
 export class AppError extends Error {
   constructor(
     message: string,
-    public readonly code: ErrorCode,    //* MACHINE-READABLE CATEGORY — USE FOR ROUTING LOGIC
-    public readonly statusCode: number, //* HTTP STATUS CODE — MAPS DIRECTLY TO API/RESPONSE STATUS
+    public readonly code: ErrorCode,
+    public readonly statusCode: number,
   ) {
     super(message);
     this.name = "AppError";
@@ -31,7 +20,7 @@ export class AppError extends Error {
     Object.setPrototypeOf(this, new.target.prototype);
   }
 
-  //* SAFE SERIALIZATION — STRIPS THE STACK TRACE BEFORE SENDING ERROR DATA TO THE CLIENT
+  //* SAFE SERIALIZATION — STRIPS STACK TRACE BEFORE SENDING ERROR DATA TO THE CLIENT
   //* NEVER EXPOSE STACK TRACES TO THE BROWSER: THEY REVEAL INTERNAL FILE PATHS AND LOGIC
   toJSON() {
     return {
@@ -53,8 +42,8 @@ export class NotFoundError extends AppError {
 }
 
 //* 401 — USER IS NOT AUTHENTICATED (NOT LOGGED IN)
-//* ACTION: REDIRECT TO /unauthorized → USER MUST SIGN IN FIRST
-//* IMPORTANT: DO NOT CONFUSE WITH 403 — 401 MEANS "WHO ARE YOU?", NOT "YOU CAN'T DO THIS"
+//* ACTION: REDIRECT TO /unauthorized — USER MUST SIGN IN FIRST
+//* DO NOT CONFUSE WITH 403: 401 MEANS "WHO ARE YOU?", NOT "YOU CAN'T DO THIS"
 export class UnauthorizedError extends AppError {
   constructor(message = "Authentication required to access this resource") {
     super(message, "UNAUTHORIZED", 401);
@@ -64,7 +53,7 @@ export class UnauthorizedError extends AppError {
 
 //* 403 — USER IS AUTHENTICATED BUT LACKS PERMISSION FOR THIS RESOURCE
 //* ACTION: REDIRECT TO /forbidden — DO NOT REDIRECT TO LOGIN (USER IS ALREADY SIGNED IN)
-//* IMPORTANT: DO NOT CONFUSE WITH 401 — 403 MEANS "I KNOW WHO YOU ARE, BUT YOU CANNOT DO THIS"
+//* DO NOT CONFUSE WITH 401: 403 MEANS "I KNOW WHO YOU ARE, BUT YOU CANNOT DO THIS"
 export class ForbiddenError extends AppError {
   constructor(message = "You do not have permission to access this resource") {
     super(message, "FORBIDDEN", 403);

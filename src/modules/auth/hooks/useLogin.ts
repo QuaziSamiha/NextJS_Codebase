@@ -1,4 +1,4 @@
-import { IGenericErrorResponse } from "@/types/response.type";
+import type { IGenericErrorResponse } from "@/types";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import { authService } from "../services/auth.service";

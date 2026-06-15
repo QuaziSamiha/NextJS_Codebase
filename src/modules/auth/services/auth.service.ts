@@ -3,7 +3,7 @@ import { REFRESH_TOKEN_KEY } from "@/modules/auth/constants/auth.constants";
 import { cookieHelper } from "@/lib/utils/cookies.utils";
 import { axiosInstance } from "@/lib/axios/axiosInstance";
 import axios from "axios";
-import type { IGenericResponse } from "@/types/response.type";
+import type { IGenericResponse } from "@/types";
 import type {
   ILoginCredentials,
   ISocialLoginPayload,

@@ -2,7 +2,7 @@ import { env } from "@/config/env.config";
 import axios from "axios";
 import { cookieHelper } from "../utils/cookies.utils";
 import { ACCESS_TOKEN_KEY } from "@/modules/auth/constants/auth.constants";
-import { IGenericErrorResponse } from "@/types/response.type";
+import type { IGenericErrorResponse } from "@/types";
 import { authService } from "@/modules/auth/services/auth.service";
 import { navigateToErrorPage } from "../utils/errorRouter";
 

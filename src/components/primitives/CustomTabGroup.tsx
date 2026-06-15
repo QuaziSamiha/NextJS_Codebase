@@ -1,5 +1,5 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ICustomTabGroup } from "@/types/share-component.type";
+import type { ICustomTabGroup } from "@/types";
 
 export default function CustomTabGroup({
   defaultTab,

@@ -9,7 +9,7 @@ import { TextEditor } from "@/components/form/TextEditor";
 import SingleSelectSearch from "@/components/form/SingleSelectSearch";
 import SwitchField from "@/components/form/SwitchField";
 import SubmitButton from "@/components/form/SubmitButton";
-import { IModal } from "@/types/share-component.type";
+import type { IModal } from "@/types";
 import {
   updateProductSchema,
   UpdateProductFormData,

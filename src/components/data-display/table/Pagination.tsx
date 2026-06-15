@@ -3,7 +3,7 @@ import React from "react";
 import { GrFormPrevious } from "react-icons/gr";
 import { GrFormNext } from "react-icons/gr";
 import PaginationSkeleton from "./PaginationSkeleton";
-import { ITablePagination } from "@/types/share-component.type";
+import type { ITablePagination } from "@/types";
 
 export default function Pagination<T extends object>({
   table,

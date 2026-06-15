@@ -1,4 +1,4 @@
-import { ISingleSelectOption } from "@/types/form.type";
+import type { ISingleSelectOption } from "@/types";
 import { IPromoCode, PaymentMethod } from "../types/checkout.type";
 
 export const CHECKOUT_STATES: ISingleSelectOption[] = [

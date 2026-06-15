@@ -1,6 +1,6 @@
 import { USER_API } from "@/constants/api";
 import { usePost } from "@/hooks/api/usePost";
-import type { IGenericErrorResponse } from "@/types/response.type";
+import type { IGenericErrorResponse } from "@/types";
 
 export const useSignUp = (
   onSuccess?: (data: unknown) => void,

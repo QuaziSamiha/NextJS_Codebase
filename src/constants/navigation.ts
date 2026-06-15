@@ -11,7 +11,7 @@ import { PiUserCircleGearFill } from "react-icons/pi";
 import { AiOutlineUnorderedList } from "react-icons/ai";
 import { TbHomeCog, TbCategory } from "react-icons/tb";
 import { TfiWrite } from "react-icons/tfi";
-import { IDashboardNavLink, INavLink } from "@/types/navigation.type";
+import type { IDashboardNavLink, INavLink } from "@/types";
 
 export const DASHBOARD_LINKS: IDashboardNavLink[] = [
   {

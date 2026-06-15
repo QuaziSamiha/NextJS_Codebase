@@ -1,4 +1,4 @@
-import { ITabContent, ITabList } from "@/types/share-component.type";
+import type { ITabContent, ITabList } from "@/types";
 import ProductAdditionalInformation from "../public/productDetails/ProductAdditionalInformation";
 import ProductDescription from "../public/productDetails/ProductDescription";
 import ProductReviews from "../public/productDetails/ProductReviews";

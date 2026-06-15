@@ -10,7 +10,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { FieldValues, Path, PathValue, useController } from "react-hook-form";
 import { Search } from "lucide-react";
-import { ISingleSelectSearch } from "@/types/form.type";
+import type { ISingleSelectSearch } from "@/types";
 
 const SingleSelectSearch = <T extends FieldValues>({
   labelName,

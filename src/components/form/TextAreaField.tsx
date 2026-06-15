@@ -1,5 +1,5 @@
 import { Textarea } from "@/components/ui/textarea";
-import { ITextArea } from "@/types/form.type";
+import type { ITextArea } from "@/types";
 import { FieldValues, Path, PathValue, useController } from "react-hook-form";
 
 const TextAreaField = <T extends FieldValues>({

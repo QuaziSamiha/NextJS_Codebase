@@ -1,5 +1,5 @@
 import { apiService } from "@/services/api.service";
-import { IGenericErrorResponse, IResponseSuccess } from "@/types/response.type";
+import type { IGenericErrorResponse, IResponseSuccess } from "@/types";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 

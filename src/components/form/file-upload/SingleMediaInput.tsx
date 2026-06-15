@@ -7,7 +7,7 @@ import { useController, type FieldValues } from "react-hook-form";
 import { Upload, X, ImageIcon, FileIcon } from "lucide-react";
 import { toast } from "react-toastify";
 import Image from "next/image";
-import { IMediaInput, TImageInput } from "@/types/form.type";
+import type { IMediaInput, TImageInput } from "@/types";
 import { mediaHelpers } from "./helpers/mediaHelper";
 
 //? Helper function to check if file is an image

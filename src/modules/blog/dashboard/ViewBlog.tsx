@@ -1,5 +1,5 @@
 "use client";
-import { IModal } from "@/types/share-component.type";
+import type { IModal } from "@/types";
 import { IBlog } from "../types/blog.type";
 import Image from "next/image";
 import dayjs from "dayjs";

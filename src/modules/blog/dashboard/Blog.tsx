@@ -3,7 +3,7 @@
 import { useGetAll } from "@/hooks/api/useGetAll";
 import { useState } from "react";
 import { IBlog } from "../types/blog.type";
-import { IMeta } from "@/types/response.type";
+import type { IMeta } from "@/types";
 import { BLOG_API } from "@/constants/api";
 import { useTableModals } from "@/hooks/table/useTableModals";
 import { getBlogColumns } from "./blogColumns";

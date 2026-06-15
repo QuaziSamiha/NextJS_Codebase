@@ -3,7 +3,7 @@
 import { Link } from "@/i18n/navigation";
 import { useNavigationMetadata } from "@/hooks/useNavigationMetadata";
 import { DASHBOARD_LINKS } from "@/constants/navigation";
-import { IDashboardNavLink } from "@/types/navigation.type";
+import type { IDashboardNavLink } from "@/types";
 
 export default function DashboardSidebar() {
   const { currentLocale, pathName } = useNavigationMetadata();
