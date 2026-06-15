@@ -5,17 +5,6 @@
 <summary>Prompt 2</summary>
 </details>
 <details>
-<summary>Prompt 3</summary>
-</details>
-<details>
-<summary>Prompt 4</summary>
-</details>
-<details>
-<summary>Prompt 5</summary>
-</details>
-<details>
-<summary>Prompt 6</summary>
-</details>
 
 <details>
 <summary>Next.js Architecture Audit — Folder Structure & Naming Convention Refactor Plan</summary>
